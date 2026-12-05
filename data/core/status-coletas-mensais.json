@@ -1,28 +1,28 @@
 {
- "atualizado_em": "2026-11-10T03:34:31.094Z",
+ "atualizado_em": "2026-12-05T11:50:17.777Z",
  "coletores": {
   "educacao": {
    "script": "coletores/inep-educacao.ts",
-   "ultima_tentativa": "2026-11-10T03:15:07.190Z",
+   "ultima_tentativa": "2026-12-05T11:44:15.425Z",
    "resultado": "falha",
    "tentativas": 3,
-   "erro": "if (tentativa === 3) throw new Error(`${url}: ${(e         ).message}`);",
+   "erro": "Error: https://download.inep.gov.br/dados_abertos/microdados_censo_escolar_2023.zip: fetch failed",
    "ultimo_sucesso": null
   },
   "saneamento": {
    "script": "coletores/sinisa.ts",
-   "ultima_tentativa": "2026-11-10T03:16:31.350Z",
+   "ultima_tentativa": "2026-12-05T11:45:41.158Z",
    "resultado": "ok",
    "tentativas": 1,
    "erro": null,
-   "ultimo_sucesso": "2026-11-10T03:16:31.350Z"
+   "ultimo_sucesso": "2026-12-05T11:45:41.158Z"
   },
   "cnes": {
    "script": "coletores/cnes.ts",
-   "ultima_tentativa": "2026-11-10T03:34:31.094Z",
-   "resultado": "ok",
-   "tentativas": 1,
-   "erro": null,
+   "ultima_tentativa": "2026-12-05T11:50:17.777Z",
+   "resultado": "falha",
+   "tentativas": 2,
+   "erro": "Error: CNES cnes/tipounidades: fetch failed",
    "ultimo_sucesso": "2026-11-10T03:34:31.094Z"
   }
  }
