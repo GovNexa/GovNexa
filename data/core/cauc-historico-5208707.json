@@ -202,6 +202,13 @@
    "situacao_anterior": "indisponivel",
    "situacao_nova": "regular",
    "validade": "2026-11-28"
+  },
+  {
+   "data_referencia": "04/12/2026",
+   "item": "3.2.1",
+   "situacao_anterior": "regular",
+   "situacao_nova": "pendente",
+   "validade": null
   }
  ]
 }
