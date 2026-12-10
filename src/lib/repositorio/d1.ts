@@ -2,6 +2,7 @@
 import { aplicarEvento, criarProjeto, FAIXA_CADASTRO, SEM_ALTERACAO } from '../carteira/movimentacao.ts';
 import type { Evento, RegistroHistorico } from '../carteira/movimentacao.ts';
 import type { Projeto } from '../carteira/tipos.ts';
+import { avisarTarefaNova } from '../cronograma/avisos.ts';
 import { CAMPOS_TAREFA, normalizarOrdem, planejar, validarTarefa, type EstadoCronograma, type TarefaAtual } from '../cronograma/planejar.ts';
 import type { Cronograma, EtapaCronograma, FaseCronograma, TrocaResponsavel } from '../cronograma/tipos.ts';
 import { planejarItem } from '../cronograma/recursos-regras.ts';
@@ -445,6 +446,9 @@ export function criarRepositorioD1(db: BancoD1, prefeituraId: number): Repositor
         if (/Limite de eventos da tarefa/.test(String(erro))) return { ok: false, codigo: 'invalido', erro: 'Limite de eventos da tarefa.' };
         throw erro;
       }
+      // L5: tarefa nova ou troca para outra pessoa gera o aviso simulado (depois de gravar; a falha dele não desfaz nada).
+      const paraOutra = !!usuario && (!!plano.inserir || (!!plano.troca && estado.tarefas.find((t) => t.id === decisao.tarefa_id)?.responsavel_usuario_id !== usuario));
+      if (paraOutra && decisao.tarefa_id) await avisarTarefaNova(db, prefeituraId, usuario!, decisao.tarefa_id, ctx.agora);
       return { ok: true, mudou: true, revisao: revisao + 1, ...(decisao.tarefa_id ? { tarefa_id: decisao.tarefa_id } : {}) };
     },
     async listarModelosCronograma() {

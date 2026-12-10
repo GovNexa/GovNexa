@@ -94,5 +94,6 @@ const nomePessoa = (id: string) => equipe?.pessoas.get(id)?.nome ?? 'Usuário in
       </>
     )}
     {pode && <p><a href={comVolta('/plataforma/gestao-responsaveis/conferencia/', aquiDe(Astro.url))}>Conferência de nomes</a></p>}
+    {pode && <p><a href={comVolta('/plataforma/avisos/', aquiDe(Astro.url))}>Avisos por e-mail (simulação)</a></p>}
   </div>
 </Platform>

@@ -143,6 +143,7 @@ Situação por fase do produto:
 
 ### Entregas recentes
 
+- 10/12/2026: **L5, avisos por e-mail simulados**. Tela do administrador com o que seria enviado e o resumo do dia; nenhum e-mail é enviado.
 - 10/12/2026: **L4, modelos de cronograma**. Modelos por tipo de obra, mantidos pelo administrador, que geram as tarefas no novo cronograma.
 - 10/12/2026: **L2, Minhas tarefas**. Prazos, início, conclusão, reabertura com motivo, comentários e comprovantes na plataforma.
 - 10/12/2026: **L0, tarefas por pessoa** (nesta branch): migração 0013 com proteção contra sobrescrita, regras para avisos e testes locais de compatibilidade com a carga.
