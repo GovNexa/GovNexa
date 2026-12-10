@@ -1,5 +1,8 @@
 # Changelog
 
+## Tarefas por pessoa, lote L0 (10/12/2026)
+- Migração 0013 acrescenta atribuições, áreas, histórico, anexos, modelos e avisos por prefeitura. Inclui checagem prévia somente leitura e testes de preservação e limites.
+
 ## Manual funcional versionado (28/11/2026)
 - `docs/manual/`: capítulos 00 a 05 e 99 do manual funcional, gerados a partir do código pela skill `manual-sistema` (`.claude/skills/`), e os PDFs `manual-funcional-govnexa.pdf` e `manual-usuario.pdf` com os scripts que os constroem (Pandoc, MiKTeX e mermaid-cli).
 - `.gitignore`: os arquivos gerados no build (`pdf/.construcao*`, `pdf/diagramas`, `pdf/assets`) ficam fora do repositório. Os rascunhos por módulo, já consolidados nos capítulos, foram apagados.
