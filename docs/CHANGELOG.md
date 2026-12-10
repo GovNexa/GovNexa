@@ -8,6 +8,7 @@
 
 ## Tarefas por pessoa, lote L1 (10/12/2026)
 - Áreas e chefias por prefeitura, seletor de responsável ativo e conferência dos nomes antigos. O editor registra início, conclusão e reabertura com revisão; a reabertura exige motivo e perfil de gestor ou administrador.
+- Revisão de segurança: desfazer ligação de pessoa preserva a área da ligação de área; eventos "iniciada" e "concluída" só quando a data sai de vazia; limite nos CSV que gravam no Histórico; apagar início real só gestor ou admin com motivo; ligar e desfazer em partes de 100.
 - Os números por pessoa respeitam o perfil e as chefias vigentes. A exportação individual fica registrada no Histórico.
 
 ## Tarefas por pessoa, lote L0 (10/12/2026)

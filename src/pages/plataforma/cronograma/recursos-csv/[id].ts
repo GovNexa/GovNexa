@@ -6,6 +6,7 @@ import { cronogramasNoEscopo, escopoPessoas, lerEquipe } from '../../../../lib/c
 import { registrarCsv } from '../../../../lib/cronograma/painel-pessoas.ts';
 import { ID_CRONOGRAMA } from '../../../../lib/cronograma/edicao.ts';
 import { nomeArquivoCsvRecursos, paraCsvRecursos } from '../../../../lib/cronograma/recursos-csv.ts';
+import { limitadorDoAmbiente } from '../../../../lib/seguranca/limite.ts';
 import { usuarioPode } from '../../../../lib/usuarios/index.ts';
 import { hojeEmBrasilia } from '../../../../lib/datas.ts';
 
@@ -22,11 +23,15 @@ export const GET: APIRoute = async ({ locals, params }) => {
   if (!achado) return texto(404, 'Cronograma não encontrado.');
   const equipe = await lerEquipe(env, locals.usuario);
   const escopo = escopoPessoas(locals.usuario, equipe, !repo.podeGravar);
-  const [cronograma] = cronogramasNoEscopo([achado.cronograma], escopo.permite, equipe);
+  // Todas as tarefas saem no arquivo; quem não pode ver a pessoa recebe a coluna Responsável em branco.
+  const [cronograma] = cronogramasNoEscopo([achado.cronograma], () => true, equipe);
   const itens = await repo.listarItensCronograma(id);
-  if (cronograma.fases.some((f) => f.etapas.length)) await registrarCsv(equipe, { cronograma: id });
+  if (cronograma.fases.some((f) => f.etapas.some(escopo.permite))
+    && !(await registrarCsv(equipe, { cronograma: id }, limitadorDoAmbiente(env), locals.usuario.email))) {
+    return texto(429, 'Muitas ações em pouco tempo. Tente de novo em um minuto.');
+  }
   // A marca inicial (BOM) faz o Excel abrir o arquivo em UTF-8; o código-fonte continua sem BOM.
-  return new Response(`\uFEFF${paraCsvRecursos(cronograma, itens)}`, {
+  return new Response(`\uFEFF${paraCsvRecursos(cronograma, itens, escopo.permite)}`, {
     headers: {
       ...SEM_CACHE,
       'Content-Type': 'text/csv; charset=utf-8',

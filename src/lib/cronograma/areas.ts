@@ -30,9 +30,14 @@ export async function gravarArea(e: Equipe, campos: URLSearchParams): Promise<nu
     const vinculo = campos.get('vinculo');
     if (!idEquipe(vinculo)) return 400;
     const tabela = acao === 'encerrar_membro' ? 'membro_area' : 'chefia_area';
-    const [r] = await db.batch([db.prepare(`UPDATE ${tabela} SET ate = ?, encerrado_por = ? WHERE prefeitura_id = ? AND id = ? AND ate IS NULL`)
-      .bind(agora, ator.id, prefeitura, vinculo)]);
-    return r.meta?.changes ? 200 : 404;
+    try {
+      const [r] = await db.batch([db.prepare(`UPDATE ${tabela} SET ate = ?, encerrado_por = ? WHERE prefeitura_id = ? AND id = ? AND ate IS NULL`)
+        .bind(agora, ator.id, prefeitura, vinculo)]);
+      return r.meta?.changes ? 200 : 404;
+    } catch (erro) {
+      if (/só pode ser encerrad|CHECK constraint failed/.test(String(erro))) return 409;
+      throw erro;
+    }
   }
   if (acao !== 'membro' && acao !== 'chefia') return 400;
   if (!idEquipe(usuario) || !idEquipe(area) || !e.areas.some((a) => a.id === area && a.ativa === 1)) return 400;

@@ -12,6 +12,8 @@ export interface TarefaConferencia {
 }
 export interface LigacaoNome { id: string; chave_nome: string; tipo: 'area' | 'pessoa'; alvo_id: string }
 type Tipo = LigacaoNome['tipo'];
+/** Teto de tarefas por operação; ligações maiores são feitas e desfeitas em partes (repetindo a operação). */
+export const MAX_TAREFAS_POR_OPERACAO = 100;
 
 export function podeConferir(e: Equipe | null): e is Equipe {
   return e?.ator.perfil === 'admin' || !!e && areasChefiadas(e).size > 0;
@@ -118,13 +120,24 @@ export async function gravarConferencia(e: Equipe, campos: URLSearchParams): Pro
   }
   const selecao = campos.get('tarefa');
   if (selecao && !ID_TAREFA.test(selecao)) return 400;
-  const tarefas = (desfazer
+  const todas = (desfazer
     ? dados.tarefas.filter((t) => t.ligacao_id === existente!.id)
     : tarefasDoNome(dados.tarefas, tipo, chave).filter((t) => !selecao || t.id === selecao)
   ).filter(tarefaLigavel);
-  if (selecao && tarefas.length === 0) return 404;
-  if ((!desfazer && tarefas.length === 0) || tarefas.length > 200) return 400;
-  if (campos.get('revisoes') !== await assinatura(tarefas)) return 409;
+  if (selecao && todas.length === 0) return 404;
+  if (!desfazer && todas.length === 0) return 400;
+  if (campos.get('revisoes') !== await assinatura(todas)) return 409;
+  const tarefas = todas.slice(0, MAX_TAREFAS_POR_OPERACAO);
+  const ultimaParte = todas.length === tarefas.length;
+  // Desfazer ligação de pessoa não apaga a área dada por uma ligação de área ainda vigente para o mesmo texto.
+  const ligacoesArea = new Map<string, string>();
+  if (desfazer && tipo === 'pessoa') {
+    const vigentes = await db.prepare("SELECT id, chave_nome, alvo_id FROM ligacao_nome WHERE prefeitura_id = ? AND tipo = 'area' AND desfeito_em IS NULL")
+      .bind(prefeitura).all();
+    for (const l of vigentes.results as LigacaoNome[]) {
+      if (e.areas.some((a) => a.id === l.alvo_id && a.ativa === 1)) ligacoesArea.set(l.chave_nome, l.id);
+    }
+  }
   const agora = new Date().toISOString();
   const ligacao = existente?.id ?? crypto.randomUUID();
   const lote: StatementD1[] = [];
@@ -160,15 +173,23 @@ export async function gravarConferencia(e: Equipe, campos: URLSearchParams): Pro
         prefeitura, alvo, agora, prefeitura, id));
   }
   for (const t of tarefas) {
-    lote.push(db.prepare(`UPDATE etapa_cronograma SET responsavel_usuario_id = ?, area_id = ?, ligacao_id = ?, atualizada_por = ?, atualizada_em = ?
-      WHERE prefeitura_id = ? AND cronograma_id = ? AND id = ? AND removida_em IS NULL AND fim_real IS NULL`)
-      .bind(!desfazer && tipo === 'pessoa' ? alvo : null, desfazer ? null : area, desfazer ? null : ligacao,
-        ator.id, agora, prefeitura, t.cronograma_id, t.id));
+    const onde = 'WHERE prefeitura_id = ? AND cronograma_id = ? AND id = ? AND removida_em IS NULL AND fim_real IS NULL';
+    if (desfazer && tipo === 'pessoa') {
+      const vigente = 'FROM ligacao_nome WHERE prefeitura_id = ? AND id = ? AND desfeito_em IS NULL';
+      const daArea = ligacoesArea.get(chaveNome(t.unidade)) ?? null;
+      lote.push(db.prepare(`UPDATE etapa_cronograma SET responsavel_usuario_id = NULL, area_id = COALESCE((SELECT alvo_id ${vigente}), area_id),
+        ligacao_id = (SELECT id ${vigente}), atualizada_por = ?, atualizada_em = ? ${onde}`)
+        .bind(prefeitura, daArea, prefeitura, daArea, ator.id, agora, prefeitura, t.cronograma_id, t.id));
+    } else {
+      lote.push(db.prepare(`UPDATE etapa_cronograma SET responsavel_usuario_id = ?, area_id = ?, ligacao_id = ?, atualizada_por = ?, atualizada_em = ? ${onde}`)
+        .bind(!desfazer && tipo === 'pessoa' ? alvo : null, desfazer ? null : area, desfazer ? null : ligacao,
+          ator.id, agora, prefeitura, t.cronograma_id, t.id));
+    }
     lote.push(db.prepare(`INSERT INTO tarefa_evento (prefeitura_id, id, cronograma_id, tarefa_id, tipo, texto, fim_previsto_no_momento, autor_usuario_id, em)
       VALUES (?, ?, ?, ?, ?, ?, date(?), ?, ?)`)
       .bind(prefeitura, crypto.randomUUID(), t.cronograma_id, t.id, desfazer ? 'desligada' : 'ligada', ligacao, t.fim_previsto, ator.id, agora));
   }
-  if (desfazer) {
+  if (desfazer && ultimaParte) {
     lote.push(db.prepare(`UPDATE ligacao_nome SET desfeito_em = CASE WHEN NOT EXISTS (
         SELECT 1 FROM etapa_cronograma t WHERE t.prefeitura_id = ? AND t.ligacao_id = ?
           AND t.removida_em IS NULL AND t.fim_real IS NULL
@@ -177,7 +198,7 @@ export async function gravarConferencia(e: Equipe, campos: URLSearchParams): Pro
   }
   try {
     const resultados = await db.batch(lote);
-    if (desfazer && !resultados.at(-1)?.meta?.changes) return 409;
+    if (desfazer && ultimaParte && !resultados.at(-1)?.meta?.changes) return 409;
   } catch (erro) {
     if (/NOT NULL constraint failed: cronograma\.revisao|UNIQUE constraint failed: ligacao_nome|Área inválida|área ativa|Ligação só pode ser desfeita uma vez/.test(String(erro))) return 409;
     if (/Limite de eventos da tarefa/.test(String(erro))) return 400;

@@ -117,7 +117,7 @@ const escondido = (n: string) => aba !== n;
     {!vazio && <>
       <section data-cr-painel="tempo" aria-label="Linha do tempo" hidden={escondido('tempo')}><LinhaDoTempo cronograma={c} hoje={hoje} /></section>
       <section data-cr-painel="quadro" aria-label="Quadro de tarefas" hidden={escondido('quadro')}><QuadroTarefas cronograma={c} hoje={hoje} permiteNumeros={escopo.permite} porTarefa={porTarefa} volta={volta} /></section>
-      <section data-cr-painel="envolvidos" aria-label="Envolvidos e recursos" hidden={escondido('envolvidos')}><EnvolvidosRecursos cronograma={c} itens={itens} podeEditar={podeEditar && !!repo?.gravarItemTarefa} revisao={revisao} volta={volta} sugestoes={sugestoesEv} /></section>
+      <section data-cr-painel="envolvidos" aria-label="Envolvidos e recursos" hidden={escondido('envolvidos')}><EnvolvidosRecursos cronograma={c} itens={itens} podeEditar={podeEditar && !!repo?.gravarItemTarefa} revisao={revisao} volta={volta} sugestoes={sugestoesEv} permiteNumeros={escopo.permite} /></section>
       <section data-cr-painel="dependencias" aria-label="Dependências entre etapas" hidden={escondido('dependencias')}><Dependencias cronograma={c} deps={deps} cascata={cascata!} hoje={hoje} /></section>
       <section data-cr-painel="dados" aria-label="Pendências de dado" hidden={escondido('dados')}>
         {pend.length === 0 ? <p>Nenhuma pendência de dado neste cronograma.</p> : <ul>{pend.map((t) => <li>{t}</li>)}</ul>}

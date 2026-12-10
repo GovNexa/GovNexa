@@ -11,12 +11,13 @@ export const CABECALHO_CSV_RECURSOS = [
 
 export function paraCsvRecursos(c: Cronograma, itens: ItensCronograma, permite?: (t: EtapaCronograma) => boolean): string {
   const linhas: string[][] = [[...CABECALHO_CSV_RECURSOS]];
-  const tarefas = c.fases.flatMap((f) => f.etapas.map((e) => ({ f, e })))
-    .sort((a, b) => (a.e.responsavel ?? '').localeCompare(b.e.responsavel ?? '', 'pt-BR'));
-  for (const { f, e } of tarefas) {
-    if (permite && !permite(e)) continue;
+  // Sem permissão para ver a pessoa, a linha sai com o responsável em branco (e a ordem não o revela).
+  const tarefas = c.fases.flatMap((f) => f.etapas.map((e) => {
+    const visivel = !permite || permite(e);
+    return { f, e, ordem: visivel ? e.responsavel ?? '' : '', resp: visivel ? e.responsavel ?? e.unidade ?? '' : '' };
+  })).sort((a, b) => a.ordem.localeCompare(b.ordem, 'pt-BR'));
+  for (const { f, e, resp } of tarefas) {
     if (!e.id) continue;
-    const resp = e.responsavel ?? e.unidade ?? '';
     for (const x of itens.envolvidos.filter((i) => i.tarefa_id === e.id)) {
       linhas.push([f.nome, e.nome, resp, 'Envolvido', '', x.nome ?? '', x.area ?? '', x.papel ?? '', '', '', '', '', '', x.observacao ?? '', x.criado_por, dataHoraBr(x.criado_em)]);
     }
