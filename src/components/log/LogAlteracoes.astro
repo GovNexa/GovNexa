@@ -1,15 +1,22 @@
 ---
+import { env } from 'cloudflare:workers';
+import { escopoPessoas, lerEquipe } from '../../lib/cronograma/equipe.ts';
+import { protegerAutores } from '../../lib/log/autores-tarefas.ts';
 import '../../styles/carteira.css';
 import { carregarCarteira } from '../../lib/carteira/carga.ts';
 import { carregarHistorico } from '../../lib/log/carga.ts';
 import { ACOES_FILTRO, ROTULO_ACAO, ROTULO_ORIGEM } from '../../lib/log/tipos.ts';
 
-const registros = carregarHistorico().registros; // já lido (e em cache) pelo middleware
+const equipe = await lerEquipe(env, Astro.locals.usuario);
+const repo = Astro.locals.repositorio;
+const escopo = escopoPessoas(Astro.locals.usuario, equipe, !repo?.podeGravar);
+const cronogramas = escopo.chefias.size || escopo.porPessoa && !escopo.admin ? await repo?.listarCronogramas() ?? [] : [];
+const registros = protegerAutores(carregarHistorico().registros, cronogramas, escopo);
 const nomes = new Map(carregarCarteira().projetos.map((p) => [p.id, p.nome]));
 const lista = registros.map((r) => (r.projeto_nome || r.projeto_id === '*' ? r : { ...r, projeto_nome: nomes.get(r.projeto_id) ?? null }));
 // JSON dentro de <script type="application/json">: "</" e "<!--" nunca fecham nem comentam o script.
-const dados = JSON.stringify({ registros: lista }).replaceAll('</', '<\\/').replaceAll('<!--', '<\\u0021--');
-const autores = [...new Set(lista.map((r) => r.autor))].sort((a, b) => a.localeCompare(b, 'pt-BR'));
+const dados = JSON.stringify({ registros: lista });
+const autores = [...new Set(lista.map((r) => r.autor).filter(Boolean))].sort((a, b) => a.localeCompare(b, 'pt-BR'));
 ---
 <div data-cart data-log class="lg">
   <p class="cart-aviso" role="note">As alterações feitas por simulação aparecem no topo com o selo "Simulação (não gravado)" e ficam só neste navegador, durante esta sessão.</p>
@@ -76,12 +83,12 @@ const autores = [...new Set(lista.map((r) => r.autor))].sort((a, b) => a.localeC
     <span data-lg-pagina>Página 1 de 1</span>
     <button type="button" class="secondary" data-lg-proxima>Próxima</button>
   </nav>
-  <script is:inline type="application/json" id="log-dados" set:html={dados}></script>
+  <div hidden id="log-dados" data-registros={dados}></div>
 </div>
 <script>
 import { avisar, CHAVE_LOG_SIMULACAO } from '../../lib/carteira/simulacao.ts';
 import type { RegistroLog } from '../../lib/log/tipos.ts';
-import { hrefFicha, ID_FICHA, linkFicha } from '../../lib/carteira/ficha.ts';
+import { ID_FICHA, linkFicha } from '../../lib/carteira/ficha.ts';
 import { aquiDe, voltaSegura } from '../../lib/navegacao/volta.ts';
 import { dadosExcecao, dataHoraBr, ehExcecao, filtrarLog, maisRecentes, paraCsv, resumoRegistro, rotuloAcao, rotuloCampo, rotuloOrigem, valorLegivel } from '../../lib/log/visoes.ts';
 
@@ -116,7 +123,7 @@ document.addEventListener('astro:page-load', () => {
 
   let reais: RegistroLog[] = [];
   try {
-    const parsed = JSON.parse(document.querySelector('#log-dados')?.textContent || '{}');
+    const parsed = JSON.parse(document.querySelector<HTMLElement>('#log-dados')?.dataset.registros || '{}');
     reais = Array.isArray(parsed.registros) ? parsed.registros.filter(registroValido) : [];
   } catch {
     reais = [];
@@ -142,7 +149,7 @@ document.addEventListener('astro:page-load', () => {
   const btnProxima = q<HTMLButtonElement>('[data-lg-proxima]');
 
   // "Simulação" também pode ser escolhida em Pessoa.
-  const autoresExtras = [...new Set(todos.map((r) => r.autor))].filter((a) => ![...campoAutor.options].some((o) => o.value === a));
+  const autoresExtras = [...new Set(todos.map((r) => r.autor).filter(Boolean))].filter((a) => ![...campoAutor.options].some((o) => o.value === a));
   for (const a of autoresExtras.sort((x, y) => x.localeCompare(y, 'pt-BR'))) {
     const o = el('option', a);
     o.value = a;
@@ -191,7 +198,7 @@ document.addEventListener('astro:page-load', () => {
       par('Exceção — tipo', exc.tipo);
       par('Exceção — motivo', exc.motivo);
     }
-    par('Registrado por', `${r.autor} · ${rotuloOrigem(r.origem)} · ${dataHoraBr(r.em)}`);
+    par('Registrado por', `${r.autor ? r.autor + ' · ' : ''}${rotuloOrigem(r.origem)} · ${dataHoraBr(r.em)}`);
     if (r.simulado) par('Situação', 'Simulação: nada foi gravado.');
     td.append(dl);
     if (Array.isArray(r.campos) && r.campos.length) {

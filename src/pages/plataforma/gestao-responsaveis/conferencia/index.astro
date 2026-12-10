@@ -1,0 +1,151 @@
+---
+import { env } from 'cloudflare:workers';
+import Platform from '../../../../layouts/Platform.astro';
+import Voltar from '../../../../components/navegacao/Voltar.astro';
+import { assinatura, gravarConferencia, MAX_TAREFAS_POR_OPERACAO, gruposConferencia, lerConferencia, podeConferir, sugerirPessoa, tarefaLigavel } from '../../../../lib/cronograma/conferencia.ts';
+import { areaAtual, areasChefiadas, lerEquipe, type Equipe } from '../../../../lib/cronograma/equipe.ts';
+import { lerFormularioEquipe } from '../../../../lib/cronograma/equipe-http.ts';
+import { limitadorDoAmbiente } from '../../../../lib/seguranca/limite.ts';
+import { usuarioPode } from '../../../../lib/usuarios/index.ts';
+import { aquiDe, comVolta, voltaSegura } from '../../../../lib/navegacao/volta.ts';
+import { hrefFicha } from '../../../../lib/carteira/ficha.ts';
+import { urlCronograma } from '../../../../lib/cronograma/navegacao.ts';
+import '../../../../styles/equipe-tarefas.css';
+
+export const prerender = false;
+Astro.response.headers.set('Cache-Control', 'private, no-store');
+const usuario = Astro.locals.usuario;
+const permitido = usuarioPode(usuario, 'gerir_tarefas');
+let equipe: Equipe | null = null;
+let erro = '';
+if (Astro.request.method === 'POST') {
+  const pedido = await lerFormularioEquipe(Astro.request, usuario, async () => {
+    if (!permitido) return false;
+    equipe = await lerEquipe(env, usuario);
+    return podeConferir(equipe);
+  }, limitadorDoAmbiente(env));
+  if ('erro' in pedido) {
+    Astro.response.status = pedido.status;
+    erro = pedido.erro;
+  } else {
+    const status = equipe ? await gravarConferencia(equipe, pedido.campos) : 403;
+    if (status === 200) return Astro.redirect(Astro.url.pathname, 303);
+    Astro.response.status = status;
+    erro = status === 409 ? 'Os dados mudaram. Confira as tarefas e tente de novo.' : 'Não foi possível concluir a ligação.';
+  }
+}
+equipe = permitido ? await lerEquipe(env, usuario) : null;
+const pode = podeConferir(equipe);
+const admin = equipe?.ator.perfil === 'admin';
+const exemplo = !Astro.locals.repositorio?.podeGravar && permitido;
+if (!pode && !exemplo && !erro) Astro.response.status = 403;
+const dados = pode && equipe ? await lerConferencia(equipe) : null;
+const chefiadas = equipe ? areasChefiadas(equipe) : new Set<string>();
+const pessoas = equipe ? [...equipe.pessoas.values()].filter((p) => {
+  if (admin) return true;
+  const a = areaAtual(equipe!, p.id);
+  return !!a && chefiadas.has(a.id);
+}) : [];
+const tipos = admin ? ['area', 'pessoa'] as const : ['pessoa'] as const;
+const grupos = dados ? await Promise.all(tipos.map(async (tipo) => ({
+  tipo,
+  linhas: await Promise.all(gruposConferencia(dados.tarefas, tipo).map(async ([chave, g]) => {
+    const abertas = g.tarefas.filter(tarefaLigavel);
+    const ligacao = dados.ligacoes.find((l) => l.tipo === tipo && l.chave_nome === chave);
+    const opcoes = (tipo === 'area' ? equipe!.areas.filter((a) => a.ativa === 1) : pessoas)
+      .filter((p) => !ligacao || p.id === ligacao.alvo_id);
+    return { ...g, chave, abertas, opcoes, sugestao: sugerirPessoa(g.nome, opcoes),
+      revisoes: await assinatura(abertas), individuais: new Map(await Promise.all(abertas.map(async (t) => [t.id, await assinatura([t])] as const))) };
+  })),
+}))) : [];
+const ligacoes = dados ? await Promise.all(dados.ligacoes.map(async (l) => {
+  const tarefas = dados.tarefas.filter((t) => t.ligacao_id === l.id && tarefaLigavel(t));
+  const nome = l.tipo === 'pessoa' ? equipe!.pessoas.get(l.alvo_id)?.nome ?? 'Responsável inativo' :
+    equipe!.areas.find((a) => a.id === l.alvo_id)?.nome ?? 'Área inativa';
+  return { ...l, nome, revisoes: await assinatura(tarefas), quantidade: tarefas.length };
+})) : [];
+const aqui = aquiDe(Astro.url);
+---
+<Platform title="Conferência de nomes" slug="gestao-responsaveis">
+  <Voltar slot="contexto" volta={voltaSegura(Astro.url.searchParams.get('volta'), Astro.url.origin)} padrao={{ href: '/plataforma/gestao-responsaveis/', texto: 'Responsáveis' }} />
+  <div class="equipe-tarefas">
+    <div>
+      <h1>Conferência de nomes</h1>
+      <p>Ligue os nomes antigos das tarefas abertas a áreas e pessoas cadastradas. O texto original fica na tarefa.</p>
+      <p>Cada operação trata no máximo {MAX_TAREFAS_POR_OPERACAO} tarefas. Em ligações maiores, repita a operação até acabar.</p>
+      {admin && <a href={comVolta('/plataforma/areas/', aqui)}>Áreas da equipe</a>}
+    </div>
+    {erro && <p role="alert">{erro}</p>}
+    {!dados && <p>{exemplo ? 'A conferência está disponível quando o banco da prefeitura está conectado.' : 'Sem permissão.'}</p>}
+    {grupos.map(({ tipo, linhas }) => (
+      <section class="card">
+        <h2>{tipo === 'area' ? 'Áreas em texto' : 'Responsáveis em texto'}</h2>
+        {linhas.length === 0 && <p>Nenhum nome para conferir.</p>}
+        {linhas.map((g) => (
+          <details>
+            <summary>{g.nome} · {g.tarefas.length} {g.tarefas.length === 1 ? 'tarefa' : 'tarefas'}</summary>
+            <ul>
+              {g.tarefas.map((t) => (
+                <li>
+                  <a href={comVolta(urlCronograma(t.cronograma_id, { aba: 'tarefas', tarefa: t.id }), aqui)}>{t.nome}</a>
+                  {t.projeto_id ? <> · <a href={hrefFicha(t.projeto_id, aqui)}>{t.titulo}</a></> : ' · Sem obra'}
+                  {t.fim_real && ' · Concluída'}
+                  {t.unidade && ` · ${t.unidade}`}
+                  {g.opcoes.length > 0 && g.individuais.has(t.id) && (
+                    <form method="post" data-astro-reload>
+                      <input type="hidden" name="tipo" value={tipo} />
+                      <input type="hidden" name="chave" value={g.chave} />
+                      <input type="hidden" name="tarefa" value={t.id} />
+                      <input type="hidden" name="revisoes" value={g.individuais.get(t.id)} />
+                      <label>{tipo === 'area' ? 'Área cadastrada' : 'Pessoa cadastrada'}
+                        <select name="alvo" required>
+                          <option value="">Selecione</option>
+                          {g.opcoes.map((p) => <option value={p.id} selected={p.id === g.sugestao}>{p.nome}</option>)}
+                        </select>
+                      </label>
+                      <button name="acao" value="ligar" type="submit">Ligar esta tarefa</button>
+                    </form>
+                  )}
+                </li>
+              ))}
+            </ul>
+            {g.opcoes.length > 0 && g.abertas.length > 1 && (
+              <form method="post" data-astro-reload>
+                <input type="hidden" name="tipo" value={tipo} />
+                <input type="hidden" name="chave" value={g.chave} />
+                <input type="hidden" name="revisoes" value={g.revisoes} />
+                <label>{tipo === 'area' ? 'Área para todas' : 'Pessoa para todas'}
+                  <select name="alvo" required>
+                    <option value="">Selecione</option>
+                    {g.opcoes.map((p) => <option value={p.id} selected={p.id === g.sugestao}>{p.nome}</option>)}
+                  </select>
+                </label>
+                <button name="acao" value="ligar" type="submit">{g.abertas.length > MAX_TAREFAS_POR_OPERACAO
+                  ? `Ligar ${MAX_TAREFAS_POR_OPERACAO} das ${g.abertas.length} tarefas abertas com obra`
+                  : `Ligar as ${g.abertas.length} tarefas abertas com obra`}</button>
+              </form>
+            )}
+          </details>
+        ))}
+      </section>
+    ))}
+    {dados && (
+      <section class="card">
+        <h2>Ligações vigentes</h2>
+        {!ligacoes.length && <p>Nenhuma ligação vigente.</p>}
+        {ligacoes.sort((a, b) => a.chave_nome.localeCompare(b.chave_nome, 'pt-BR')).map((l) => (
+          <form method="post" data-astro-reload>
+            <span>{l.chave_nome} → {l.nome} · {l.quantidade} em aberto</span>
+            <input type="hidden" name="ligacao" value={l.id} />
+            <input type="hidden" name="revisoes" value={l.revisoes} />
+            <button name="acao" value="desfazer" type="submit">{l.quantidade > MAX_TAREFAS_POR_OPERACAO
+              ? `Desfazer em partes (${MAX_TAREFAS_POR_OPERACAO} de ${l.quantidade})` : 'Desfazer ligação'}</button>
+          </form>
+        ))}
+        {admin && dados.tarefas.filter((t) => t.responsavel_usuario_id && !equipe!.pessoas.has(t.responsavel_usuario_id)).map((t) => (
+          <p><a href={comVolta(urlCronograma(t.cronograma_id, { aba: 'tarefas', tarefa: t.id }), aqui)}>{t.nome}</a> · {t.responsavel} · Responsável inativo</p>
+        ))}
+      </section>
+    )}
+  </div>
+</Platform>

@@ -12,7 +12,7 @@ const PESSOA_B = `Pessoa Teste B ${token}`;
 const PESSOA_C = `Pessoa Teste C ${token}`;
 const MOTIVO_XSS = '<img src=x onerror=alert(1)>';
 const semRolagem = (page: Page) => page.evaluate(() => document.documentElement.scrollWidth <= document.documentElement.clientWidth);
-const HEADER_CSV = 'Pessoa;Área;Tarefa;Fase;Cronograma;Projeto;Com a pessoa desde;Dias com a pessoa (agora);Dias com a pessoa (total na tarefa);Duração prevista (dias);Situação';
+const HEADER_CSV = 'Grupo;Área;Obra;Pessoa;Tarefa;Situação;Prazo;Fim real;Último comentário;Fase;Cronograma;Com a pessoa desde;Dias com a pessoa (agora);Dias com a pessoa (total na tarefa);Duração prevista (dias);Situação do tempo;Abertas;Atrasadas;Concluídas no prazo;Concluídas fora do prazo;Concluídas sem registro;Dias parados;Em andamento;A iniciar;Dias em mãos;Atenção;Urgente;Valor estimado;Valor utilizado';
 
 async function enviarFormulario(page: Page, campos: Record<string, string>) {
   const dlg = page.locator('[data-cr-dialogo]');
@@ -99,7 +99,7 @@ test('base carregada: troca o responsável, abre o painel Responsáveis e volta 
   await expect(page.locator('[data-voltar]')).toHaveText('← Voltar para Responsáveis');
   await page.locator('[data-voltar] a').click();
   await expect(page).toHaveURL(new RegExp(`/plataforma/gestao-responsaveis/\\?pessoa=${encodeURIComponent(PESSOA_C).replaceAll('%20', '(%20|\\+)')}`));
-  await expect(page.locator('select[name="pessoa"]')).toHaveValue(PESSOA_C);
+  await expect(page.locator('select[name="pessoa"] option:checked')).toHaveText(PESSOA_C);
 });
 
 test('abuso das rotas: origem alheia, formato, versão velha, corpo grande, cronograma inexistente e projeto repetido', async ({ page, request }) => {
@@ -122,7 +122,7 @@ test('abuso das rotas: origem alheia, formato, versão velha, corpo grande, cron
 });
 
 test('layout: sem rolagem horizontal em 1280 e 390 px e sem violação séria nos dois temas', async ({ page }) => {
-  const paginas = ['/plataforma/cronograma/C-exemplo-002/?aba=tarefas', '/plataforma/cronograma/novo/', '/plataforma/gestao-responsaveis/'];
+  const paginas = ['/plataforma/cronograma/C-exemplo-002/?aba=tarefas', '/plataforma/cronograma/novo/', '/plataforma/gestao-responsaveis/', '/plataforma/areas/', '/plataforma/gestao-responsaveis/conferencia/'];
   for (const largura of [1280, 390]) {
     await page.setViewportSize({ width: largura, height: 900 });
     for (const caminho of paginas) {
@@ -132,7 +132,7 @@ test('layout: sem rolagem horizontal em 1280 e 390 px e sem violação séria no
   }
   await page.setViewportSize({ width: 1280, height: 900 });
   for (const tema of ['light', 'dark']) {
-    for (const caminho of ['/plataforma/gestao-responsaveis/', '/plataforma/cronograma/C-exemplo-002/?aba=tarefas']) {
+    for (const caminho of ['/plataforma/gestao-responsaveis/', '/plataforma/cronograma/C-exemplo-002/?aba=tarefas', '/plataforma/areas/', '/plataforma/gestao-responsaveis/conferencia/']) {
       await page.goto(caminho);
       await page.evaluate((t) => { document.documentElement.dataset.theme = t; }, tema);
       const r = await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa', 'wcag21aa', 'wcag22aa']).analyze();

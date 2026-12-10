@@ -9,6 +9,9 @@ import { AVISO_SIMULACAO_SALA } from '../../../lib/sala/simulacao.ts';
 import { nomeEtapa } from '../../../lib/carteira/simulacao.ts';
 import { situacaoPrazo } from '../../../lib/carteira/visoes.ts';
 import { dataBr, indicadoresSala, pautaReuniao, textoPrazo } from '../../../lib/sala/visoes.ts';
+import { env } from 'cloudflare:workers';
+import { escopoPessoas, lerEquipe, ordemNome } from '../../../lib/cronograma/equipe.ts';
+import { hojeEmBrasilia } from '../../../lib/datas.ts';
 import { diasEntre } from '../../../lib/cronograma/visoes.ts';
 import Voltar from '../../../components/navegacao/Voltar.astro';
 import { aquiDe, comVolta, voltaSegura } from '../../../lib/navegacao/volta.ts';
@@ -19,11 +22,13 @@ const s = carregarSalas().salas.find(s => s.id === Astro.params.id);
 if (!s) return new Response('Página não encontrada', { status: 404 });
 const volta = voltaSegura(Astro.url.searchParams.get('volta'), Astro.url.origin);
 const aqui = aquiDe(Astro.url);
-const hoje = new Date().toISOString().slice(0, 10);
+const hoje = hojeEmBrasilia();
+const equipe = await lerEquipe(env, Astro.locals.usuario);
+const podeVerPessoas = escopoPessoas(Astro.locals.usuario, equipe, !Astro.locals.repositorio?.podeGravar).admin;
 const carteira = carregarCarteira();
 const cronogramas = carregarCronogramas().cronogramas;
 const ind = indicadoresSala(s, carteira, cronogramas, hoje);
-const pauta = pautaReuniao(s, carteira, hoje);
+const pauta = pautaReuniao(podeVerPessoas ? s : { ...s, raid: s.raid.map((i) => ({ ...i, responsavel: null })) }, carteira, hoje);
 const encerrada = s.situacao === 'resolvida' || s.situacao === 'encerrada';
 const projetos = s.projetos.map((id) => ({
   id,
@@ -69,8 +74,8 @@ const ordenar = (l: ItemRaid[]) => [...l].sort((a, b) => (a.prazo ?? '9999') < (
         <dt>Por que foi aberta</dt><dd>{s.motivo_abertura}</dd>
         <dt>Prazo</dt><dd>{dataBr(s.prazo)} ({textoPrazo(ind.diasParaPrazo)})</dd>
         <dt>Aberta em</dt><dd>{dataBr(s.aberta_em)}</dd>
-        <dt>Dono</dt><dd>{s.dono}</dd>
-        <dt>Equipe</dt><dd>{s.equipe.join(', ')}</dd>
+        {podeVerPessoas && <><dt>Dono</dt><dd>{s.dono}</dd>
+        <dt>Equipe</dt><dd>{[...s.equipe].sort(ordemNome).join(', ')}</dd></>}
         <dt>Cadência</dt><dd>{ROTULO_CADENCIA[s.cadencia]}</dd>
         <dt>Escalonamento</dt><dd>{ROTULO_ESCALONAMENTO[s.escalonamento]}</dd>
         <dt>Projetos</dt>
@@ -120,6 +125,7 @@ const ordenar = (l: ItemRaid[]) => [...l].sort((a, b) => (a.prazo ?? '9999') < (
       <div class="sl-raid">
         {colunas.map((col) => {
           const itens = ordenar(s.raid.filter((i) => i.tipo === col.tipo));
+          if (podeVerPessoas) itens.sort((a, b) => ordemNome(a.responsavel ?? '', b.responsavel ?? ''));
           return (
             <section class="sl-coluna" aria-labelledby={`sl-col-${col.tipo}`} data-sl-coluna={col.tipo}>
               <header>
@@ -134,8 +140,8 @@ const ordenar = (l: ItemRaid[]) => [...l].sort((a, b) => (a.prazo ?? '9999') < (
                     <li class={`sl-item${venc ? ' sl-vencida' : ''}`}>
                       <p class="sl-item-texto">{venc && <span class="sl-selo-venc">Vencida</span>} {i.descricao}</p>
                       <p class="sl-item-meta">
-                        {i.responsavel ?? 'Sem responsável'}
-                        {i.prazo && <> · Prazo {dataBr(i.prazo)}{venc && ` (vencida há ${-diasEntre(hoje, i.prazo)} dias)`}</>}
+                        {podeVerPessoas && (i.responsavel ?? 'Sem responsável')}
+                        {i.prazo && <>{podeVerPessoas && ' · '}Prazo {dataBr(i.prazo)}{venc && ` (vencida há ${-diasEntre(hoje, i.prazo)} dias)`}</>}
                         {' · '}{ROTULO_SITUACAO_RAID[i.situacao]}
                         {i.impacto && <> · Impacto {rotImpacto[i.impacto]}</>}
                         {i.probabilidade && <> · Probabilidade {rotProb[i.probabilidade]}</>}
@@ -212,7 +218,7 @@ const ordenar = (l: ItemRaid[]) => [...l].sort((a, b) => (a.prazo ?? '9999') < (
 
     {!encerrada && (
       <>
-        <script type="application/json" id="sl-busca-dados" is:inline set:html={dadosBusca}></script>
+        <div id="sl-busca-dados" hidden data-projetos={dadosBusca}></div>
         <dialog id="sl-incluir-dialog" class="cart-dialogo" aria-labelledby="sl-incluir-titulo">
           <form data-sl-incluir-form>
             <h2 id="sl-incluir-titulo">Incluir projeto na sala</h2>
@@ -380,7 +386,7 @@ document.addEventListener('astro:page-load', () => {
   type ProjBusca = { id: string; nome: string; orgao: string | null; sei: string[]; macroetapa: string | null };
   let todos: ProjBusca[] = [];
   try {
-    todos = JSON.parse(document.querySelector('#sl-busca-dados')?.textContent || '[]');
+    todos = JSON.parse(document.querySelector<HTMLElement>('#sl-busca-dados')?.dataset.projetos || '[]');
   } catch {
     todos = [];
   }

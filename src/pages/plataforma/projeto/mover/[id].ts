@@ -2,7 +2,8 @@ export const prerender = false;
 // POST /plataforma/projeto/mover/<id>/ — muda a macroetapa do projeto (E7/B3: Kanban e Pendências de etapa). Protegido pelo login da plataforma.
 // Ordem (igual à da edição): origem, perfil, formato, limite de requisições e tamanho ANTES de ler o corpo. A prefeitura e o autor vêm da sessão.
 import type { APIRoute } from 'astro';
-import { env } from 'cloudflare:workers';
+import { env, waitUntil } from 'cloudflare:workers';
+import { avisarMacroetapa } from '../../../../lib/cronograma/avisos.ts';
 import { LIMITE_CORPO_MOVER, moverProjeto, podeMover } from '../../../../lib/carteira/mover.ts';
 import { mesmaOrigem } from '../../../../lib/documentos/http.ts';
 import { dentroDoLimite, limitadorDoAmbiente } from '../../../../lib/seguranca/limite.ts';
@@ -43,5 +44,8 @@ export const POST: APIRoute = async ({ request, locals, params }) => {
   try { corpo = JSON.parse(texto); } catch { return json(400, { ok: false, erro: 'Pedido de mudança inválido.' }); }
   const r = await moverProjeto(contexto, String(params.id ?? ''), corpo);
   if (!r.ok) return json(r.status, { ok: false, erro: r.erro, ...(r.faltando ? { faltando: r.faltando } : {}), ...(r.forcavel ? { forcavel: true } : {}) });
+  // L5: aviso simulado para quem tem tarefa aberta na obra. Roda depois da resposta e nunca derruba a mudança.
+  const prefeitura = contexto.repositorio.prefeituraId;
+  if (prefeitura) waitUntil(avisarMacroetapa(env, prefeitura, String(params.id)));
   return json(200, { ok: true, revisao: r.revisao, macroetapa: r.macroetapa, saida: r.saida, forcado: r.forcado });
 };

@@ -8,6 +8,7 @@ import { ID_FICHA } from '../../../lib/carteira/ficha.ts';
 import { carregarCronogramas } from '../../../lib/cronograma/carga.ts';
 import { ROTA_CRONOGRAMAS, rotuloVoltaCronograma, urlCronograma, voltaCronograma } from '../../../lib/cronograma/navegacao.ts';
 import { usuarioPode } from '../../../lib/usuarios/index.ts';
+import { aquiDe, comVolta } from '../../../lib/navegacao/volta.ts';
 
 export const prerender = false;
 const pode = usuarioPode(Astro.locals.usuario, 'editar_projeto');
@@ -20,6 +21,8 @@ const elegiveis = carregarCarteira().projetos
   .filter((p) => !comCronograma.has(p.id))
   .sort((a, b) => a.nome.localeCompare(b.nome, 'pt-BR'));
 const pedido = Astro.url.searchParams.get('projeto') ?? '';
+const modelos = pode && gravacaoOk ? (await Astro.locals.repositorio!.listarModelosCronograma?.()) ?? [] : [];
+const admin = usuarioPode(Astro.locals.usuario, 'gerir_modelos');
 let aviso: string | null = null;
 let existente: string | null = null;
 let escolhido = '';
@@ -53,18 +56,34 @@ if (pedido) {
       <label>Projeto *
         <select name="projeto_id" required>
           <option value="">Escolha o projeto</option>
-          {elegiveis.map((p) => <option value={p.id} selected={p.id === escolhido}>{p.id} · {p.nome}</option>)}
+          {elegiveis.map((p) => <option value={p.id} data-tipo={p.tipo ?? ''} selected={p.id === escolhido}>{p.id} · {p.nome}</option>)}
         </select>
       </label>
       <label>Título
         <input name="titulo" maxlength="200" autocomplete="off" />
         <span class="cr-ajuda">Vazio = nome do projeto</span>
       </label>
+      {modelos.length > 0 && (
+        <>
+          <label>Modelo de cronograma
+            <select name="modelo_id" data-cr-modelo>
+              <option value="">Sem modelo (cronograma vazio)</option>
+              {modelos.map((m) => <option value={m.id} data-tipo={m.tipo_obra}>{m.nome} ({m.tipo_obra}, {m.tarefas} {m.tarefas === 1 ? 'tarefa' : 'tarefas'})</option>)}
+            </select>
+            <span class="cr-ajuda">Aparecem só os modelos do tipo da obra escolhida.</span>
+          </label>
+          <label data-cr-inicio hidden>Data de início *
+            <input type="date" name="data_inicio" min="2000-01-01" max="2100-12-31" />
+            <span class="cr-ajuda">As datas das tarefas são contadas em dias corridos a partir daqui.</span>
+          </label>
+        </>
+      )}
       {elegiveis.length === 0 && <p class="cr-ajuda">Todos os projetos da carteira já têm cronograma.</p>}
       <div class="cr-erro" role="alert" data-cr-erro></div>
       <div class="actions"><button type="submit" class="primary" data-cr-criar>Criar cronograma</button></div>
     </form>
   )}
+  {admin && <p><a href={comVolta('/plataforma/modelos-cronograma/', aquiDe(Astro.url))}>Modelos de cronograma</a></p>}
 </Platform>
 <script>
 import { enviar, ROTA_CRIAR } from '../../../lib/cronograma/editor-cliente.ts';
@@ -75,12 +94,30 @@ document.addEventListener('astro:page-load', () => {
   form.dataset.pronto = 'sim';
   const erro = form.querySelector<HTMLElement>('[data-cr-erro]')!;
   const botao = form.querySelector<HTMLButtonElement>('[data-cr-criar]')!;
+  const projeto = form.querySelector<HTMLSelectElement>('select[name="projeto_id"]')!;
+  const modelo = form.querySelector<HTMLSelectElement>('[data-cr-modelo]');
+  const inicio = form.querySelector<HTMLElement>('[data-cr-inicio]');
+  const filtrar = () => {
+    if (!modelo || !inicio) return;
+    const tipo = projeto.selectedOptions[0]?.dataset.tipo ?? '';
+    for (const o of modelo.options) {
+      if (!o.value) continue;
+      o.hidden = o.disabled = o.dataset.tipo !== tipo;
+      if (o.disabled && o.selected) modelo.value = '';
+    }
+    inicio.hidden = !modelo.value;
+    inicio.querySelector('input')!.required = !!modelo.value;
+  };
+  projeto.addEventListener('change', filtrar);
+  modelo?.addEventListener('change', filtrar);
+  filtrar();
   form.addEventListener('submit', async (ev) => {
     ev.preventDefault();
     erro.textContent = '';
     botao.disabled = true;
     const dados = new FormData(form);
-    const r = await enviar(ROTA_CRIAR, { projeto_id: String(dados.get('projeto_id') ?? ''), titulo: String(dados.get('titulo') ?? '').trim(), volta: form.dataset.volta || null });
+    const r = await enviar(ROTA_CRIAR, { projeto_id: String(dados.get('projeto_id') ?? ''), titulo: String(dados.get('titulo') ?? '').trim(),
+      ...(dados.get('modelo_id') ? { modelo_id: String(dados.get('modelo_id')), data_inicio: String(dados.get('data_inicio') ?? '') } : {}), volta: form.dataset.volta || null });
     if (r.ok && typeof r.dados.url === 'string' && r.dados.url.startsWith('/plataforma/cronograma/')) {
       location.assign(r.dados.url);
       return;

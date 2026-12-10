@@ -6,4 +6,4 @@ import { atenderGravacao } from '../../../../lib/cronograma/http.ts';
 import { limitadorDoAmbiente } from '../../../../lib/seguranca/limite.ts';
 
 export const POST: APIRoute = ({ request, locals, params }) =>
-  atenderGravacao(request, { usuario: locals.usuario, repositorio: locals.repositorio }, limitadorDoAmbiente(env), String(params.id ?? ''));
+  atenderGravacao(request, { usuario: locals.usuario, repositorio: locals.repositorio, central: env.DB_CENTRAL }, limitadorDoAmbiente(env), String(params.id ?? ''));
