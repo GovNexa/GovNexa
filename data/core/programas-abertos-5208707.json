@@ -2,9 +2,9 @@
  "proveniencia": {
   "fonte": "Transferegov — arquivo aberto siconv_programa.zip (Discricionárias e Legais)",
   "url_origem": "https://api-publica.transferegov.gestao.gov.br/downloads/dadosgov/siconv_programa.zip",
-  "data_referencia": "Sat, 28 Nov 2026 11:17:37 GMT",
-  "data_coleta": "2026-11-28T13:07:54.839Z",
-  "id_carga": "programas-abertos-2026-11-28"
+  "data_referencia": "Thu, 10 Dec 2026 11:15:17 GMT",
+  "data_coleta": "2026-12-10T12:56:18.263Z",
+  "id_carga": "programas-abertos-2026-12-10"
  },
  "criterio": "situação DISPONIBILIZADO, com algum prazo (proposta, emendas ou beneficiário específico) igual ou posterior à data da coleta, aberto a \"Administração Pública Municipal\" na UF do município (ou sem UF). Classificação por tema = correspondência de palavras-chave de data/config/temas.json (rascunho, a validar).",
  "municipio": {
@@ -12,161 +12,28 @@
   "uf": "GO"
  },
  "resumo": {
-  "linhas_lidas": 1259659,
-  "programas_abertos_no_pais": 170,
-  "programas_elegiveis_ao_municipio": 58,
-  "sem_tema_classificado": 2
+  "linhas_lidas": 1260911,
+  "programas_abertos_no_pais": 211,
+  "programas_elegiveis_ao_municipio": 68,
+  "sem_tema_classificado": 1
  },
  "programas": [
   {
-   "codigo": "5300020260002",
-   "nome": "Ação 214S - Rotas de Integração Nacional - RP2",
-   "orgao_superior": "MINISTÉRIO DA INTEGRAÇÃO E DO DESENVOLVIMENTO REGIONAL",
+   "codigo": "5400020260021",
+   "nome": "Fomento a Eventos Tur�sticos - Emendas Parlamentares de Comiss�",
+   "orgao_superior": "MINISTERIO DO TURISMO",
    "modalidade": "CONVENIO",
-   "acao_orcamentaria": "2317214S",
-   "disponibilizado_em": "2026-02-19",
-   "prazos": {
-    "proposta_ate": "2026-11-30",
-    "emendas_ate": null,
-    "beneficiario_especifico_ate": null
-   },
-   "publico": [
-    "Administração Pública Estadual ou do Distrito Federal",
-    "Consórcio Público",
-    "Empresa pública/Sociedade de economia mista",
-    "Administração Pública Municipal"
-   ],
-   "ufs": [
-    "AC",
-    "AL",
-    "AM",
-    "AP",
-    "BA",
-    "CE",
-    "DF",
-    "ES",
-    "GO",
-    "MA",
-    "MG",
-    "MS",
-    "MT",
-    "PA",
-    "PB",
-    "PE",
-    "PI",
-    "PR",
-    "RJ",
-    "RN",
-    "RO",
-    "RR",
-    "RS",
-    "SC",
-    "SE",
-    "SP",
-    "TO"
-   ],
-   "temas": [
-    "desenvolvimento_economico"
-   ],
-   "texto_oficial": {
-    "descricao": "As Rotas de Integração Nacional são redes de Arranjos Produtivos Locais - APLs. Os beneficiários da Ação são produtores e população das áreas de abrangência dos Polos das Rotas de Integração Nacional. Poderão ser apoiadas ações de qualificação técnica e gerencial dos atores vinculados às cadeias produtivas apoiadas pela iniciativa Rotas de Integração Nacional (Portaria nº 080/2018-MI): cursos, palestras, capacitações, oficinas, workshop, treinamentos e dias de campo, como: a) Fortalecimento do cooperativismo e associativismo: cursos, palestras, capacitações, oficinas, workshop, treinamentos e dias de campo; b) Análise de mercado e estratégias comerciais: plano de negócio, estudo de mercado, estudo de viabilidade técnico, econômico, financeira e ambiental, identificação geográfica – IG e denominação de origem; c) Pesquisa e desenvolvimento de novas tecnologias: pesquisa agropecuária, captação, geração e distribuição de energias renováveis e de recursos hídricos (água potável e reuso), aplicativos, novas aplicações de produtos, comunicação, logística; d) Divulgação impressa e digital das atividades relacionadas ao ciclo de vida dos projetos; e) Aquisição de insumos agropecuário.",
-    "observacao": "As propostas devem ser apresentadas de acordo com o Manual da Ação 214S, anexo.",
-    "criterios": "Existência de dotação orçamentária; disponibilização de limite orçamentário pelos órgãos setoriais responsáveis; atendimento às diretrizes e procedimentos estabelecidos em Portaria e aos princípios da legalidade, eficiência, eficácia, efetividade, publicidade, moralidade e economicidade.",
-    "chamamento": "NÃO",
-    "qualificacao": "Proposta Voluntária",
-    "links": [],
-    "mencoes": []
-   },
-   "subtipo": null,
-   "subtipo_descricao": null,
-   "historico": {
-    "propostas_total": 569,
-    "propostas_municipais": 553,
-    "valor_global_municipal": {
-     "minimo": 79166.67,
-     "mediana": 1001200,
-     "maximo": 50000000
-    },
-    "contrapartida_pct_mediana": 0.2,
-    "valor_repasse_municipal": {
-     "minimo": 78375,
-     "mediana": 1000000,
-     "maximo": 49950000
-    },
-    "municipios_do_estado": [
-     {
-      "municipio": "ANHANGUERA",
-      "valor": 199800,
-      "situacao": "Proposta/Plano de Trabalho Enviado para Análise"
-     },
-     {
-      "municipio": "DAMIANÓPOLIS",
-      "valor": 1500000,
-      "situacao": "Proposta/Plano de Trabalho Enviado para Análise"
-     },
-     {
-      "municipio": "ANHANGUERA",
-      "valor": 249750,
-      "situacao": "Proposta/Plano de Trabalho Enviado para Análise"
-     },
-     {
-      "municipio": "ANHANGUERA",
-      "valor": 599400,
-      "situacao": "Proposta/Plano de Trabalho Enviado para Análise"
-     },
-     {
-      "municipio": "ANHANGUERA",
-      "valor": 199800,
-      "situacao": "Proposta/Plano de Trabalho Enviado para Análise"
-     },
-     {
-      "municipio": "SÃO DOMINGOS",
-      "valor": 499500,
-      "situacao": "Proposta/Plano de Trabalho Enviado para Análise"
-     },
-     {
-      "municipio": "SILVÂNIA",
-      "valor": 960000,
-      "situacao": "Proposta/Plano de Trabalho Enviado para Análise"
-     },
-     {
-      "municipio": "CRISTALINA",
-      "valor": 1500000,
-      "situacao": "Proposta/Plano de Trabalho Enviado para Análise"
-     },
-     {
-      "municipio": "ANHANGUERA",
-      "valor": 199800,
-      "situacao": "Proposta/Plano de Trabalho Enviado para Análise"
-     },
-     {
-      "municipio": "DOVERLÂNDIA",
-      "valor": 599400,
-      "situacao": "Proposta/Plano de Trabalho Enviado para Análise"
-     }
-    ],
-    "municipios_do_estado_total": 11,
-    "capitais_que_propuseram": [
-     "PALMAS/TO"
-    ]
-   }
-  },
-  {
-   "codigo": "5300020260014",
-   "nome": "A??o 00SX - Apoio a Projetos de Desenvolvimento Sustent?vel Local Integrado - RP8 - CINDRE",
-   "orgao_superior": "MINISTÉRIO DA INTEGRAÇÃO E DO DESENVOLVIMENTO REGIONAL",
-   "modalidade": "CONVENIO",
-   "acao_orcamentaria": "231700SX",
-   "disponibilizado_em": "2026-03-19",
+   "acao_orcamentaria": "232320Y3",
+   "disponibilizado_em": "2026-05-11",
    "prazos": {
     "proposta_ate": null,
-    "emendas_ate": "2026-11-30",
-    "beneficiario_especifico_ate": "2026-11-30"
+    "emendas_ate": "2026-12-11",
+    "beneficiario_especifico_ate": "2026-12-11"
    },
    "publico": [
-    "Administração Pública Municipal",
-    "Administração Pública Estadual ou do Distrito Federal",
     "Consórcio Público",
+    "Administração Pública Estadual ou do Distrito Federal",
+    "Administração Pública Municipal",
     "Empresa pública/Sociedade de economia mista"
    ],
    "ufs": [
@@ -199,12 +66,12 @@
     "TO"
    ],
    "temas": [
-    "desenvolvimento_economico"
+    "turismo"
    ],
    "texto_oficial": {
-    "descricao": "A A??o atende a projetos para o Desenvolvimento Sustent?vel constantes no Manual de A??es do MIDR: aquisi??o de m?quinas e equipamentos de apoio ? produ??o; desenvolvimento e implanta??o de tecnologias sustent?veis e inovadoras de apoio ? produ??o; obras de pavimenta??o de estradas vicinais destinadas ? integra??o com rodovias estaduais e municipais; obras de pavimenta??o de rodovias estaduais e municipais destinadas ao escoamento produtivo; implanta??o de infraestrutura produtiva e obras complementares; desenvolvimento e implanta??o de tecnologias sustent?veis e inovadoras de apoio ? produ??o.",
-    "observacao": "As propostas devem ser apresentadas de acordo com o Manual da A??o 00SX, anexo.",
-    "criterios": "Exist?ncia de dota??o or?ament?ria; disponibiliza??o de limite or?ament?rio pelos ?rg?os setoriais respons?veis; atendimento ?s diretrizes e procedimentos estabelecidos em Portaria e aos princ?pios da legalidade, efici?ncia, efic?cia, efetividade, publicidade, moralidade e economicidade.",
+    "descricao": "A a��o Fomento a Eventos Tur�sticos visa apoiar a realiza��o de eventos que contribuam para a promo��o, o posicionamento, do destino no mercado tur�stico e o fomento da atividade tur�sticas. O apoio do Minist�rio do Turismo est� restrito ao pagamento de cach�s para artistas e/ou bandas musicais; divulga��o do evento; loca��o de itens de estrutura e espa�o e; loca��o ou produ��o de materiais, conforme discriminados na Portaria MTur n� 06/2025. Os recursos ser�o destinados a eventos tur�sticos de abrang�ncia municipal, estadual, regional ou macrorregional, formalmente reconhecidos pelo �rg�o Oficial de Turismo do Estado. No caso de divulga��o e loca��o de espa�os, os limites m�ximos s�o, respectivamente, de 20% e 15% do valor de repasse do conv�nio. A veracidade da documenta��o, inserida na Plataforma TRANSFEREGOV, ser� de responsabilidade do proponente.",
+    "observacao": "",
+    "criterios": "Consideram-se eventos de car�ter tradicional e de not�rio conhecimento popular, aqueles de abrang�ncia Municipal, Estadual, Regional ou Macrorregional, formalmente reconhecidos pelo �rg�o Oficial de Turismo do Estado. O apoio ser� para pagamento de cach�s art�sticos, para divulga��o do evento na m�dia e para estrutura, espa�o e materiais desde que n�o haja cobran�a de ingresso para acesso dos mesmos.MAPA DO TURISMO BRASILEIRO: http://www.mapa.turismo.gov.br",
     "chamamento": "NÃO",
     "qualificacao": "Proposta de Proponente de Emenda Parlamentar,Proposta de Proponente Específico do Concedente",
     "links": [],
@@ -213,362 +80,202 @@
    "subtipo": null,
    "subtipo_descricao": null,
    "historico": {
-    "propostas_total": 803,
-    "propostas_municipais": 788,
+    "propostas_total": 617,
+    "propostas_municipais": 531,
     "valor_global_municipal": {
-     "minimo": 191191.19,
-     "mediana": 604114.5,
-     "maximo": 23786655
+     "minimo": 0.01,
+     "mediana": 310000,
+     "maximo": 6747480
     },
-    "contrapartida_pct_mediana": 1,
+    "contrapartida_pct_mediana": 1.2,
     "valor_repasse_municipal": {
-     "minimo": 191000,
-     "mediana": 573000,
-     "maximo": 23614569
+     "minimo": 0.01,
+     "mediana": 300000,
+     "maximo": 6630127.98
     },
     "municipios_do_estado": [
      {
-      "municipio": "ÁGUAS LINDAS DE GOIÁS",
-      "valor": 1343808,
+      "municipio": "CRIXÁS",
+      "valor": 125000,
+      "situacao": "Proposta/Plano de Trabalho em Complementação"
+     },
+     {
+      "municipio": "LAGOA SANTA",
+      "valor": 199999.99,
       "situacao": "Proposta/Plano de Trabalho Enviado para Análise"
      },
      {
-      "municipio": "ITAUÇU",
-      "valor": 1050500,
-      "situacao": "Proposta/Plano de Trabalho Aprovados"
-     },
-     {
-      "municipio": "PORTEIRÃO",
-      "valor": 533797,
-      "situacao": "Proposta/Plano de Trabalho Aprovados"
-     },
-     {
-      "municipio": "NIQUELÂNDIA",
-      "valor": 387571,
-      "situacao": "Proposta/Plano de Trabalho Aprovados"
-     },
-     {
-      "municipio": "FAZENDA NOVA",
-      "valor": 382000,
-      "situacao": "Proposta/Plano de Trabalho Aprovados"
-     },
-     {
-      "municipio": "FAZENDA NOVA",
-      "valor": 1814500,
-      "situacao": "Proposta/Plano de Trabalho Aprovados"
-     },
-     {
-      "municipio": "PLANALTINA",
-      "valor": 859500,
-      "situacao": "Proposta/Plano de Trabalho Aprovados"
-     },
-     {
-      "municipio": "BURITI ALEGRE",
-      "valor": 1645255,
-      "situacao": "Proposta/Plano de Trabalho Aprovados"
-     },
-     {
-      "municipio": "AMERICANO DO BRASIL",
-      "valor": 764000,
-      "situacao": "Proposta/Plano de Trabalho Aprovados"
-     },
-     {
-      "municipio": "TAQUARAL DE GOIÁS",
-      "valor": 484308,
-      "situacao": "Proposta/Plano de Trabalho Aprovados"
-     }
-    ],
-    "municipios_do_estado_total": 11,
-    "capitais_que_propuseram": [
-     "MANAUS/AM",
-     "MACAPÁ/AP",
-     "PORTO VELHO/RO",
-     "SÃO PAULO/SP",
-     "PORTO ALEGRE/RS"
-    ]
-   }
-  },
-  {
-   "codigo": "5300020260016",
-   "nome": "Ação 00SX - Apoio a Projetos de Desenvolvimento Sustentável Local Integrado - RP8 - CDR",
-   "orgao_superior": "MINISTÉRIO DA INTEGRAÇÃO E DO DESENVOLVIMENTO REGIONAL",
-   "modalidade": "CONVENIO",
-   "acao_orcamentaria": "231700SX",
-   "disponibilizado_em": "2026-03-19",
-   "prazos": {
-    "proposta_ate": null,
-    "emendas_ate": "2026-11-30",
-    "beneficiario_especifico_ate": null
-   },
-   "publico": [
-    "Administração Pública Estadual ou do Distrito Federal",
-    "Empresa pública/Sociedade de economia mista",
-    "Administração Pública Municipal",
-    "Consórcio Público"
-   ],
-   "ufs": [
-    "AC",
-    "AL",
-    "AM",
-    "AP",
-    "BA",
-    "CE",
-    "DF",
-    "ES",
-    "GO",
-    "MA",
-    "MG",
-    "MS",
-    "MT",
-    "PA",
-    "PB",
-    "PE",
-    "PI",
-    "PR",
-    "RJ",
-    "RN",
-    "RO",
-    "RR",
-    "RS",
-    "SC",
-    "SE",
-    "SP",
-    "TO"
-   ],
-   "temas": [
-    "desenvolvimento_economico"
-   ],
-   "texto_oficial": {
-    "descricao": "A Ação atende a projetos para o Desenvolvimento Sustentável constantes no Manual de Ações do MIDR: aquisição de máquinas e equipamentos de apoio à produção; desenvolvimento e implantação de tecnologias sustentáveis e inovadoras de apoio à produção; obras de pavimentação de estradas vicinais destinadas à integração com rodovias estaduais e municipais; obras de pavimentação de rodovias estaduais e municipais destinadas ao escoamento produtivo; implantação de infraestrutura produtiva e obras complementares; desenvolvimento e implantação de tecnologias sustentáveis e inovadoras de apoio à produção.",
-    "observacao": "As propostas devem ser apresentadas de acordo com o Manual da Ação 00SX, anexo.",
-    "criterios": "Existência de dotação orçamentária; disponibilização de limite orçamentário pelos órgãos setoriais responsáveis; atendimento às diretrizes e procedimentos estabelecidos em Portaria e aos princípios da legalidade, eficiência, eficácia, efetividade, publicidade, moralidade e economicidade.",
-    "chamamento": "NÃO",
-    "qualificacao": "Proposta de Proponente de Emenda Parlamentar",
-    "links": [],
-    "mencoes": []
-   },
-   "subtipo": null,
-   "subtipo_descricao": null,
-   "historico": {
-    "propostas_total": 385,
-    "propostas_municipais": 375,
-    "valor_global_municipal": {
-     "minimo": 191200,
-     "mediana": 624077,
-     "maximo": 11370813.59
-    },
-    "contrapartida_pct_mediana": 0.9,
-    "valor_repasse_municipal": {
-     "minimo": 191000,
-     "mediana": 573000,
-     "maximo": 9913392
-    },
-    "municipios_do_estado": [
-     {
-      "municipio": "SIMOLÂNDIA",
-      "valor": 191000,
-      "situacao": "Proposta/Plano de Trabalho Aprovados"
-     },
-     {
-      "municipio": "ANÁPOLIS",
-      "valor": 955000,
-      "situacao": "Proposta/Plano de Trabalho Aprovados"
-     },
-     {
-      "municipio": "COLINAS DO SUL",
-      "valor": 191000,
-      "situacao": "Proposta/Plano de Trabalho Aprovados"
-     },
-     {
-      "municipio": "CIDADE OCIDENTAL",
-      "valor": 191000,
-      "situacao": "Proposta/Plano de Trabalho Aprovados"
-     },
-     {
-      "municipio": "FLORES DE GOIÁS",
-      "valor": 191000,
-      "situacao": "Proposta/Plano de Trabalho Aprovados"
-     },
-     {
-      "municipio": "CRISTALINA",
-      "valor": 191000,
-      "situacao": "Proposta/Plano de Trabalho Aprovados"
-     },
-     {
-      "municipio": "ALEXÂNIA",
-      "valor": 3010357,
-      "situacao": "Proposta/Plano de Trabalho Aprovados"
-     },
-     {
-      "municipio": "MORRO AGUDO DE GOIÁS",
-      "valor": 539618,
-      "situacao": "Proposta/Plano de Trabalho Aprovados"
-     },
-     {
-      "municipio": "VALPARAÍSO DE GOIÁS",
-      "valor": 955000,
-      "situacao": "Proposta Aprovada e Plano de Trabalho Complementado em Análise"
-     }
-    ],
-    "municipios_do_estado_total": 9,
-    "capitais_que_propuseram": [
-     "BOA VISTA/RR"
-    ]
-   }
-  },
-  {
-   "codigo": "5300020260001",
-   "nome": "Ação 00SX - Apoio a Projetos de Desenvolvimento Sustentável Local Integrado - RP2",
-   "orgao_superior": "MINISTÉRIO DA INTEGRAÇÃO E DO DESENVOLVIMENTO REGIONAL",
-   "modalidade": "CONVENIO",
-   "acao_orcamentaria": "231700SX",
-   "disponibilizado_em": "2026-02-19",
-   "prazos": {
-    "proposta_ate": "2026-11-30",
-    "emendas_ate": null,
-    "beneficiario_especifico_ate": null
-   },
-   "publico": [
-    "Empresa pública/Sociedade de economia mista",
-    "Administração Pública Municipal",
-    "Administração Pública Estadual ou do Distrito Federal",
-    "Consórcio Público"
-   ],
-   "ufs": [
-    "AC",
-    "AL",
-    "AM",
-    "AP",
-    "BA",
-    "CE",
-    "DF",
-    "ES",
-    "GO",
-    "MA",
-    "MG",
-    "MS",
-    "MT",
-    "PA",
-    "PB",
-    "PE",
-    "PI",
-    "PR",
-    "RJ",
-    "RN",
-    "RO",
-    "RR",
-    "RS",
-    "SC",
-    "SE",
-    "SP",
-    "TO"
-   ],
-   "temas": [
-    "desenvolvimento_economico"
-   ],
-   "texto_oficial": {
-    "descricao": "A Ação atende a projetos para o Desenvolvimento Sustentável constantes no Manual de Ações do MIDR: aquisição de máquinas e equipamentos de apoio à produção; desenvolvimento e implantação de tecnologias sustentáveis e inovadoras de apoio à produção; obras de pavimentação de estradas vicinais destinadas à integração com rodovias estaduais e municipais; obras de pavimentação de rodovias estaduais e municipais destinadas ao escoamento produtivo; implantação de infraestrutura produtiva e obras complementares; desenvolvimento e implantação de tecnologias sustentáveis e inovadoras de apoio à produção.",
-    "observacao": "As propostas devem ser apresentadas de acordo com o Manual da Ação 00SX, anexo.",
-    "criterios": "Existência de dotação orçamentária; disponibilização de limite orçamentário pelos órgãos setoriais responsáveis; atendimento às diretrizes e procedimentos estabelecidos em Portaria e aos princípios da legalidade, eficiência, eficácia, efetividade, publicidade, moralidade e economicidade.",
-    "chamamento": "NÃO",
-    "qualificacao": "Proposta Voluntária",
-    "links": [],
-    "mencoes": []
-   },
-   "subtipo": null,
-   "subtipo_descricao": null,
-   "historico": {
-    "propostas_total": 5703,
-    "propostas_municipais": 5599,
-    "valor_global_municipal": {
-     "minimo": 5000,
-     "mediana": 1498000,
-     "maximo": 120000000
-    },
-    "contrapartida_pct_mediana": 0.2,
-    "valor_repasse_municipal": {
-     "minimo": 4500,
-     "mediana": 1485700,
-     "maximo": 118800000
-    },
-    "municipios_do_estado": [
-     {
-      "municipio": "PIRENÓPOLIS",
-      "valor": 3000000,
-      "situacao": "Proposta/Plano de Trabalho Enviado para Análise"
-     },
-     {
-      "municipio": "PIRENÓPOLIS",
-      "valor": 800000,
-      "situacao": "Proposta/Plano de Trabalho Enviado para Análise"
+      "municipio": "HEITORAÍ",
+      "valor": 220763,
+      "situacao": "Proposta/Plano de Trabalho em Complementação"
      },
      {
       "municipio": "SÃO DOMINGOS",
-      "valor": 9990000,
-      "situacao": "Proposta/Plano de Trabalho Enviado para Análise"
+      "valor": 200000,
+      "situacao": "Proposta/Plano de Trabalho em Complementação"
      },
      {
-      "municipio": "ARAGOIÂNIA",
-      "valor": 1200000,
-      "situacao": "Proposta/Plano de Trabalho Enviado para Análise"
+      "municipio": "VALPARAÍSO DE GOIÁS",
+      "valor": 125000,
+      "situacao": "Proposta/Plano de Trabalho em Análise"
      },
      {
-      "municipio": "ANHANGUERA",
-      "valor": 599400,
-      "situacao": "Proposta/Plano de Trabalho Enviado para Análise"
+      "municipio": "RIO QUENTE",
+      "valor": 249750,
+      "situacao": "Proposta/Plano de Trabalho Complementado Enviado para Análise"
      },
      {
-      "municipio": "ESTRELA DO NORTE",
-      "valor": 1498500,
-      "situacao": "Proposta/Plano de Trabalho Enviado para Análise"
+      "municipio": "TURVÂNIA",
+      "valor": 200000,
+      "situacao": "Proposta/Plano de Trabalho Cadastrados"
      },
      {
-      "municipio": "MOIPORÁ",
-      "valor": 1498500,
-      "situacao": "Proposta/Plano de Trabalho Enviado para Análise"
+      "municipio": "PIRENÓPOLIS",
+      "valor": 237000,
+      "situacao": "Proposta/Plano de Trabalho Aprovados"
      },
      {
-      "municipio": "CROMÍNIA",
-      "valor": 490000,
-      "situacao": "Proposta/Plano de Trabalho Enviado para Análise"
+      "municipio": "APORÉ",
+      "valor": 300000,
+      "situacao": "Proposta/Plano de Trabalho Complementado Enviado para Análise"
      },
      {
-      "municipio": "SILVÂNIA",
-      "valor": 499500,
-      "situacao": "Proposta/Plano de Trabalho Enviado para Análise"
-     },
-     {
-      "municipio": "MOSSÂMEDES",
-      "valor": 1000000,
-      "situacao": "Proposta/Plano de Trabalho Enviado para Análise"
+      "municipio": "AMORINÓPOLIS",
+      "valor": 599390,
+      "situacao": "Proposta/Plano de Trabalho Complementado Enviado para Análise"
      }
     ],
-    "municipios_do_estado_total": 54,
+    "municipios_do_estado_total": 18,
     "capitais_que_propuseram": [
-     "JOÃO PESSOA/PB",
-     "BOA VISTA/RR",
-     "MACAPÁ/AP",
-     "BELÉM/PA",
-     "ARACAJU/SE"
+     "PORTO ALEGRE/RS",
+     "MANAUS/AM",
+     "SALVADOR/BA",
+     "FORTALEZA/CE",
+     "PORTO VELHO/RO",
+     "CURITIBA/PR",
+     "RIO BRANCO/AC",
+     "RIO DE JANEIRO/RJ",
+     "MACAPÁ/AP"
     ]
    }
   },
   {
-   "codigo": "5300020260012",
-   "nome": "Ação 00SX - Apoio a Projetos de Desenvolvimento Sustentável Local Integrado - RP7",
-   "orgao_superior": "MINISTÉRIO DA INTEGRAÇÃO E DO DESENVOLVIMENTO REGIONAL",
+   "codigo": "2200020260002",
+   "nome": "Fomento ao Setor Agropecuário - Emendas Individuais",
+   "orgao_superior": "MINISTÉRIO DA AGRICULTURA E PECUÁRIA",
    "modalidade": "CONVENIO",
-   "acao_orcamentaria": "231700SX",
-   "disponibilizado_em": "2026-02-19",
+   "acao_orcamentaria": "114420ZV",
+   "disponibilizado_em": "2026-02-09",
    "prazos": {
     "proposta_ate": null,
-    "emendas_ate": "2026-11-30",
+    "emendas_ate": "2026-12-11",
+    "beneficiario_especifico_ate": "2026-12-11"
+   },
+   "publico": [
+    "Administração Pública Municipal",
+    "Empresa pública/Sociedade de economia mista",
+    "Administração Pública Estadual ou do Distrito Federal",
+    "Consórcio Público"
+   ],
+   "ufs": [
+    "AC",
+    "AL",
+    "AM",
+    "AP",
+    "BA",
+    "CE",
+    "DF",
+    "ES",
+    "GO",
+    "MA",
+    "MG",
+    "MS",
+    "MT",
+    "PA",
+    "PB",
+    "PE",
+    "PI",
+    "PR",
+    "RJ",
+    "RN",
+    "RO",
+    "RR",
+    "RS",
+    "SC",
+    "SE",
+    "SP",
+    "TO"
+   ],
+   "temas": [
+    "cultura"
+   ],
+   "texto_oficial": {
+    "descricao": "O programa tem como objetivo principal o apoio e incentivo ao desenvolvimento do setor agropecuário, por meio de ações de custeio e investimentos em infraestrutura, capacitação, insumos, máquinas e equipamentos. As ações contempladas incluem: Custeio de atividades agropecuárias, por meio do financiamento de: Realização de eventos técnicos e promocionais; Programas de capacitação para produtores; Aquisição de insumos agropecuários. Aquisição de máquinas e equipamentos agrícolas e agroindustriais, com foco no fortalecimento da produção, transformação, comercialização e distribuição de produtos, beneficiando principalmente os pequenos e médios produtores rurais e a população local. Recuperação e adequação de estradas vicinais, essenciais para o escoamento da produção e o acesso às comunidades rurais. Execução de obras e serviços de engenharia civil, incluindo: Construções e ampliações de edificações de interesse coletivo voltadas a agropecuária; Reformas de estruturas existentes; Obras de irrigação e outras intervenções de infraestrutura rural. Fomento a agroindústria, por meio do incentivo a transformação e beneficiamento de produtos agropecuários (de origem vegetal ou animal), com foco na geração de valor agregado, renda e oportunidades de trabalho. As propostas submetidas ao programa deverão estar conforme suas diretrizes, alinhadas a ação orçamentária 20ZV Fomento ao Setor Agropecuário, e seguir as normas estabelecidas pela Instrução Normativa MAPA n. 25, de 12 de julho de 2023.",
+    "observacao": "A celebração de contratos de repasse e/ou convênios para projetos de fomento ao setor agropecuário será realizada conforme a dotação orçamentária prevista no Orçamento Geral da União, viabilizada por meio de emendas parlamentares registradas na Lei Orçamentária Anual e alocadas a ação orçamentária 20ZV - Fomento ao Setor Agropecuário, com a devida indicação do autor da emenda, conforme o Sistema Integrado de Planejamento e Orçamento do Governo Federal (SIOP). Os projetos que visam o desenvolvimento do setor agropecuário, fomentados pela Ação 20ZV, deverão obedecer à Instrução Normativa n. 25, de 12 de julho de 2023, que estabelece os itens financiáveis por meio das transferências voluntarias da União e regulamenta os projetos sob a responsabilidade do Ministerio da Agricultura e Pecuária. A viabilização e formalização dos projetos ocorrerão mediante a análise da conformidade do objeto proposto com as diretrizes da referida Instrução Normativa, priorização da alocação de recursos na emenda parlamentar, e a ausência de impedimentos técnicos ou legais para a execução do projeto.",
+    "criterios": "O beneficiário indicado com a emenda parlamentar deverá observar os critérios: da compatibilidade do objeto proposto com a finalidade da ação orçamentária, a compatibilidade do objeto com o programa do órgão; a razoabilidade do valor proposto, a compatibilidade do valor com o cronograma de execução da proposta de trabalho, bem como a pertinência temática entre o objeto da parceria e a finalidade institucional da entidade beneficiária. Os recursos provenientes de emendas parlamentares indicados e atendidos neste programa são direcionados especificamente ao apoio ao fomento agropecuário e devem ser aplicados consoante os pressupostos e objetivos estabelecidos para o setor. A execução dos projetos está condicionada à observância dos limites da dotação orçamentária correspondente e às disposições estabelecidas nas seguintes normativas: Decreto n. 11.531, de 16 de maio de 2023, Portaria Conjunta MGI/MF/CGU n. 33, de 30 de agosto de 2023, a Lei n. 15.321, de 31 de Dezembro de 2025 (LDO 2026), Lei n. 15.346, de 14 de janeiro de 2026 - LOA 2026 e a Lei n. 14.133, de 1 de abril de 2021 (Lei de Licitações e Contratos Administrativos). Dessa forma, os projetos serão viabilizados desde que apresentem coerência com os objetivos de fomento agropecuário e estejam em conformidade com a legislação vigente, sem a necessidade de critérios adicionais de seleção.",
+    "chamamento": "NÃO",
+    "qualificacao": "Proposta de Proponente de Emenda Parlamentar,Proposta de Proponente Específico do Concedente",
+    "links": [],
+    "mencoes": []
+   },
+   "subtipo": null,
+   "subtipo_descricao": null,
+   "historico": {
+    "propostas_total": 251,
+    "propostas_municipais": 239,
+    "valor_global_municipal": {
+     "minimo": 96000,
+     "mediana": 311771,
+     "maximo": 9240000
+    },
+    "contrapartida_pct_mediana": 4.5,
+    "valor_repasse_municipal": {
+     "minimo": 95500,
+     "mediana": 286500,
+     "maximo": 9195169.16
+    },
+    "municipios_do_estado": [
+     {
+      "municipio": "CORUMBÁ DE GOIÁS",
+      "valor": 191000,
+      "situacao": "Proposta/Plano de Trabalho Aprovados"
+     },
+     {
+      "municipio": "CABECEIRAS",
+      "valor": 191000,
+      "situacao": "Proposta/Plano de Trabalho Aprovados"
+     },
+     {
+      "municipio": "SÃO JOÃO D'ALIANÇA",
+      "valor": 191000,
+      "situacao": "Proposta/Plano de Trabalho Aprovados"
+     },
+     {
+      "municipio": "MIMOSO DE GOIÁS",
+      "valor": 191000,
+      "situacao": "Proposta/Plano de Trabalho Aprovados"
+     }
+    ],
+    "municipios_do_estado_total": 4,
+    "capitais_que_propuseram": []
+   }
+  },
+  {
+   "codigo": "5400020260005",
+   "nome": "APOIO A PROJETOS DE INFRAESTRUTURA TURÍSTICA - CONTRATO DE REPASSE - EMENDA DE COMISSÃO - RP8",
+   "orgao_superior": "MINISTERIO DO TURISMO",
+   "modalidade": "CONTRATO DE REPASSE",
+   "acao_orcamentaria": "232310V0",
+   "disponibilizado_em": "2026-03-20",
+   "prazos": {
+    "proposta_ate": null,
+    "emendas_ate": "2026-12-11",
     "beneficiario_especifico_ate": null
    },
    "publico": [
-    "Administração Pública Estadual ou do Distrito Federal",
-    "Empresa pública/Sociedade de economia mista",
     "Consórcio Público",
+    "Empresa pública/Sociedade de economia mista",
+    "Administração Pública Estadual ou do Distrito Federal",
     "Administração Pública Municipal"
    ],
    "ufs": [
@@ -601,12 +308,12 @@
     "TO"
    ],
    "temas": [
-    "desenvolvimento_economico"
+    "turismo"
    ],
    "texto_oficial": {
-    "descricao": "A Ação atende a projetos para o Desenvolvimento Sustentável constantes no Manual de Ações do MIDR: aquisição de máquinas e equipamentos de apoio à produção; desenvolvimento e implantação de tecnologias sustentáveis e inovadoras de apoio à produção; obras de pavimentação de estradas vicinais destinadas à integração com rodovias estaduais e municipais; obras de pavimentação de rodovias estaduais e municipais destinadas ao escoamento produtivo; implantação de infraestrutura produtiva e obras complementares; desenvolvimento e implantação de tecnologias sustentáveis e inovadoras de apoio à produção.",
-    "observacao": "As propostas devem ser apresentadas de acordo com o Manual da Ação 00SX, anexo.",
-    "criterios": "Existência de dotação orçamentária; disponibilização de limite orçamentário pelos órgãos setoriais responsáveis; atendimento às diretrizes e procedimentos estabelecidos em Portaria e aos princípios da legalidade, eficiência, eficácia, efetividade, publicidade, moralidade e economicidade.",
+    "descricao": "A ação de apoio a projetos de infraestrutura turística tem como objetivo o desenvolvimento dos municípios brasileiros com potencial turístico, dotando-os de infraestrutura para permitir a expansão das atividades turísticas e a melhoria da qualidade do produto turístico, por meio de execução de obras e serviços de engenharia.",
+    "observacao": "Para apoio aos projetos de infraestrutura turística, deverá ser observado que: As propostas de trabalho deverão ser elaboradas a fim de atender a Ação de Infraestrutura Turística, conforme a Portaria MTur nº 6, de 28 de março de 2025, que estabelece critérios e procedimentos para a formalização, execução e prestação de contas de convênios e contratos de repasse relativos às transferências de recursos para execução de projetos e atividades integrantes dos programas do Ministro do Turismo. As transferências com recursos do Orçamento Geral da União consignados na ação orçamentária 10V0 - Apoio a Projetos de Infraestrutura Turística - ocorrerão exclusivamente por meio de CONTRATO DE REPASSE, tendo como mandatária a Caixa Econômica Federal. As propostas e os planos de trabalho serão analisados por ordem cronológica de recebimento. Serão compreendidas como obras e serviços de engenharia aqueles voltados à: construção de novas infraestruturas turísticas; ampliação, adequação, adaptação, modernização, revitalização ou reforma de infraestruturas turísticas já existentes; ou aquisição de equipamentos para infraestruturas turísticas, desde que a proposta também contemple, no mínimo, uma meta de obra. Poderão ser objeto de aporte de recursos na ação de apoio a projetos de infraestrutura turística os equipamentos e/ou as intervenção relacionados no art. 50 da Portaria MTur nº 6/2025. A pavimentação e serviços complementares, execução de calçadas, passeios, iluminação pública e ciclovias ou ciclofaixas somente serão apoiados se os projetos estiverem associados a parques, orlas ou outro atrativo de relevante interesse turístico comprovado, sendo necessária a apresentação de croqui que evidencie a associação. Os projetos de pavimentação e serviços complementares, a execução de calçadas, passeios, iluminação pública e ciclovias ou ciclofaixas devem, obrigatoriamente, ter sua execução no local de início do atrativo de relevante interesse turístico comprovado. O proponente poderá solicitar, uma única vez, a alteração do objeto durante a fase de análise técnica da proposta de trabalho e a ausência de manifestação, a manifestação extemporânea, ou aquela manifestação que não atenda adequadamente ao pedido de diligencias efetuado pelo Ministério do Turismo, em um período superior a trinta dias a contar da data da notificação, implicará na rejeição automática da respectiva proposta de trabalho Nos dados da proposta de trabalho na plataforma Transferegov.br - Modulo Cadastro de Ob",
+    "criterios": "A indicação de beneficiários, caso ocorra, deve ser tratada pelos presidentes das comissões por meio de ofício enviado aos Órgãos Setoriais do SPOF responsáveis pela execução das emendas, sem prejuízo ao disposto no art. 1º da Portaria Conjunta MPO/MGI/SRI-PR Nº 2, de 15 de janeiro de 2026. O ofício deve ser acompanhado da publicização no Portal da Transparência da ata da reunião na qual conste o registro do(s) parlamentar(es) solicitante(s) e dos votos que resultaram na decisão colegiada. A SRI/PR definirá os procedimentos para o envio das informações relacionadas às indicações de beneficiários das emendas de comissão pelos órgãos setoriais do SPOF.",
     "chamamento": "NÃO",
     "qualificacao": "Proposta de Proponente de Emenda Parlamentar",
     "links": [],
@@ -615,41 +322,103 @@
    "subtipo": null,
    "subtipo_descricao": null,
    "historico": {
-    "propostas_total": 7,
-    "propostas_municipais": 3,
+    "propostas_total": 724,
+    "propostas_municipais": 702,
     "valor_global_municipal": {
-     "minimo": 11064266,
-     "mediana": 18586094.74,
-     "maximo": 28950000
+     "minimo": 0.01,
+     "mediana": 554588,
+     "maximo": 11483253.6
     },
     "contrapartida_pct_mediana": 1,
     "valor_repasse_municipal": {
-     "minimo": 10933266,
-     "mediana": 18402074,
-     "maximo": 28650000
+     "minimo": 0.01,
+     "mediana": 548588,
+     "maximo": 9569378
     },
-    "municipios_do_estado": [],
-    "municipios_do_estado_total": 0,
-    "capitais_que_propuseram": []
+    "municipios_do_estado": [
+     {
+      "municipio": "ARAGARÇAS",
+      "valor": 974659,
+      "situacao": "Proposta/Plano de Trabalho Aprovados"
+     },
+     {
+      "municipio": "GOIÁS",
+      "valor": 389864,
+      "situacao": "Proposta/Plano de Trabalho Aprovados"
+     },
+     {
+      "municipio": "BOM JESUS DE GOIÁS",
+      "valor": 810378,
+      "situacao": "Proposta/Plano de Trabalho Aprovados"
+     },
+     {
+      "municipio": "CHAPADÃO DO CÉU",
+      "valor": 389864,
+      "situacao": "Proposta/Plano de Trabalho Aprovados"
+     },
+     {
+      "municipio": "COLINAS DO SUL",
+      "valor": 704035.99,
+      "situacao": "Proposta/Plano de Trabalho Aprovados"
+     },
+     {
+      "municipio": "ANICUNS",
+      "valor": 974659,
+      "situacao": "Proposta/Plano de Trabalho Aprovados"
+     },
+     {
+      "municipio": "RIO QUENTE",
+      "valor": 598759,
+      "situacao": "Proposta/Plano de Trabalho Aprovados"
+     },
+     {
+      "municipio": "JANDAIA",
+      "valor": 487329.5,
+      "situacao": "Proposta/Plano de Trabalho Aprovados"
+     },
+     {
+      "municipio": "RIALMA",
+      "valor": 974658.99,
+      "situacao": "Proposta/Plano de Trabalho Aprovados"
+     },
+     {
+      "municipio": "VALPARAÍSO DE GOIÁS",
+      "valor": 1448081,
+      "situacao": "Proposta/Plano de Trabalho Aprovados"
+     }
+    ],
+    "municipios_do_estado_total": 27,
+    "capitais_que_propuseram": [
+     "RIO DE JANEIRO/RJ",
+     "RIO BRANCO/AC",
+     "MANAUS/AM",
+     "FORTALEZA/CE",
+     "MACAPÁ/AP",
+     "JOÃO PESSOA/PB",
+     "FLORIANÓPOLIS/SC",
+     "SALVADOR/BA",
+     "PORTO VELHO/RO",
+     "PORTO ALEGRE/RS",
+     "BELÉM/PA",
+     "ARACAJU/SE"
+    ]
    }
   },
   {
-   "codigo": "5300020260036",
-   "nome": "Ação 00SX - Apoio a Projetos de Desenvolvimento Sustentável Local Integrado - RP2",
-   "orgao_superior": "MINISTÉRIO DA INTEGRAÇÃO E DO DESENVOLVIMENTO REGIONAL",
-   "modalidade": "CONVENIO",
-   "acao_orcamentaria": "231700SX",
-   "disponibilizado_em": "2026-05-15",
+   "codigo": "5100020260011",
+   "nome": "Apoio a Implantacao e Modernizacao de Infraestrutura para Esporte Amador, Educacional, Recreativo e de Lazer - SNEAELIS (Emenda Parlamentar Individual - RP6)",
+   "orgao_superior": "MINISTERIO DO ESPORTE",
+   "modalidade": "CONTRATO DE REPASSE",
+   "acao_orcamentaria": "512600SL",
+   "disponibilizado_em": "2026-02-19",
    "prazos": {
-    "proposta_ate": "2026-11-30",
-    "emendas_ate": null,
+    "proposta_ate": null,
+    "emendas_ate": "2026-12-13",
     "beneficiario_especifico_ate": null
    },
    "publico": [
-    "Organização da Sociedade Civil",
-    "Empresa pública/Sociedade de economia mista",
-    "Administração Pública Municipal",
     "Administração Pública Estadual ou do Distrito Federal",
+    "Administração Pública Municipal",
     "Consórcio Público"
    ],
    "ufs": [
@@ -682,88 +451,664 @@
     "TO"
    ],
    "temas": [
-    "desenvolvimento_economico"
+    "esporte_lazer"
    ],
    "texto_oficial": {
-    "descricao": "A Ação atende a projetos para o Desenvolvimento Sustentável constantes no Manual de Ações do MIDR: aquisição de máquinas e equipamentos de apoio à produção; desenvolvimento e implantação de tecnologias sustentáveis e inovadoras de apoio à produção; obras de pavimentação de estradas vicinais destinadas à integração com rodovias estaduais e municipais; obras de pavimentação de rodovias estaduais e municipais destinadas ao escoamento produtivo; implantação de infraestrutura produtiva e obras complementares; desenvolvimento e implantação de tecnologias sustentáveis e inovadoras de apoio à produção.",
-    "observacao": "",
-    "criterios": "",
+    "descricao": "Implementacao de infraestrutura esportiva, para o desenvolvimento do esporte amador, educacional, recreativo e de lazer, mediante disponibilizacao de equipamentos e instalacoes esportivas, bem como a aquisicao e instalacao de equipamentos e bens permanentes. Busca-se assim, disponibilizar e modernizar areas para a pratica de esporte e lazer, assim como instalacoes e equipamentos adequados a pratica esportiva, contribuindo para reduzir a exclusao e o risco social e para melhorar a qualidade de vida, mediante garantia de acessibilidade a espacos esportivos modernos, para entes publicos (federal/estadual/municipal/distrital)",
+    "observacao": "Condicao para modificacao, modernizacao, implantacao, construcao, reforma de equipamentos esportivos, aquisicao e instalacao de equipamentos para a pratica esportiva, considerando adequacoes as normas que regem o esporte brasileiro, bem como as exigencias de acessibilidade as pessoas com deficiencia para o pleno desenvolvimento do esporte educacional, recreativo e de lazer. Tais como: quadras poliesportivas, campos de futebol, ginasios de esporte, complexos esportivos, pistas de atletismo, piscinas semiolimpicas, pracas de esporte, arenas esportivas, aquisicao e instalacao de academia de ginastica ao ar livre, parque infantil, materiais e bens permanentes, entre outros com a finalidade esportiva Obras de infraestrutura implementadas apenas por orgaos ou entidades da Administracao Publica Estadual, Distrital ou Municipal, desde que atendidos os criterios de elegibilidade, visando atender a populacao em geral. A transferencia dos recursos se dara mediante a celebracao de Contrato de Repasse, por intermedio de entidade mandataria, e convenios em conformidade com a legislacao vigente.",
+    "criterios": "A modalidade de Convenio, parceria firmada com entes publicos (esfera federal, estadual, municipal e distrital), visa a implantacao de infraestrutura esportiva, para o desenvolvimento do esporte amador, educacional, recreativo e de lazer, mediante o apoio para aquisicao de equipamentos esportivos, sendo que a instalacao, quando envolver obra ou servicos de engenharia, deve ser de responsabilidade do ente proponente, visando a sustentabilidade do objeto proposto. Busca-se assim, reduzir a exclusao e o risco social e melhorar a qualidade de vida da comunidade local, mediante garantia de acessibilidade aos espacos esportivos, como: academia ao livre e parque infantil. Valor minimo: R$ 200.000,00 (duzentos mil reais). A modalidade de Contrato de Repasse, parceria firmada, por intermédio da entidade mandataria (Caixa Economica), com entes publicos (esfera federal, estadual, municipal e distrital), visa a implantacao de infraestrutura esportiva, mediante o apoio para construcao, reforma, modernizacao de espacos esportivos voltados a pratica do esporte amador, educacional, recreativo e de lazer. Busca-se assim, reduzir a exclusao e o risco social e melhorar a qualidade de vida da comunidade local, mediante garantia de acessibilidade aos espacos esportivos modernos, como: quadras poliesportivas, campos de futebol, ginasios de esporte, complexos esportivos, pistas de atletismo, piscinas semiolimpicas, pracas de esporte e arenas esportivas. Valor minimo: R$ 400.000,00 (quatrocentos mil reais).",
     "chamamento": "NÃO",
-    "qualificacao": "Proposta Voluntária",
+    "qualificacao": "Proposta de Proponente de Emenda Parlamentar",
+    "links": [],
+    "mencoes": [
+     "Valor minimo: R$ 200.000,00 (duzentos mil reais).",
+     "Valor minimo: R$ 400.000,00 (quatrocentos mil reais)."
+    ]
+   },
+   "subtipo": null,
+   "subtipo_descricao": null,
+   "historico": {
+    "propostas_total": 58,
+    "propostas_municipais": 57,
+    "valor_global_municipal": {
+     "minimo": 196368,
+     "mediana": 487500,
+     "maximo": 17370000
+    },
+    "contrapartida_pct_mediana": 1,
+    "valor_repasse_municipal": {
+     "minimo": 196000,
+     "mediana": 487000,
+     "maximo": 17190000
+    },
+    "municipios_do_estado": [
+     {
+      "municipio": "PLANALTINA",
+      "valor": 196000,
+      "situacao": "Proposta/Plano de Trabalho Aprovados"
+     },
+     {
+      "municipio": "ARAÇU",
+      "valor": 487000,
+      "situacao": "Proposta/Plano de Trabalho Aprovados"
+     },
+     {
+      "municipio": "JUSSARA",
+      "valor": 487000,
+      "situacao": "Proposta/Plano de Trabalho Aprovados"
+     },
+     {
+      "municipio": "CORUMBÁ DE GOIÁS",
+      "valor": 779200,
+      "situacao": "Proposta/Plano de Trabalho Aprovados"
+     }
+    ],
+    "municipios_do_estado_total": 4,
+    "capitais_que_propuseram": []
+   }
+  },
+  {
+   "codigo": "5100020260027",
+   "nome": "Apoio a Implantacao e Modernizacao de Infraestrutura para Esporte Amador, Educacional, Recreativo e de Lazer - SNEAELIS (Emenda de Comissao - RP8)",
+   "orgao_superior": "MINISTERIO DO ESPORTE",
+   "modalidade": "CONVENIO",
+   "acao_orcamentaria": "512600SL",
+   "disponibilizado_em": "2026-05-07",
+   "prazos": {
+    "proposta_ate": null,
+    "emendas_ate": "2026-12-13",
+    "beneficiario_especifico_ate": null
+   },
+   "publico": [
+    "Administração Pública Municipal",
+    "Consórcio Público",
+    "Administração Pública Estadual ou do Distrito Federal"
+   ],
+   "ufs": [
+    "AC",
+    "AL",
+    "AM",
+    "AP",
+    "BA",
+    "CE",
+    "DF",
+    "ES",
+    "GO",
+    "MA",
+    "MG",
+    "MS",
+    "MT",
+    "PA",
+    "PB",
+    "PE",
+    "PI",
+    "PR",
+    "RJ",
+    "RN",
+    "RO",
+    "RR",
+    "RS",
+    "SC",
+    "SE",
+    "SP",
+    "TO"
+   ],
+   "temas": [
+    "esporte_lazer"
+   ],
+   "texto_oficial": {
+    "descricao": "Implementacao de infraestrutura esportiva, para o desenvolvimento do esporte amador, educacional, recreativo e de lazer, mediante disponibilizacao de equipamentos e instalacoes esportivas, bem como a aquisicao e instalacao de equipamentos e bens permanentes. Busca-se assim, disponibilizar e modernizar areas para a pratica de esporte e lazer, assim como instalacoes e equipamentos adequados a pratica esportiva, contribuindo para reduzir a exclusao e o risco social e para melhorar a qualidade de vida, mediante garantia de acessibilidade a espacos esportivos modernos, para entes publicos (federal/estadual/municipal/distrital)",
+    "observacao": "Condicao para modificacao, modernizacao, implantacao, construcao, reforma de equipamentos esportivos, aquisicao e instalacao de equipamentos para a pratica esportiva, considerando adequacoes as normas que regem o esporte brasileiro, bem como as exigencias de acessibilidade as pessoas com deficiencia para o pleno desenvolvimento do esporte educacional, recreativo e de lazer. Tais como: quadras poliesportivas, campos de futebol, ginasios de esporte, complexos esportivos, pistas de atletismo, piscinas semiolimpicas, pracas de esporte, arenas esportivas, aquisicao e instalacao de academia de ginastica ao ar livre, parque infantil, materiais e bens permanentes, entre outros com a finalidade esportiva Obras de infraestrutura implementadas apenas por orgaos ou entidades da Administracao Publica Estadual, Distrital ou Municipal, desde que atendidos os criterios de elegibilidade, visando atender a populacao em geral. A transferencia dos recursos se dara mediante a celebracao de Contrato de Repasse, por intermedio de entidade mandataria, e convenios em conformidade com a legislacao vigente.",
+    "criterios": "A modalidade de Convenio, parceria firmada com entes publicos (esfera federal, estadual, municipal e distrital), visa a implantacao de infraestrutura esportiva, para o desenvolvimento do esporte amador, educacional, recreativo e de lazer, mediante o apoio para aquisicao de equipamentos esportivos, sendo que a instalacao, quando envolver obra ou servicos de engenharia, deve ser de responsabilidade do ente proponente, visando a sustentabilidade do objeto proposto. Busca-se assim, reduzir a exclusao e o risco social e melhorar a qualidade de vida da comunidade local, mediante garantia de acessibilidade aos espacos esportivos, como: academia ao livre e parque infantil. Valor minimo: R$ 200.000,00 (duzentos mil reais). A modalidade de Contrato de Repasse, parceria firmada, por interm?dio da entidade mandataria (Caixa Economica), com entes publicos (esfera federal, estadual, municipal e distrital), visa a implantacao de infraestrutura esportiva, mediante o apoio para construcao, reforma, modernizacao de espacos esportivos voltados a pratica do esporte amador, educacional, recreativo e de lazer. Busca-se assim, reduzir a exclusao e o risco social e melhorar a qualidade de vida da comunidade local, mediante garantia de acessibilidade aos espacos esportivos modernos, como: quadras poliesportivas, campos de futebol, ginasios de esporte, complexos esportivos, pistas de atletismo, piscinas semiolimpicas, pracas de esporte e arenas esportivas. Valor minimo: R$ 400.000,00 (quatrocentos mil reais).",
+    "chamamento": "NÃO",
+    "qualificacao": "Proposta de Proponente de Emenda Parlamentar",
+    "links": [],
+    "mencoes": [
+     "Valor minimo: R$ 200.000,00 (duzentos mil reais).",
+     "Valor minimo: R$ 400.000,00 (quatrocentos mil reais)."
+    ]
+   },
+   "subtipo": null,
+   "subtipo_descricao": null,
+   "historico": {
+    "propostas_total": 381,
+    "propostas_municipais": 375,
+    "valor_global_municipal": {
+     "minimo": 196351.08,
+     "mediana": 488000,
+     "maximo": 7914000
+    },
+    "contrapartida_pct_mediana": 1,
+    "valor_repasse_municipal": {
+     "minimo": 196000,
+     "mediana": 483752.68,
+     "maximo": 7831000
+    },
+    "municipios_do_estado": [
+     {
+      "municipio": "ITUMBIARA",
+      "valor": 487000,
+      "situacao": "Proposta/Plano de Trabalho Aprovados"
+     },
+     {
+      "municipio": "APARECIDA DE GOIÂNIA",
+      "valor": 390000,
+      "situacao": "Proposta/Plano de Trabalho Aprovados"
+     },
+     {
+      "municipio": "CACHOEIRA DE GOIÁS",
+      "valor": 196000,
+      "situacao": "Proposta/Plano de Trabalho Aprovados"
+     },
+     {
+      "municipio": "POSSE",
+      "valor": 974000,
+      "situacao": "Proposta/Plano de Trabalho Aprovados"
+     },
+     {
+      "municipio": "CIDADE OCIDENTAL",
+      "valor": 838259.46,
+      "situacao": "Proposta/Plano de Trabalho Aprovados"
+     },
+     {
+      "municipio": "FAZENDA NOVA",
+      "valor": 390000,
+      "situacao": "Proposta/Plano de Trabalho Aprovados"
+     },
+     {
+      "municipio": "SANTA FÉ DE GOIÁS",
+      "valor": 390000,
+      "situacao": "Proposta/Plano de Trabalho Aprovados"
+     },
+     {
+      "municipio": "PIRENÓPOLIS",
+      "valor": 196000,
+      "situacao": "Proposta Aprovada e Plano de Trabalho em Complementação"
+     },
+     {
+      "municipio": "PADRE BERNARDO",
+      "valor": 196000,
+      "situacao": "Proposta/Plano de Trabalho Aprovados"
+     },
+     {
+      "municipio": "ITAPIRAPUÃ",
+      "valor": 390000,
+      "situacao": "Proposta/Plano de Trabalho Aprovados"
+     }
+    ],
+    "municipios_do_estado_total": 11,
+    "capitais_que_propuseram": [
+     "SÃO PAULO/SP",
+     "RIO BRANCO/AC",
+     "NATAL/RN",
+     "RECIFE/PE",
+     "CAMPO GRANDE/MS",
+     "PORTO VELHO/RO",
+     "MANAUS/AM",
+     "RIO DE JANEIRO/RJ",
+     "BELO HORIZONTE/MG",
+     "MACAPÁ/AP"
+    ]
+   }
+  },
+  {
+   "codigo": "5100020260013",
+   "nome": "Desenvolvimento de Atividades e Apoio a Programas, Eventos e Projetos de Esporte Amador, Educacao, Lazer e Inclusao Social - SNEAELIS (Emenda Parlamentar Individual - RP6 - Convênio)",
+   "orgao_superior": "MINISTERIO DO ESPORTE",
+   "modalidade": "CONVENIO",
+   "acao_orcamentaria": "512620JP",
+   "disponibilizado_em": "2026-02-19",
+   "prazos": {
+    "proposta_ate": null,
+    "emendas_ate": "2026-12-13",
+    "beneficiario_especifico_ate": null
+   },
+   "publico": [
+    "Empresa pública/Sociedade de economia mista",
+    "Administração Pública Municipal",
+    "Consórcio Público",
+    "Administração Pública Estadual ou do Distrito Federal"
+   ],
+   "ufs": [
+    "AC",
+    "AL",
+    "AM",
+    "AP",
+    "BA",
+    "CE",
+    "DF",
+    "ES",
+    "GO",
+    "MA",
+    "MG",
+    "MS",
+    "MT",
+    "PA",
+    "PB",
+    "PE",
+    "PI",
+    "PR",
+    "RJ",
+    "RN",
+    "RO",
+    "RR",
+    "RS",
+    "SC",
+    "SE",
+    "SP",
+    "TO"
+   ],
+   "temas": [
+    "educacao",
+    "esporte_lazer"
+   ],
+   "texto_oficial": {
+    "descricao": "Atendimento de criancas, adolescentes, jovens, adultos e idosos com a oferta de vivencias esportivas, eventos, atividades fisicas, recreativas e de lazer, com enfase nas acoes intersetoriais, priorizando populacao em areas de vulnerabilidade social, bem como povos e comunidades tradicionais, financiando e capacitando gestores, professores e monitores de esporte amador, educacional e de lazer, aquisicao de material esportivo, equipamentos, contratacao de profissionais e demais acoes para a implementacao da politica publica de esporte amador, educacao, lazer e inclusao social voltada ao esporte; apoio ao desenvolvimento de politica de esporte universitario (jovens e adultos) articulando as acoes voltadas a formacao esportiva; iniciacao esportiva compreendendo modalidades praticadas com a finalidade de contribuir para integracao dos praticantes na plenitude da vida social, na promocao da saude e da educacao.",
+    "observacao": "",
+    "criterios": "Realização direta de ações estruturantes das políticas de Esporte Amador, Educacional, Lazer e Inclusão Social e/ou realização indireta mediante a celebração de convênios para órgãos estaduais, municipais ou distrital, da Administração Direta ou Indireta",
+    "chamamento": "NÃO",
+    "qualificacao": "Proposta de Proponente de Emenda Parlamentar",
     "links": [],
     "mencoes": []
    },
    "subtipo": null,
    "subtipo_descricao": null,
    "historico": {
-    "propostas_total": 1045,
-    "propostas_municipais": 1010,
+    "propostas_total": 139,
+    "propostas_municipais": 134,
     "valor_global_municipal": {
-     "minimo": 200000,
-     "mediana": 1500000,
-     "maximo": 43007321.68
+     "minimo": 196000,
+     "mediana": 200000,
+     "maximo": 3234000
     },
-    "contrapartida_pct_mediana": 0.2,
+    "contrapartida_pct_mediana": 1,
     "valor_repasse_municipal": {
-     "minimo": 195000,
-     "mediana": 1498500,
-     "maximo": 42576321.68
+     "minimo": 196000,
+     "mediana": 196000,
+     "maximo": 2940000
     },
     "municipios_do_estado": [
      {
-      "municipio": "CACHOEIRA DE GOIÁS",
-      "valor": 1367256.6,
-      "situacao": "Proposta/Plano de Trabalho Enviado para Análise"
+      "municipio": "SANTO ANTÔNIO DO DESCOBERTO",
+      "valor": 196000,
+      "situacao": "Proposta/Plano de Trabalho Aprovados"
      },
      {
-      "municipio": "RIO QUENTE",
-      "valor": 1500000,
-      "situacao": "Proposta/Plano de Trabalho Enviado para Análise"
+      "municipio": "ANÁPOLIS",
+      "valor": 245000,
+      "situacao": "Proposta/Plano de Trabalho Aprovados"
      },
      {
-      "municipio": "ITAPURANGA",
-      "valor": 399600,
-      "situacao": "Proposta/Plano de Trabalho Enviado para Análise"
+      "municipio": "COCALZINHO DE GOIÁS",
+      "valor": 203840,
+      "situacao": "Proposta Aprovada e Plano de Trabalho Complementado em Análise"
      },
      {
-      "municipio": "ITAPURANGA",
-      "valor": 719280,
-      "situacao": "Proposta/Plano de Trabalho Enviado para Análise"
+      "municipio": "ANICUNS",
+      "valor": 196000,
+      "situacao": "Proposta Aprovada e Plano de Trabalho Complementado Enviado para Análise"
      },
      {
-      "municipio": "GOIÁS",
-      "valor": 2000000,
-      "situacao": "Proposta/Plano de Trabalho Enviado para Análise"
+      "municipio": "ANICUNS",
+      "valor": 196000,
+      "situacao": "Proposta Aprovada e Plano de Trabalho Complementado em Análise"
      },
      {
-      "municipio": "GUARAÍTA",
-      "valor": 599400,
-      "situacao": "Proposta/Plano de Trabalho Enviado para Análise"
+      "municipio": "SÃO FRANCISCO DE GOIÁS",
+      "valor": 196000,
+      "situacao": "Proposta/Plano de Trabalho em Complementação"
      },
      {
-      "municipio": "ITAUÇU",
-      "valor": 1900000,
-      "situacao": "Proposta/Plano de Trabalho Enviado para Análise"
+      "municipio": "GOIANIRA",
+      "valor": 196000,
+      "situacao": "Proposta/Plano de Trabalho Aprovados"
      },
      {
-      "municipio": "ITAPURANGA",
-      "valor": 449550,
-      "situacao": "Proposta/Plano de Trabalho Enviado para Análise"
+      "municipio": "GOIANÉSIA",
+      "valor": 367500,
+      "situacao": "Proposta/Plano de Trabalho Aprovados"
      },
      {
-      "municipio": "SÃO LUÍZ DO NORTE",
-      "valor": 1488510,
-      "situacao": "Proposta/Plano de Trabalho Enviado para Análise"
+      "municipio": "PIRENÓPOLIS",
+      "valor": 980000,
+      "situacao": "Proposta Aprovada e Plano de Trabalho em Complementação"
      },
      {
-      "municipio": "GOIÁS",
-      "valor": 500000,
-      "situacao": "Proposta/Plano de Trabalho Enviado para Análise"
+      "municipio": "CORUMBAÍBA",
+      "valor": 490000,
+      "situacao": "Proposta/Plano de Trabalho Aprovados"
      }
     ],
-    "municipios_do_estado_total": 15,
+    "municipios_do_estado_total": 11,
     "capitais_que_propuseram": [
-     "BOA VISTA/RR",
+     "PALMAS/TO",
+     "PORTO ALEGRE/RS"
+    ]
+   }
+  },
+  {
+   "codigo": "5100020260026",
+   "nome": "Desenvolvimento de Atividades e Apoio a Programas, Eventos e Projetos de Esporte Amador, Educacao, Lazer e Inclusao Social - SNEAELIS (Emenda de Comissao - RP8 - Convenio)",
+   "orgao_superior": "MINISTERIO DO ESPORTE",
+   "modalidade": "CONVENIO",
+   "acao_orcamentaria": "512620JP",
+   "disponibilizado_em": "2026-05-06",
+   "prazos": {
+    "proposta_ate": null,
+    "emendas_ate": "2026-12-13",
+    "beneficiario_especifico_ate": null
+   },
+   "publico": [
+    "Administração Pública Municipal",
+    "Consórcio Público",
+    "Administração Pública Estadual ou do Distrito Federal"
+   ],
+   "ufs": [
+    "AC",
+    "AL",
+    "AM",
+    "AP",
+    "BA",
+    "CE",
+    "DF",
+    "ES",
+    "GO",
+    "MA",
+    "MG",
+    "MS",
+    "MT",
+    "PA",
+    "PB",
+    "PE",
+    "PI",
+    "PR",
+    "RJ",
+    "RN",
+    "RO",
+    "RR",
+    "RS",
+    "SC",
+    "SE",
+    "SP",
+    "TO"
+   ],
+   "temas": [
+    "educacao",
+    "esporte_lazer"
+   ],
+   "texto_oficial": {
+    "descricao": "Atendimento de criancas, adolescentes, jovens, adultos e idosos com a oferta de vivencias esportivas, eventos, atividades fisicas, recreativas e de lazer, com enfase nas acoes intersetoriais, priorizando populacao em areas de vulnerabilidade social, bem como povos e comunidades tradicionais, com aquisicao de material esportivo, contratacao de profissionais e demais acoes para a implementacao da politica publica de esporte amador, educacao, lazer e inclusao social voltada ao esporte; apoio ao desenvolvimento de politica de esporte, amador, de lazer, educacional e universitario (jovens e adultos) articulando as acoes voltadas a formacao esportiva; iniciacao esportiva compreendendo modalidades praticadas com a finalidade de contribuir para integracao dos praticantes na plenitude da vida social, na promocao da saude e da educacao.",
+    "observacao": "Constituicao Federal de 1988, artigos 6 e 217; Lei n 8.069, de 13 de julho de 1990 - Estatuto da Crianca e do Adolescente; Lei n 9.394, de 20 de dezembro de 1996 - Diretrizes e Bases da Educacao Nacional - LDB; Lei n 9.615, de 24 de marco de 1998 - Normas gerais sobre o desporto (artigos 2, 3 e 7); Lei n 14.597, de 14 de junho de 2023 - Institui a Lei Geral do Esporte; Decreto n 11.343, de 1? de janeiro de 2023 - Estrutura Regimental do Ministerio do Esporte; Resolucao CNE n 5, de 14 de junho de 2005 Aprova a Politica Nacional de Esporte. Resolucao CNE n 10, de 7 de marco 2006 - Politicas Setoriais de Esporte de Alto Rendimento, de Esporte Educacional e de Esporte Recreativo e de Lazer",
+    "criterios": "LDO 2026",
+    "chamamento": "NÃO",
+    "qualificacao": "Proposta de Proponente de Emenda Parlamentar",
+    "links": [],
+    "mencoes": []
+   },
+   "subtipo": null,
+   "subtipo_descricao": null,
+   "historico": {
+    "propostas_total": 375,
+    "propostas_municipais": 364,
+    "valor_global_municipal": {
+     "minimo": 0.01,
+     "mediana": 275591.68,
+     "maximo": 4910000
+    },
+    "contrapartida_pct_mediana": 1,
+    "valor_repasse_municipal": {
+     "minimo": 0.01,
+     "mediana": 264992,
+     "maximo": 4900000
+    },
+    "municipios_do_estado": [
+     {
+      "municipio": "ANÁPOLIS",
+      "valor": 196000,
+      "situacao": "Proposta Aprovada e Plano de Trabalho Complementado em Análise"
+     },
+     {
+      "municipio": "ANÁPOLIS",
+      "valor": 361138.82,
+      "situacao": "Proposta/Plano de Trabalho Rejeitados por Impedimento técnico"
+     },
+     {
+      "municipio": "SILVÂNIA",
+      "valor": 588000,
+      "situacao": "Proposta Aprovada e Plano de Trabalho Complementado em Análise"
+     },
+     {
+      "municipio": "PIRENÓPOLIS",
+      "valor": 264992,
+      "situacao": "Proposta Aprovada e Plano de Trabalho Complementado em Análise"
+     },
+     {
+      "municipio": "PADRE BERNARDO",
+      "valor": 588000,
+      "situacao": "Proposta/Plano de Trabalho Aprovados"
+     },
+     {
+      "municipio": "SIMOLÂNDIA",
+      "valor": 245000,
+      "situacao": "Proposta/Plano de Trabalho Aprovados"
+     },
+     {
+      "municipio": "FAZENDA NOVA",
+      "valor": 50000,
+      "situacao": "Proposta/Plano de Trabalho Rejeitados por Impedimento técnico"
+     },
+     {
+      "municipio": "FORMOSA",
+      "valor": 306593.98,
+      "situacao": "Proposta Aprovada e Plano de Trabalho Complementado em Análise"
+     },
+     {
+      "municipio": "FAZENDA NOVA",
+      "valor": 361138.82,
+      "situacao": "Proposta Aprovada e Plano de Trabalho Complementado em Análise"
+     },
+     {
+      "municipio": "FAZENDA NOVA",
+      "valor": 111138.82,
+      "situacao": "Proposta/Plano de Trabalho Rejeitados por Impedimento técnico"
+     }
+    ],
+    "municipios_do_estado_total": 10,
+    "capitais_que_propuseram": [
+     "ARACAJU/SE",
+     "TERESINA/PI",
+     "FORTALEZA/CE",
+     "SÃO PAULO/SP",
+     "CAMPO GRANDE/MS",
+     "VITÓRIA/ES",
+     "PORTO ALEGRE/RS",
+     "PORTO VELHO/RO",
+     "RIO BRANCO/AC",
+     "PALMAS/TO"
+    ]
+   }
+  },
+  {
+   "codigo": "5100020260023",
+   "nome": "Desenvolvimento de Atividades e Apoio a Programas, Eventos e Projetos de Esporte Amador, Educacao, Lazer e Inclusao Social - SNEAELIS (Emenda Parlamentar Individual - RP7 - Convênio)",
+   "orgao_superior": "MINISTERIO DO ESPORTE",
+   "modalidade": "CONVENIO",
+   "acao_orcamentaria": "512620JP",
+   "disponibilizado_em": "2026-03-30",
+   "prazos": {
+    "proposta_ate": null,
+    "emendas_ate": "2026-12-14",
+    "beneficiario_especifico_ate": null
+   },
+   "publico": [
+    "Consórcio Público",
+    "Administração Pública Estadual ou do Distrito Federal",
+    "Administração Pública Municipal"
+   ],
+   "ufs": [
+    "AC",
+    "AL",
+    "AM",
+    "AP",
+    "BA",
+    "CE",
+    "DF",
+    "ES",
+    "GO",
+    "MA",
+    "MG",
+    "MS",
+    "MT",
+    "PA",
+    "PB",
+    "PE",
+    "PI",
+    "PR",
+    "RJ",
+    "RN",
+    "RO",
+    "RR",
+    "RS",
+    "SC",
+    "SE",
+    "SP",
+    "TO"
+   ],
+   "temas": [
+    "educacao",
+    "esporte_lazer"
+   ],
+   "texto_oficial": {
+    "descricao": "Atendimento de criancas, adolescentes, jovens, adultos e idosos com a oferta de vivencias esportivas, eventos, atividades fisicas, recreativas e de lazer, com enfase nas acoes intersetoriais, priorizando populacao em areas de vulnerabilidade social, bem como povos e comunidades tradicionais, financiando e capacitando gestores, professores e monitores de esporte amador, educacional e de lazer, aquisicao de material esportivo, equipamentos, contratacao de profissionais e demais acoes para a implementacao da politica publica de esporte amador, educacao, lazer e inclusao social voltada ao esporte; apoio ao desenvolvimento de politica de esporte universitario (jovens e adultos) articulando as acoes voltadas a formacao esportiva; iniciacao esportiva compreendendo modalidades praticadas com a finalidade de contribuir para integracao dos praticantes na plenitude da vida social, na promocao da saude e da educacao.",
+    "observacao": "",
+    "criterios": "Realização direta de ações estruturantes das políticas de Esporte Amador, Educacional, Lazer e Inclusão Social e/ou realização indireta mediante a celebração de convênios para órgãos estaduais, municipais ou distrital, da Administração Direta ou Indireta",
+    "chamamento": "NÃO",
+    "qualificacao": "Proposta de Proponente de Emenda Parlamentar",
+    "links": [],
+    "mencoes": []
+   },
+   "subtipo": null,
+   "subtipo_descricao": null,
+   "historico": {
+    "propostas_total": 1,
+    "propostas_municipais": 0,
+    "valor_global_municipal": {
+     "minimo": null,
+     "mediana": null,
+     "maximo": null
+    },
+    "contrapartida_pct_mediana": null,
+    "valor_repasse_municipal": {
+     "minimo": null,
+     "mediana": null,
+     "maximo": null
+    },
+    "municipios_do_estado": [],
+    "municipios_do_estado_total": 0,
+    "capitais_que_propuseram": []
+   }
+  },
+  {
+   "codigo": "4200020260003",
+   "nome": "Emenda de Comissao - Publico",
+   "orgao_superior": "MINISTERIO DA CULTURA",
+   "modalidade": "CONTRATO DE REPASSE",
+   "acao_orcamentaria": "00000001",
+   "disponibilizado_em": "2026-05-04",
+   "prazos": {
+    "proposta_ate": null,
+    "emendas_ate": "2026-12-14",
+    "beneficiario_especifico_ate": null
+   },
+   "publico": [
+    "Administração Pública Municipal",
+    "Consórcio Público",
+    "Administração Pública Estadual ou do Distrito Federal"
+   ],
+   "ufs": [
+    "AC",
+    "AL",
+    "AM",
+    "AP",
+    "BA",
+    "CE",
+    "DF",
+    "ES",
+    "GO",
+    "MA",
+    "MG",
+    "MS",
+    "MT",
+    "PA",
+    "PB",
+    "PE",
+    "PI",
+    "PR",
+    "RJ",
+    "RN",
+    "RO",
+    "RR",
+    "RS",
+    "SC",
+    "SE",
+    "SP",
+    "TO"
+   ],
+   "temas": [
+    "cultura"
+   ],
+   "texto_oficial": {
+    "descricao": "Programa destinado a inclusao e execucao de propostas de emendas de comissao, no exerccio de 2026, no ambito do Ministerio da Cultura. Projetos recebidos neste programa serao executados unicamente por Entes Publicos, conforme Portaria Conjunta MGI/MF/CGU n 33, de 30 de agosto de 2023.",
+    "observacao": "",
+    "criterios": "",
+    "chamamento": "NÃO",
+    "qualificacao": "Proposta de Proponente de Emenda Parlamentar",
+    "links": [],
+    "mencoes": []
+   },
+   "subtipo": null,
+   "subtipo_descricao": null,
+   "historico": {
+    "propostas_total": 142,
+    "propostas_municipais": 130,
+    "valor_global_municipal": {
+     "minimo": 0.01,
+     "mediana": 466338,
+     "maximo": 1060000
+    },
+    "contrapartida_pct_mediana": 1.1,
+    "valor_repasse_municipal": {
+     "minimo": 0.01,
+     "mediana": 461338,
+     "maximo": 1046133
+    },
+    "municipios_do_estado": [
+     {
+      "municipio": "APARECIDA DE GOIÂNIA",
+      "valor": 584795,
+      "situacao": "Proposta/Plano de Trabalho Aprovados"
+     },
+     {
+      "municipio": "CRIXÁS",
+      "valor": 530000,
+      "situacao": "Proposta/Plano de Trabalho Complementado Enviado para Análise"
+     },
+     {
+      "municipio": "GOIÂNIA",
+      "valor": 461338,
+      "situacao": "Proposta/Plano de Trabalho Aprovados"
+     },
+     {
+      "municipio": "APARECIDA DE GOIÂNIA",
+      "valor": 461338,
+      "situacao": "Proposta/Plano de Trabalho Aprovados"
+     }
+    ],
+    "municipios_do_estado_total": 4,
+    "capitais_que_propuseram": [
+     "PORTO ALEGRE/RS",
+     "CURITIBA/PR",
+     "GOIÂNIA/GO",
      "ARACAJU/SE"
     ]
    }
@@ -781,10 +1126,10 @@
     "beneficiario_especifico_ate": null
    },
    "publico": [
-    "Empresa pública/Sociedade de economia mista",
     "Administração Pública Estadual ou do Distrito Federal",
-    "Administração Pública Municipal",
-    "Consórcio Público"
+    "Consórcio Público",
+    "Empresa pública/Sociedade de economia mista",
+    "Administração Pública Municipal"
    ],
    "ufs": [
     "AC",
@@ -830,7 +1175,7 @@
    "subtipo": null,
    "subtipo_descricao": null,
    "historico": {
-    "propostas_total": 194,
+    "propostas_total": 190,
     "propostas_municipais": 0,
     "valor_global_municipal": {
      "minimo": null,
@@ -862,9 +1207,9 @@
    },
    "publico": [
     "Administração Pública Estadual ou do Distrito Federal",
+    "Empresa pública/Sociedade de economia mista",
     "Administração Pública Municipal",
-    "Consórcio Público",
-    "Empresa pública/Sociedade de economia mista"
+    "Consórcio Público"
    ],
    "ufs": [
     "AC",
@@ -913,7 +1258,7 @@
    "subtipo": null,
    "subtipo_descricao": null,
    "historico": {
-    "propostas_total": 2,
+    "propostas_total": 3,
     "propostas_municipais": 0,
     "valor_global_municipal": {
      "minimo": null,
@@ -932,6 +1277,143 @@
    }
   },
   {
+   "codigo": "5300020260014",
+   "nome": "A??o 00SX - Apoio a Projetos de Desenvolvimento Sustent?vel Local Integrado - RP8 - CINDRE",
+   "orgao_superior": "MINISTÉRIO DA INTEGRAÇÃO E DO DESENVOLVIMENTO REGIONAL",
+   "modalidade": "CONVENIO",
+   "acao_orcamentaria": "231700SX",
+   "disponibilizado_em": "2026-03-19",
+   "prazos": {
+    "proposta_ate": null,
+    "emendas_ate": "2026-12-31",
+    "beneficiario_especifico_ate": "2026-11-30"
+   },
+   "publico": [
+    "Empresa pública/Sociedade de economia mista",
+    "Administração Pública Estadual ou do Distrito Federal",
+    "Administração Pública Municipal",
+    "Consórcio Público"
+   ],
+   "ufs": [
+    "AC",
+    "AL",
+    "AM",
+    "AP",
+    "BA",
+    "CE",
+    "DF",
+    "ES",
+    "GO",
+    "MA",
+    "MG",
+    "MS",
+    "MT",
+    "PA",
+    "PB",
+    "PE",
+    "PI",
+    "PR",
+    "RJ",
+    "RN",
+    "RO",
+    "RR",
+    "RS",
+    "SC",
+    "SE",
+    "SP",
+    "TO"
+   ],
+   "temas": [
+    "desenvolvimento_economico"
+   ],
+   "texto_oficial": {
+    "descricao": "A A??o atende a projetos para o Desenvolvimento Sustent?vel constantes no Manual de A??es do MIDR: aquisi??o de m?quinas e equipamentos de apoio ? produ??o; desenvolvimento e implanta??o de tecnologias sustent?veis e inovadoras de apoio ? produ??o; obras de pavimenta??o de estradas vicinais destinadas ? integra??o com rodovias estaduais e municipais; obras de pavimenta??o de rodovias estaduais e municipais destinadas ao escoamento produtivo; implanta??o de infraestrutura produtiva e obras complementares; desenvolvimento e implanta??o de tecnologias sustent?veis e inovadoras de apoio ? produ??o.",
+    "observacao": "As propostas devem ser apresentadas de acordo com o Manual da A??o 00SX, anexo.",
+    "criterios": "Exist?ncia de dota??o or?ament?ria; disponibiliza??o de limite or?ament?rio pelos ?rg?os setoriais respons?veis; atendimento ?s diretrizes e procedimentos estabelecidos em Portaria e aos princ?pios da legalidade, efici?ncia, efic?cia, efetividade, publicidade, moralidade e economicidade.",
+    "chamamento": "NÃO",
+    "qualificacao": "Proposta de Proponente de Emenda Parlamentar,Proposta de Proponente Específico do Concedente",
+    "links": [],
+    "mencoes": []
+   },
+   "subtipo": null,
+   "subtipo_descricao": null,
+   "historico": {
+    "propostas_total": 824,
+    "propostas_municipais": 809,
+    "valor_global_municipal": {
+     "minimo": 191191.19,
+     "mediana": 603000,
+     "maximo": 23786655
+    },
+    "contrapartida_pct_mediana": 1,
+    "valor_repasse_municipal": {
+     "minimo": 191000,
+     "mediana": 573000,
+     "maximo": 23614569
+    },
+    "municipios_do_estado": [
+     {
+      "municipio": "NIQUELÂNDIA",
+      "valor": 387571,
+      "situacao": "Proposta/Plano de Trabalho Aprovados"
+     },
+     {
+      "municipio": "ÁGUAS LINDAS DE GOIÁS",
+      "valor": 1343808,
+      "situacao": "Proposta/Plano de Trabalho Enviado para Análise"
+     },
+     {
+      "municipio": "PLANALTINA",
+      "valor": 859500,
+      "situacao": "Proposta/Plano de Trabalho Aprovados"
+     },
+     {
+      "municipio": "FAZENDA NOVA",
+      "valor": 382000,
+      "situacao": "Proposta/Plano de Trabalho Aprovados"
+     },
+     {
+      "municipio": "PORTEIRÃO",
+      "valor": 533797,
+      "situacao": "Proposta/Plano de Trabalho Aprovados"
+     },
+     {
+      "municipio": "ITAUÇU",
+      "valor": 1050500,
+      "situacao": "Proposta/Plano de Trabalho Aprovados"
+     },
+     {
+      "municipio": "BURITI ALEGRE",
+      "valor": 1645255,
+      "situacao": "Proposta/Plano de Trabalho Aprovados"
+     },
+     {
+      "municipio": "AMERICANO DO BRASIL",
+      "valor": 764000,
+      "situacao": "Proposta/Plano de Trabalho Aprovados"
+     },
+     {
+      "municipio": "TAQUARAL DE GOIÁS",
+      "valor": 484308,
+      "situacao": "Proposta/Plano de Trabalho Aprovados"
+     },
+     {
+      "municipio": "GOIANÉSIA",
+      "valor": 769571,
+      "situacao": "Proposta/Plano de Trabalho Aprovados"
+     }
+    ],
+    "municipios_do_estado_total": 11,
+    "capitais_que_propuseram": [
+     "PORTO ALEGRE/RS",
+     "SÃO PAULO/SP",
+     "MANAUS/AM",
+     "MACAPÁ/AP",
+     "PORTO VELHO/RO"
+    ]
+   }
+  },
+  {
    "codigo": "2629120260003",
    "nome": "Ações da Diretoria de Articulação e Inovação em Educação Aberta (DIEA) da Capes - PROEB e Inovação Tecnológica",
    "orgao_superior": "MINISTERIO DA EDUCACAO",
@@ -944,8 +1426,8 @@
     "beneficiario_especifico_ate": null
    },
    "publico": [
-    "Organização da Sociedade Civil",
     "Administração Pública Municipal",
+    "Organização da Sociedade Civil",
     "Administração Pública Estadual ou do Distrito Federal"
    ],
    "ufs": [
@@ -993,16 +1475,16 @@
    "subtipo": null,
    "subtipo_descricao": null,
    "historico": {
-    "propostas_total": 1,
-    "propostas_municipais": 1,
+    "propostas_total": 2,
+    "propostas_municipais": 2,
     "valor_global_municipal": {
-     "minimo": 5000000,
+     "minimo": 100000,
      "mediana": 5000000,
      "maximo": 5000000
     },
     "contrapartida_pct_mediana": 1,
     "valor_repasse_municipal": {
-     "minimo": 4950000,
+     "minimo": 99900,
      "mediana": 4950000,
      "maximo": 4950000
     },
@@ -1073,22 +1555,150 @@
    "subtipo": null,
    "subtipo_descricao": null,
    "historico": {
-    "propostas_total": 0,
-    "propostas_municipais": 0,
+    "propostas_total": 1,
+    "propostas_municipais": 1,
     "valor_global_municipal": {
-     "minimo": null,
-     "mediana": null,
-     "maximo": null
+     "minimo": 200000,
+     "mediana": 200000,
+     "maximo": 200000
     },
-    "contrapartida_pct_mediana": null,
+    "contrapartida_pct_mediana": 0,
     "valor_repasse_municipal": {
-     "minimo": null,
-     "mediana": null,
-     "maximo": null
+     "minimo": 200000,
+     "mediana": 200000,
+     "maximo": 200000
     },
     "municipios_do_estado": [],
     "municipios_do_estado_total": 0,
     "capitais_que_propuseram": []
+   }
+  },
+  {
+   "codigo": "5300020260016",
+   "nome": "Ação 00SX - Apoio a Projetos de Desenvolvimento Sustentável Local Integrado - RP8 - CDR",
+   "orgao_superior": "MINISTÉRIO DA INTEGRAÇÃO E DO DESENVOLVIMENTO REGIONAL",
+   "modalidade": "CONVENIO",
+   "acao_orcamentaria": "231700SX",
+   "disponibilizado_em": "2026-03-19",
+   "prazos": {
+    "proposta_ate": null,
+    "emendas_ate": "2026-12-31",
+    "beneficiario_especifico_ate": null
+   },
+   "publico": [
+    "Consórcio Público",
+    "Empresa pública/Sociedade de economia mista",
+    "Administração Pública Municipal",
+    "Administração Pública Estadual ou do Distrito Federal"
+   ],
+   "ufs": [
+    "AC",
+    "AL",
+    "AM",
+    "AP",
+    "BA",
+    "CE",
+    "DF",
+    "ES",
+    "GO",
+    "MA",
+    "MG",
+    "MS",
+    "MT",
+    "PA",
+    "PB",
+    "PE",
+    "PI",
+    "PR",
+    "RJ",
+    "RN",
+    "RO",
+    "RR",
+    "RS",
+    "SC",
+    "SE",
+    "SP",
+    "TO"
+   ],
+   "temas": [
+    "desenvolvimento_economico"
+   ],
+   "texto_oficial": {
+    "descricao": "A Ação atende a projetos para o Desenvolvimento Sustentável constantes no Manual de Ações do MIDR: aquisição de máquinas e equipamentos de apoio à produção; desenvolvimento e implantação de tecnologias sustentáveis e inovadoras de apoio à produção; obras de pavimentação de estradas vicinais destinadas à integração com rodovias estaduais e municipais; obras de pavimentação de rodovias estaduais e municipais destinadas ao escoamento produtivo; implantação de infraestrutura produtiva e obras complementares; desenvolvimento e implantação de tecnologias sustentáveis e inovadoras de apoio à produção.",
+    "observacao": "As propostas devem ser apresentadas de acordo com o Manual da Ação 00SX, anexo.",
+    "criterios": "Existência de dotação orçamentária; disponibilização de limite orçamentário pelos órgãos setoriais responsáveis; atendimento às diretrizes e procedimentos estabelecidos em Portaria e aos princípios da legalidade, eficiência, eficácia, efetividade, publicidade, moralidade e economicidade.",
+    "chamamento": "NÃO",
+    "qualificacao": "Proposta de Proponente de Emenda Parlamentar",
+    "links": [],
+    "mencoes": []
+   },
+   "subtipo": null,
+   "subtipo_descricao": null,
+   "historico": {
+    "propostas_total": 387,
+    "propostas_municipais": 377,
+    "valor_global_municipal": {
+     "minimo": 191200,
+     "mediana": 621450,
+     "maximo": 11370813.59
+    },
+    "contrapartida_pct_mediana": 1,
+    "valor_repasse_municipal": {
+     "minimo": 191000,
+     "mediana": 573000,
+     "maximo": 9913392
+    },
+    "municipios_do_estado": [
+     {
+      "municipio": "VALPARAÍSO DE GOIÁS",
+      "valor": 955000,
+      "situacao": "Proposta/Plano de Trabalho Aprovados"
+     },
+     {
+      "municipio": "SIMOLÂNDIA",
+      "valor": 191000,
+      "situacao": "Proposta/Plano de Trabalho Aprovados"
+     },
+     {
+      "municipio": "ANÁPOLIS",
+      "valor": 955000,
+      "situacao": "Proposta/Plano de Trabalho Aprovados"
+     },
+     {
+      "municipio": "COLINAS DO SUL",
+      "valor": 191000,
+      "situacao": "Proposta/Plano de Trabalho Aprovados"
+     },
+     {
+      "municipio": "CIDADE OCIDENTAL",
+      "valor": 191000,
+      "situacao": "Proposta/Plano de Trabalho Aprovados"
+     },
+     {
+      "municipio": "FLORES DE GOIÁS",
+      "valor": 191000,
+      "situacao": "Proposta/Plano de Trabalho Aprovados"
+     },
+     {
+      "municipio": "ALEXÂNIA",
+      "valor": 3010357,
+      "situacao": "Proposta/Plano de Trabalho Aprovados"
+     },
+     {
+      "municipio": "MORRO AGUDO DE GOIÁS",
+      "valor": 539618,
+      "situacao": "Proposta/Plano de Trabalho Aprovados"
+     },
+     {
+      "municipio": "CRISTALINA",
+      "valor": 191000,
+      "situacao": "Proposta/Plano de Trabalho Aprovados"
+     }
+    ],
+    "municipios_do_estado_total": 9,
+    "capitais_que_propuseram": [
+     "BOA VISTA/RR"
+    ]
    }
   },
   {
@@ -1104,10 +1714,10 @@
     "beneficiario_especifico_ate": null
    },
    "publico": [
-    "Administração Pública Estadual ou do Distrito Federal",
     "Empresa pública/Sociedade de economia mista",
     "Administração Pública Municipal",
-    "Consórcio Público"
+    "Consórcio Público",
+    "Administração Pública Estadual ou do Distrito Federal"
    ],
    "ufs": [
     "AC",
@@ -1153,8 +1763,8 @@
    "subtipo": null,
    "subtipo_descricao": null,
    "historico": {
-    "propostas_total": 4564,
-    "propostas_municipais": 4526,
+    "propostas_total": 4802,
+    "propostas_municipais": 4759,
     "valor_global_municipal": {
      "minimo": 1,
      "mediana": 1000000,
@@ -1163,7 +1773,7 @@
     "contrapartida_pct_mediana": 0.2,
     "valor_repasse_municipal": {
      "minimo": 1,
-     "mediana": 999000,
+     "mediana": 998000,
      "maximo": 70793471.37
     },
     "municipios_do_estado": [
@@ -1218,13 +1828,230 @@
       "situacao": "Proposta/Plano de Trabalho Enviado para Análise"
      }
     ],
-    "municipios_do_estado_total": 98,
+    "municipios_do_estado_total": 107,
     "capitais_que_propuseram": [
      "FLORIANÓPOLIS/SC",
      "BOA VISTA/RR",
      "SÃO LUÍS/MA",
      "PORTO VELHO/RO",
      "RECIFE/PE"
+    ]
+   }
+  },
+  {
+   "codigo": "5300020260012",
+   "nome": "Ação 00SX - Apoio a Projetos de Desenvolvimento Sustentável Local Integrado - RP7",
+   "orgao_superior": "MINISTÉRIO DA INTEGRAÇÃO E DO DESENVOLVIMENTO REGIONAL",
+   "modalidade": "CONVENIO",
+   "acao_orcamentaria": "231700SX",
+   "disponibilizado_em": "2026-02-19",
+   "prazos": {
+    "proposta_ate": null,
+    "emendas_ate": "2026-12-31",
+    "beneficiario_especifico_ate": null
+   },
+   "publico": [
+    "Consórcio Público",
+    "Administração Pública Municipal",
+    "Empresa pública/Sociedade de economia mista",
+    "Administração Pública Estadual ou do Distrito Federal"
+   ],
+   "ufs": [
+    "AC",
+    "AL",
+    "AM",
+    "AP",
+    "BA",
+    "CE",
+    "DF",
+    "ES",
+    "GO",
+    "MA",
+    "MG",
+    "MS",
+    "MT",
+    "PA",
+    "PB",
+    "PE",
+    "PI",
+    "PR",
+    "RJ",
+    "RN",
+    "RO",
+    "RR",
+    "RS",
+    "SC",
+    "SE",
+    "SP",
+    "TO"
+   ],
+   "temas": [
+    "desenvolvimento_economico"
+   ],
+   "texto_oficial": {
+    "descricao": "A Ação atende a projetos para o Desenvolvimento Sustentável constantes no Manual de Ações do MIDR: aquisição de máquinas e equipamentos de apoio à produção; desenvolvimento e implantação de tecnologias sustentáveis e inovadoras de apoio à produção; obras de pavimentação de estradas vicinais destinadas à integração com rodovias estaduais e municipais; obras de pavimentação de rodovias estaduais e municipais destinadas ao escoamento produtivo; implantação de infraestrutura produtiva e obras complementares; desenvolvimento e implantação de tecnologias sustentáveis e inovadoras de apoio à produção.",
+    "observacao": "As propostas devem ser apresentadas de acordo com o Manual da Ação 00SX, anexo.",
+    "criterios": "Existência de dotação orçamentária; disponibilização de limite orçamentário pelos órgãos setoriais responsáveis; atendimento às diretrizes e procedimentos estabelecidos em Portaria e aos princípios da legalidade, eficiência, eficácia, efetividade, publicidade, moralidade e economicidade.",
+    "chamamento": "NÃO",
+    "qualificacao": "Proposta de Proponente de Emenda Parlamentar",
+    "links": [],
+    "mencoes": []
+   },
+   "subtipo": null,
+   "subtipo_descricao": null,
+   "historico": {
+    "propostas_total": 7,
+    "propostas_municipais": 3,
+    "valor_global_municipal": {
+     "minimo": 11064266,
+     "mediana": 18586094.74,
+     "maximo": 28950000
+    },
+    "contrapartida_pct_mediana": 1,
+    "valor_repasse_municipal": {
+     "minimo": 10933266,
+     "mediana": 18402074,
+     "maximo": 28650000
+    },
+    "municipios_do_estado": [],
+    "municipios_do_estado_total": 0,
+    "capitais_que_propuseram": []
+   }
+  },
+  {
+   "codigo": "5300020260001",
+   "nome": "Ação 00SX - Apoio a Projetos de Desenvolvimento Sustentável Local Integrado - RP2",
+   "orgao_superior": "MINISTÉRIO DA INTEGRAÇÃO E DO DESENVOLVIMENTO REGIONAL",
+   "modalidade": "CONVENIO",
+   "acao_orcamentaria": "231700SX",
+   "disponibilizado_em": "2026-02-19",
+   "prazos": {
+    "proposta_ate": "2026-12-31",
+    "emendas_ate": null,
+    "beneficiario_especifico_ate": null
+   },
+   "publico": [
+    "Administração Pública Estadual ou do Distrito Federal",
+    "Empresa pública/Sociedade de economia mista",
+    "Consórcio Público",
+    "Administração Pública Municipal"
+   ],
+   "ufs": [
+    "AC",
+    "AL",
+    "AM",
+    "AP",
+    "BA",
+    "CE",
+    "DF",
+    "ES",
+    "GO",
+    "MA",
+    "MG",
+    "MS",
+    "MT",
+    "PA",
+    "PB",
+    "PE",
+    "PI",
+    "PR",
+    "RJ",
+    "RN",
+    "RO",
+    "RR",
+    "RS",
+    "SC",
+    "SE",
+    "SP",
+    "TO"
+   ],
+   "temas": [
+    "desenvolvimento_economico"
+   ],
+   "texto_oficial": {
+    "descricao": "A Ação atende a projetos para o Desenvolvimento Sustentável constantes no Manual de Ações do MIDR: aquisição de máquinas e equipamentos de apoio à produção; desenvolvimento e implantação de tecnologias sustentáveis e inovadoras de apoio à produção; obras de pavimentação de estradas vicinais destinadas à integração com rodovias estaduais e municipais; obras de pavimentação de rodovias estaduais e municipais destinadas ao escoamento produtivo; implantação de infraestrutura produtiva e obras complementares; desenvolvimento e implantação de tecnologias sustentáveis e inovadoras de apoio à produção.",
+    "observacao": "As propostas devem ser apresentadas de acordo com o Manual da Ação 00SX, anexo.",
+    "criterios": "Existência de dotação orçamentária; disponibilização de limite orçamentário pelos órgãos setoriais responsáveis; atendimento às diretrizes e procedimentos estabelecidos em Portaria e aos princípios da legalidade, eficiência, eficácia, efetividade, publicidade, moralidade e economicidade.",
+    "chamamento": "NÃO",
+    "qualificacao": "Proposta Voluntária",
+    "links": [],
+    "mencoes": []
+   },
+   "subtipo": null,
+   "subtipo_descricao": null,
+   "historico": {
+    "propostas_total": 6072,
+    "propostas_municipais": 5957,
+    "valor_global_municipal": {
+     "minimo": 5000,
+     "mediana": 1499000,
+     "maximo": 120000000
+    },
+    "contrapartida_pct_mediana": 0.2,
+    "valor_repasse_municipal": {
+     "minimo": 4500,
+     "mediana": 1490000,
+     "maximo": 119880000
+    },
+    "municipios_do_estado": [
+     {
+      "municipio": "PIRENÓPOLIS",
+      "valor": 3000000,
+      "situacao": "Proposta/Plano de Trabalho Enviado para Análise"
+     },
+     {
+      "municipio": "PIRENÓPOLIS",
+      "valor": 800000,
+      "situacao": "Proposta/Plano de Trabalho Enviado para Análise"
+     },
+     {
+      "municipio": "SÃO DOMINGOS",
+      "valor": 9990000,
+      "situacao": "Proposta/Plano de Trabalho Enviado para Análise"
+     },
+     {
+      "municipio": "ARAGOIÂNIA",
+      "valor": 1200000,
+      "situacao": "Proposta/Plano de Trabalho Enviado para Análise"
+     },
+     {
+      "municipio": "ANHANGUERA",
+      "valor": 599400,
+      "situacao": "Proposta/Plano de Trabalho Enviado para Análise"
+     },
+     {
+      "municipio": "ESTRELA DO NORTE",
+      "valor": 1498500,
+      "situacao": "Proposta/Plano de Trabalho Enviado para Análise"
+     },
+     {
+      "municipio": "MOIPORÁ",
+      "valor": 1498500,
+      "situacao": "Proposta/Plano de Trabalho Enviado para Análise"
+     },
+     {
+      "municipio": "CROMÍNIA",
+      "valor": 490000,
+      "situacao": "Proposta/Plano de Trabalho Enviado para Análise"
+     },
+     {
+      "municipio": "SILVÂNIA",
+      "valor": 499500,
+      "situacao": "Proposta/Plano de Trabalho Enviado para Análise"
+     },
+     {
+      "municipio": "MOSSÂMEDES",
+      "valor": 1000000,
+      "situacao": "Proposta/Plano de Trabalho Enviado para Análise"
+     }
+    ],
+    "municipios_do_estado_total": 55,
+    "capitais_que_propuseram": [
+     "BOA VISTA/RR",
+     "MACAPÁ/AP",
+     "JOÃO PESSOA/PB",
+     "BELÉM/PA",
+     "ARACAJU/SE"
     ]
    }
   },
@@ -1288,17 +2115,17 @@
    "subtipo": null,
    "subtipo_descricao": null,
    "historico": {
-    "propostas_total": 467,
-    "propostas_municipais": 460,
+    "propostas_total": 533,
+    "propostas_municipais": 516,
     "valor_global_municipal": {
      "minimo": 1709.25,
-     "mediana": 299664.64,
+     "mediana": 300000,
      "maximo": 22000000
     },
     "contrapartida_pct_mediana": 0.1,
     "valor_repasse_municipal": {
      "minimo": 1707.54,
-     "mediana": 299000,
+     "mediana": 299549.7,
      "maximo": 22000000
     },
     "municipios_do_estado": [
@@ -1323,6 +2150,11 @@
       "situacao": "Proposta/Plano de Trabalho Aprovados"
      },
      {
+      "municipio": "SANTA BÁRBARA DE GOIÁS",
+      "valor": 71416.51,
+      "situacao": "Proposta/Plano de Trabalho Aprovados"
+     },
+     {
       "municipio": "RIO VERDE",
       "valor": 84048.03,
       "situacao": "Proposta/Plano de Trabalho Aprovados"
@@ -1344,19 +2176,150 @@
      },
      {
       "municipio": "SANTA BÁRBARA DE GOIÁS",
-      "valor": 43456.5,
-      "situacao": "Proposta/Plano de Trabalho Aprovados"
-     },
-     {
-      "municipio": "RIO VERDE",
-      "valor": 127165.5,
+      "valor": 24194.78,
       "situacao": "Proposta/Plano de Trabalho Aprovados"
      }
     ],
     "municipios_do_estado_total": 30,
     "capitais_que_propuseram": [
+     "RIO DE JANEIRO/RJ",
      "JOÃO PESSOA/PB",
      "PORTO VELHO/RO"
+    ]
+   }
+  },
+  {
+   "codigo": "5300020260036",
+   "nome": "Ação 00SX - Apoio a Projetos de Desenvolvimento Sustentável Local Integrado - RP2",
+   "orgao_superior": "MINISTÉRIO DA INTEGRAÇÃO E DO DESENVOLVIMENTO REGIONAL",
+   "modalidade": "CONVENIO",
+   "acao_orcamentaria": "231700SX",
+   "disponibilizado_em": "2026-05-15",
+   "prazos": {
+    "proposta_ate": "2026-12-31",
+    "emendas_ate": null,
+    "beneficiario_especifico_ate": null
+   },
+   "publico": [
+    "Consórcio Público",
+    "Administração Pública Municipal",
+    "Administração Pública Estadual ou do Distrito Federal",
+    "Organização da Sociedade Civil",
+    "Empresa pública/Sociedade de economia mista"
+   ],
+   "ufs": [
+    "AC",
+    "AL",
+    "AM",
+    "AP",
+    "BA",
+    "CE",
+    "DF",
+    "ES",
+    "GO",
+    "MA",
+    "MG",
+    "MS",
+    "MT",
+    "PA",
+    "PB",
+    "PE",
+    "PI",
+    "PR",
+    "RJ",
+    "RN",
+    "RO",
+    "RR",
+    "RS",
+    "SC",
+    "SE",
+    "SP",
+    "TO"
+   ],
+   "temas": [
+    "desenvolvimento_economico"
+   ],
+   "texto_oficial": {
+    "descricao": "A Ação atende a projetos para o Desenvolvimento Sustentável constantes no Manual de Ações do MIDR: aquisição de máquinas e equipamentos de apoio à produção; desenvolvimento e implantação de tecnologias sustentáveis e inovadoras de apoio à produção; obras de pavimentação de estradas vicinais destinadas à integração com rodovias estaduais e municipais; obras de pavimentação de rodovias estaduais e municipais destinadas ao escoamento produtivo; implantação de infraestrutura produtiva e obras complementares; desenvolvimento e implantação de tecnologias sustentáveis e inovadoras de apoio à produção.",
+    "observacao": "",
+    "criterios": "",
+    "chamamento": "NÃO",
+    "qualificacao": "Proposta Voluntária",
+    "links": [],
+    "mencoes": []
+   },
+   "subtipo": null,
+   "subtipo_descricao": null,
+   "historico": {
+    "propostas_total": 1186,
+    "propostas_municipais": 1146,
+    "valor_global_municipal": {
+     "minimo": 200000,
+     "mediana": 1500000,
+     "maximo": 50000000
+    },
+    "contrapartida_pct_mediana": 0.2,
+    "valor_repasse_municipal": {
+     "minimo": 195000,
+     "mediana": 1498000,
+     "maximo": 49950000
+    },
+    "municipios_do_estado": [
+     {
+      "municipio": "CACHOEIRA DE GOIÁS",
+      "valor": 1367256.6,
+      "situacao": "Proposta/Plano de Trabalho Enviado para Análise"
+     },
+     {
+      "municipio": "RIO QUENTE",
+      "valor": 1500000,
+      "situacao": "Proposta/Plano de Trabalho Enviado para Análise"
+     },
+     {
+      "municipio": "BRAZABRANTES",
+      "valor": 5900000,
+      "situacao": "Proposta/Plano de Trabalho Enviado para Análise"
+     },
+     {
+      "municipio": "BRAZABRANTES",
+      "valor": 6500000,
+      "situacao": "Proposta/Plano de Trabalho Enviado para Análise"
+     },
+     {
+      "municipio": "ITAPURANGA",
+      "valor": 399600,
+      "situacao": "Proposta/Plano de Trabalho Enviado para Análise"
+     },
+     {
+      "municipio": "ITAPURANGA",
+      "valor": 719280,
+      "situacao": "Proposta/Plano de Trabalho Enviado para Análise"
+     },
+     {
+      "municipio": "GOIÁS",
+      "valor": 2000000,
+      "situacao": "Proposta/Plano de Trabalho Enviado para Análise"
+     },
+     {
+      "municipio": "GUARAÍTA",
+      "valor": 599400,
+      "situacao": "Proposta/Plano de Trabalho Enviado para Análise"
+     },
+     {
+      "municipio": "ITAUÇU",
+      "valor": 1900000,
+      "situacao": "Proposta/Plano de Trabalho Enviado para Análise"
+     },
+     {
+      "municipio": "ITAPURANGA",
+      "valor": 449550,
+      "situacao": "Proposta/Plano de Trabalho Enviado para Análise"
+     }
+    ],
+    "municipios_do_estado_total": 19,
+    "capitais_que_propuseram": [
+     "BOA VISTA/RR",
+     "ARACAJU/SE"
     ]
    }
   },
@@ -1373,10 +2336,10 @@
     "beneficiario_especifico_ate": null
    },
    "publico": [
-    "Administração Pública Municipal",
     "Empresa pública/Sociedade de economia mista",
     "Administração Pública Estadual ou do Distrito Federal",
-    "Consórcio Público"
+    "Consórcio Público",
+    "Administração Pública Municipal"
    ],
    "ufs": [
     "AC",
@@ -1424,11 +2387,11 @@
    "subtipo": null,
    "subtipo_descricao": null,
    "historico": {
-    "propostas_total": 2779,
-    "propostas_municipais": 2736,
+    "propostas_total": 2891,
+    "propostas_municipais": 2839,
     "valor_global_municipal": {
      "minimo": 100000,
-     "mediana": 1522500,
+     "mediana": 1520000,
      "maximo": 84000000
     },
     "contrapartida_pct_mediana": 0.2,
@@ -1447,6 +2410,11 @@
       "municipio": "CRISTALINA",
       "valor": 1495000,
       "situacao": "Proposta/Plano de Trabalho em Complementação"
+     },
+     {
+      "municipio": "BONFINÓPOLIS",
+      "valor": 955000,
+      "situacao": "Proposta Aprovada e Plano de Trabalho em Análise"
      },
      {
       "municipio": "GOIÁS",
@@ -1474,22 +2442,17 @@
       "situacao": "Proposta/Plano de Trabalho em Complementação"
      },
      {
-      "municipio": "CORUMBÁ DE GOIÁS",
-      "valor": 955000,
-      "situacao": "Proposta/Plano de Trabalho Enviado para Análise"
+      "municipio": "SANTO ANTÔNIO DO DESCOBERTO",
+      "valor": 865000,
+      "situacao": "Proposta/Plano de Trabalho Cadastrados"
      },
      {
       "municipio": "SANTO ANTÔNIO DO DESCOBERTO",
       "valor": 865000,
-      "situacao": "Proposta/Plano de Trabalho Complementado Enviado para Análise"
-     },
-     {
-      "municipio": "BONFINÓPOLIS",
-      "valor": 955000,
-      "situacao": "Proposta Aprovada e Plano de Trabalho em Análise"
+      "situacao": "Proposta/Plano de Trabalho Cadastrados"
      }
     ],
-    "municipios_do_estado_total": 70,
+    "municipios_do_estado_total": 74,
     "capitais_que_propuseram": [
      "MANAUS/AM",
      "PORTO VELHO/RO",
@@ -1512,8 +2475,8 @@
    },
    "publico": [
     "Administração Pública Estadual ou do Distrito Federal",
-    "Administração Pública Municipal",
-    "Empresa pública/Sociedade de economia mista"
+    "Empresa pública/Sociedade de economia mista",
+    "Administração Pública Municipal"
    ],
    "ufs": [
     "AC",
@@ -1591,8 +2554,8 @@
    },
    "publico": [
     "Empresa pública/Sociedade de economia mista",
-    "Administração Pública Estadual ou do Distrito Federal",
-    "Administração Pública Municipal"
+    "Administração Pública Municipal",
+    "Administração Pública Estadual ou do Distrito Federal"
    ],
    "ufs": [
     "AC",
@@ -1736,10 +2699,143 @@
    }
   },
   {
+   "codigo": "5300020260002",
+   "nome": "Ação 214S - Rotas de Integração Nacional - RP2",
+   "orgao_superior": "MINISTÉRIO DA INTEGRAÇÃO E DO DESENVOLVIMENTO REGIONAL",
+   "modalidade": "CONVENIO",
+   "acao_orcamentaria": "2317214S",
+   "disponibilizado_em": "2026-02-19",
+   "prazos": {
+    "proposta_ate": "2026-12-31",
+    "emendas_ate": null,
+    "beneficiario_especifico_ate": null
+   },
+   "publico": [
+    "Empresa pública/Sociedade de economia mista",
+    "Administração Pública Municipal",
+    "Administração Pública Estadual ou do Distrito Federal",
+    "Consórcio Público"
+   ],
+   "ufs": [
+    "AC",
+    "AL",
+    "AM",
+    "AP",
+    "BA",
+    "CE",
+    "DF",
+    "ES",
+    "GO",
+    "MA",
+    "MG",
+    "MS",
+    "MT",
+    "PA",
+    "PB",
+    "PE",
+    "PI",
+    "PR",
+    "RJ",
+    "RN",
+    "RO",
+    "RR",
+    "RS",
+    "SC",
+    "SE",
+    "SP",
+    "TO"
+   ],
+   "temas": [
+    "desenvolvimento_economico"
+   ],
+   "texto_oficial": {
+    "descricao": "As Rotas de Integração Nacional são redes de Arranjos Produtivos Locais - APLs. Os beneficiários da Ação são produtores e população das áreas de abrangência dos Polos das Rotas de Integração Nacional. Poderão ser apoiadas ações de qualificação técnica e gerencial dos atores vinculados às cadeias produtivas apoiadas pela iniciativa Rotas de Integração Nacional (Portaria nº 080/2018-MI): cursos, palestras, capacitações, oficinas, workshop, treinamentos e dias de campo, como: a) Fortalecimento do cooperativismo e associativismo: cursos, palestras, capacitações, oficinas, workshop, treinamentos e dias de campo; b) Análise de mercado e estratégias comerciais: plano de negócio, estudo de mercado, estudo de viabilidade técnico, econômico, financeira e ambiental, identificação geográfica – IG e denominação de origem; c) Pesquisa e desenvolvimento de novas tecnologias: pesquisa agropecuária, captação, geração e distribuição de energias renováveis e de recursos hídricos (água potável e reuso), aplicativos, novas aplicações de produtos, comunicação, logística; d) Divulgação impressa e digital das atividades relacionadas ao ciclo de vida dos projetos; e) Aquisição de insumos agropecuário.",
+    "observacao": "As propostas devem ser apresentadas de acordo com o Manual da Ação 214S, anexo.",
+    "criterios": "Existência de dotação orçamentária; disponibilização de limite orçamentário pelos órgãos setoriais responsáveis; atendimento às diretrizes e procedimentos estabelecidos em Portaria e aos princípios da legalidade, eficiência, eficácia, efetividade, publicidade, moralidade e economicidade.",
+    "chamamento": "NÃO",
+    "qualificacao": "Proposta Voluntária",
+    "links": [],
+    "mencoes": []
+   },
+   "subtipo": null,
+   "subtipo_descricao": null,
+   "historico": {
+    "propostas_total": 604,
+    "propostas_municipais": 588,
+    "valor_global_municipal": {
+     "minimo": 50000,
+     "mediana": 1001200,
+     "maximo": 50000000
+    },
+    "contrapartida_pct_mediana": 0.2,
+    "valor_repasse_municipal": {
+     "minimo": 49500,
+     "mediana": 1000000,
+     "maximo": 49950000
+    },
+    "municipios_do_estado": [
+     {
+      "municipio": "ANHANGUERA",
+      "valor": 199800,
+      "situacao": "Proposta/Plano de Trabalho Enviado para Análise"
+     },
+     {
+      "municipio": "DAMIANÓPOLIS",
+      "valor": 1500000,
+      "situacao": "Proposta/Plano de Trabalho Enviado para Análise"
+     },
+     {
+      "municipio": "ANHANGUERA",
+      "valor": 249750,
+      "situacao": "Proposta/Plano de Trabalho Enviado para Análise"
+     },
+     {
+      "municipio": "ANHANGUERA",
+      "valor": 599400,
+      "situacao": "Proposta/Plano de Trabalho Enviado para Análise"
+     },
+     {
+      "municipio": "ANHANGUERA",
+      "valor": 199800,
+      "situacao": "Proposta/Plano de Trabalho Enviado para Análise"
+     },
+     {
+      "municipio": "SÃO DOMINGOS",
+      "valor": 499500,
+      "situacao": "Proposta/Plano de Trabalho Enviado para Análise"
+     },
+     {
+      "municipio": "SILVÂNIA",
+      "valor": 960000,
+      "situacao": "Proposta/Plano de Trabalho Enviado para Análise"
+     },
+     {
+      "municipio": "CRISTALINA",
+      "valor": 1500000,
+      "situacao": "Proposta/Plano de Trabalho Enviado para Análise"
+     },
+     {
+      "municipio": "ANHANGUERA",
+      "valor": 199800,
+      "situacao": "Proposta/Plano de Trabalho Enviado para Análise"
+     },
+     {
+      "municipio": "DOVERLÂNDIA",
+      "valor": 599400,
+      "situacao": "Proposta/Plano de Trabalho Enviado para Análise"
+     }
+    ],
+    "municipios_do_estado_total": 11,
+    "capitais_que_propuseram": [
+     "PALMAS/TO"
+    ]
+   }
+  },
+  {
    "codigo": "2200020260013",
    "nome": "Fomento ao Setor Agropecu?rio - Emendas de Comiss?o SF",
    "orgao_superior": "MINISTÉRIO DA AGRICULTURA E PECUÁRIA",
-   "modalidade": "CONTRATO DE REPASSE",
+   "modalidade": "CONVENIO",
    "acao_orcamentaria": "114420ZV",
    "disponibilizado_em": "2026-02-09",
    "prazos": {
@@ -1749,9 +2845,9 @@
    },
    "publico": [
     "Empresa pública/Sociedade de economia mista",
-    "Administração Pública Municipal",
     "Administração Pública Estadual ou do Distrito Federal",
-    "Consórcio Público"
+    "Consórcio Público",
+    "Administração Pública Municipal"
    ],
    "ufs": [
     "AC",
@@ -1797,11 +2893,11 @@
    "subtipo": null,
    "subtipo_descricao": null,
    "historico": {
-    "propostas_total": 347,
-    "propostas_municipais": 339,
+    "propostas_total": 348,
+    "propostas_municipais": 340,
     "valor_global_municipal": {
      "minimo": 1.2,
-     "mediana": 525250,
+     "mediana": 525622.13,
      "maximo": 5175000
     },
     "contrapartida_pct_mediana": 1.9,
@@ -1812,29 +2908,24 @@
     },
     "municipios_do_estado": [
      {
-      "municipio": "COCALZINHO DE GOIÁS",
-      "valor": 191000,
-      "situacao": "Proposta Aprovada e Plano de Trabalho Complementado Enviado para Análise"
-     },
-     {
-      "municipio": "VILA BOA",
+      "municipio": "FORMOSA",
       "valor": 191000,
       "situacao": "Proposta Aprovada e Plano de Trabalho em Complementação"
      },
      {
-      "municipio": "ALVORADA DO NORTE",
-      "valor": 191000,
+      "municipio": "MUNDO NOVO",
+      "valor": 573000,
       "situacao": "Proposta/Plano de Trabalho Aprovados"
+     },
+     {
+      "municipio": "AMERICANO DO BRASIL",
+      "valor": 382000,
+      "situacao": "Proposta Aprovada e Plano de Trabalho em Análise"
      },
      {
       "municipio": "SIMOLÂNDIA",
       "valor": 126122.08,
       "situacao": "Proposta/Plano de Trabalho Rejeitados por Impedimento técnico"
-     },
-     {
-      "municipio": "PLANALTINA",
-      "valor": 191000,
-      "situacao": "Proposta/Plano de Trabalho em Complementação"
      },
      {
       "municipio": "ÁGUA FRIA DE GOIÁS",
@@ -1857,9 +2948,14 @@
       "situacao": "Proposta/Plano de Trabalho Rejeitados por Impedimento técnico"
      },
      {
-      "municipio": "MUNDO NOVO",
-      "valor": 573000,
-      "situacao": "Proposta Aprovada e Plano de Trabalho em Análise"
+      "municipio": "FLORES DE GOIÁS",
+      "valor": 126122.08,
+      "situacao": "Proposta/Plano de Trabalho Rejeitados por Impedimento técnico"
+     },
+     {
+      "municipio": "NIQUELÂNDIA",
+      "valor": 191000,
+      "situacao": "Proposta/Plano de Trabalho Aprovados"
      }
     ],
     "municipios_do_estado_total": 21,
@@ -1879,9 +2975,9 @@
     "beneficiario_especifico_ate": null
    },
    "publico": [
-    "Consórcio Público",
+    "Administração Pública Estadual ou do Distrito Federal",
     "Administração Pública Municipal",
-    "Administração Pública Estadual ou do Distrito Federal"
+    "Consórcio Público"
    ],
    "ufs": [
     "AC",
@@ -1929,17 +3025,17 @@
    "subtipo": null,
    "subtipo_descricao": null,
    "historico": {
-    "propostas_total": 1050,
-    "propostas_municipais": 1032,
+    "propostas_total": 1074,
+    "propostas_municipais": 1056,
     "valor_global_municipal": {
      "minimo": 0.01,
-     "mediana": 682950,
+     "mediana": 674795,
      "maximo": 19700000
     },
     "contrapartida_pct_mediana": 1,
     "valor_repasse_municipal": {
      "minimo": 0.01,
-     "mediana": 625962,
+     "mediana": 606081,
      "maximo": 19617224
     },
     "municipios_do_estado": [
@@ -1974,13 +3070,13 @@
       "situacao": "Proposta/Plano de Trabalho Aprovados"
      },
      {
-      "municipio": "NOVA GLÓRIA",
-      "valor": 974658,
+      "municipio": "BARRO ALTO",
+      "valor": 389863,
       "situacao": "Proposta/Plano de Trabalho Aprovados"
      },
      {
-      "municipio": "ARUANÃ",
-      "valor": 566251,
+      "municipio": "NOVA GLÓRIA",
+      "valor": 974658,
       "situacao": "Proposta/Plano de Trabalho Aprovados"
      },
      {
@@ -1989,22 +3085,24 @@
       "situacao": "Proposta/Plano de Trabalho Aprovados"
      },
      {
-      "municipio": "JESÚPOLIS",
-      "valor": 469226.3,
-      "situacao": "Proposta/Plano de Trabalho em Complementação"
+      "municipio": "FORMOSA",
+      "valor": 1485584,
+      "situacao": "Proposta/Plano de Trabalho Aprovados"
      }
     ],
     "municipios_do_estado_total": 46,
     "capitais_que_propuseram": [
      "NATAL/RN",
-     "FORTALEZA/CE",
+     "RIO DE JANEIRO/RJ",
      "MACAPÁ/AP",
      "BOA VISTA/RR",
      "MANAUS/AM",
+     "RIO BRANCO/AC",
      "RECIFE/PE",
      "SALVADOR/BA",
      "SÃO PAULO/SP",
-     "PORTO VELHO/RO"
+     "PORTO VELHO/RO",
+     "FORTALEZA/CE"
     ]
    }
   },
@@ -2012,7 +3110,7 @@
    "codigo": "2200020260014",
    "nome": "Fomento ao Setor Agropecuário - Emendas de Comissão CD",
    "orgao_superior": "MINISTÉRIO DA AGRICULTURA E PECUÁRIA",
-   "modalidade": "CONVENIO",
+   "modalidade": "CONTRATO DE REPASSE",
    "acao_orcamentaria": "114420ZV",
    "disponibilizado_em": "2026-02-09",
    "prazos": {
@@ -2021,10 +3119,10 @@
     "beneficiario_especifico_ate": null
    },
    "publico": [
+    "Empresa pública/Sociedade de economia mista",
     "Administração Pública Estadual ou do Distrito Federal",
     "Administração Pública Municipal",
-    "Consórcio Público",
-    "Empresa pública/Sociedade de economia mista"
+    "Consórcio Público"
    ],
    "ufs": [
     "AC",
@@ -2087,17 +3185,17 @@
      {
       "municipio": "BELA VISTA DE GOIÁS",
       "valor": 686216.2,
-      "situacao": "Proposta Aprovada e Plano de Trabalho Complementado em Análise"
-     },
-     {
-      "municipio": "NAZÁRIO",
-      "valor": 1020466.21,
-      "situacao": "Proposta/Plano de Trabalho Complementado em Análise"
+      "situacao": "Proposta/Plano de Trabalho Aprovados"
      },
      {
       "municipio": "BALIZA",
       "valor": 334250,
-      "situacao": "Proposta/Plano de Trabalho em Complementação"
+      "situacao": "Proposta/Plano de Trabalho Complementado Enviado para Análise"
+     },
+     {
+      "municipio": "NAZÁRIO",
+      "valor": 1020466.21,
+      "situacao": "Proposta Aprovada e Plano de Trabalho Complementado Enviado para Análise"
      }
     ],
     "municipios_do_estado_total": 3,
@@ -2119,9 +3217,9 @@
     "beneficiario_especifico_ate": null
    },
    "publico": [
-    "Administração Pública Municipal",
     "Administração Pública Estadual ou do Distrito Federal",
-    "Consórcio Público"
+    "Consórcio Público",
+    "Administração Pública Municipal"
    ],
    "ufs": [
     "AC",
@@ -2281,8 +3379,8 @@
     "beneficiario_especifico_ate": null
    },
    "publico": [
-    "Administração Pública Estadual ou do Distrito Federal",
     "Administração Pública Municipal",
+    "Administração Pública Estadual ou do Distrito Federal",
     "Empresa pública/Sociedade de economia mista"
    ],
    "ufs": [
@@ -2361,8 +3459,8 @@
    },
    "publico": [
     "Administração Pública Estadual ou do Distrito Federal",
-    "Organização da Sociedade Civil",
-    "Administração Pública Municipal"
+    "Administração Pública Municipal",
+    "Organização da Sociedade Civil"
    ],
    "ufs": [
     "AC",
@@ -2441,8 +3539,8 @@
    },
    "publico": [
     "Administração Pública Municipal",
-    "Consórcio Público",
     "Administração Pública Estadual ou do Distrito Federal",
+    "Consórcio Público",
     "Empresa pública/Sociedade de economia mista"
    ],
    "ufs": [
@@ -2489,17 +3587,17 @@
    "subtipo": null,
    "subtipo_descricao": null,
    "historico": {
-    "propostas_total": 933,
-    "propostas_municipais": 925,
+    "propostas_total": 1016,
+    "propostas_municipais": 1007,
     "valor_global_municipal": {
      "minimo": 100000,
-     "mediana": 1499000,
+     "mediana": 1477200.6,
      "maximo": 32117452.08
     },
     "contrapartida_pct_mediana": 0.1,
     "valor_repasse_municipal": {
      "minimo": 99900,
-     "mediana": 1495000,
+     "mediana": 1468390.8,
      "maximo": 31796277.56
     },
     "municipios_do_estado": [
@@ -2544,17 +3642,17 @@
       "situacao": "Proposta/Plano de Trabalho Enviado para Análise"
      },
      {
-      "municipio": "PORTELÂNDIA",
-      "valor": 1888000,
+      "municipio": "TAQUARAL DE GOIÁS",
+      "valor": 500000,
       "situacao": "Proposta/Plano de Trabalho Enviado para Análise"
      },
      {
-      "municipio": "MUTUNÓPOLIS",
-      "valor": 1900000,
-      "situacao": "Proposta/Plano de Trabalho Cadastrados"
+      "municipio": "TAQUARAL DE GOIÁS",
+      "valor": 400000,
+      "situacao": "Proposta/Plano de Trabalho Enviado para Análise"
      }
     ],
-    "municipios_do_estado_total": 14,
+    "municipios_do_estado_total": 17,
     "capitais_que_propuseram": [
      "BOA VISTA/RR"
     ]
@@ -2573,9 +3671,9 @@
     "beneficiario_especifico_ate": null
    },
    "publico": [
-    "Empresa pública/Sociedade de economia mista",
-    "Administração Pública Municipal",
     "Administração Pública Estadual ou do Distrito Federal",
+    "Administração Pública Municipal",
+    "Empresa pública/Sociedade de economia mista",
     "Consórcio Público"
    ],
    "ufs": [
@@ -2655,8 +3753,8 @@
     "beneficiario_especifico_ate": null
    },
    "publico": [
-    "Empresa pública/Sociedade de economia mista",
     "Administração Pública Estadual ou do Distrito Federal",
+    "Empresa pública/Sociedade de economia mista",
     "Administração Pública Municipal"
    ],
    "ufs": [
@@ -2734,10 +3832,10 @@
     "beneficiario_especifico_ate": null
    },
    "publico": [
-    "Consórcio Público",
-    "Administração Pública Municipal",
     "Administração Pública Estadual ou do Distrito Federal",
-    "Organização da Sociedade Civil"
+    "Organização da Sociedade Civil",
+    "Administração Pública Municipal",
+    "Consórcio Público"
    ],
    "ufs": [
     "AC",
@@ -2785,18 +3883,18 @@
    "subtipo": null,
    "subtipo_descricao": null,
    "historico": {
-    "propostas_total": 0,
-    "propostas_municipais": 0,
+    "propostas_total": 6,
+    "propostas_municipais": 6,
     "valor_global_municipal": {
-     "minimo": null,
-     "mediana": null,
-     "maximo": null
+     "minimo": 200000,
+     "mediana": 200000,
+     "maximo": 200000
     },
-    "contrapartida_pct_mediana": null,
+    "contrapartida_pct_mediana": 0,
     "valor_repasse_municipal": {
-     "minimo": null,
-     "mediana": null,
-     "maximo": null
+     "minimo": 200000,
+     "mediana": 200000,
+     "maximo": 200000
     },
     "municipios_do_estado": [],
     "municipios_do_estado_total": 0,
@@ -2816,8 +3914,8 @@
     "beneficiario_especifico_ate": null
    },
    "publico": [
-    "Administração Pública Municipal",
-    "Administração Pública Estadual ou do Distrito Federal"
+    "Administração Pública Estadual ou do Distrito Federal",
+    "Administração Pública Municipal"
    ],
    "ufs": [
     "AC",
@@ -2929,16 +4027,16 @@
    "subtipo": null,
    "subtipo_descricao": null,
    "historico": {
-    "propostas_total": 3,
-    "propostas_municipais": 1,
+    "propostas_total": 4,
+    "propostas_municipais": 2,
     "valor_global_municipal": {
-     "minimo": 1000000,
+     "minimo": 206000,
      "mediana": 1000000,
      "maximo": 1000000
     },
-    "contrapartida_pct_mediana": 0,
+    "contrapartida_pct_mediana": 2.9,
     "valor_repasse_municipal": {
-     "minimo": 1000000,
+     "minimo": 200000,
      "mediana": 1000000,
      "maximo": 1000000
     },
@@ -2962,8 +4060,8 @@
     "beneficiario_especifico_ate": null
    },
    "publico": [
-    "Empresa pública/Sociedade de economia mista",
     "Administração Pública Municipal",
+    "Empresa pública/Sociedade de economia mista",
     "Administração Pública Estadual ou do Distrito Federal"
    ],
    "ufs": [
@@ -2999,11 +4097,6 @@
     },
     "municipios_do_estado": [
      {
-      "municipio": "PORTELÂNDIA",
-      "valor": 1432500,
-      "situacao": "Proposta/Plano de Trabalho Aprovados"
-     },
-     {
       "municipio": "MAMBAÍ",
       "valor": 1910000,
       "situacao": "Proposta/Plano de Trabalho Aprovados"
@@ -3014,8 +4107,8 @@
       "situacao": "Proposta/Plano de Trabalho Aprovados"
      },
      {
-      "municipio": "CAMPO ALEGRE DE GOIÁS",
-      "valor": 1432500,
+      "municipio": "DAMIANÓPOLIS",
+      "valor": 1528000,
       "situacao": "Proposta/Plano de Trabalho Aprovados"
      },
      {
@@ -3024,22 +4117,27 @@
       "situacao": "Proposta/Plano de Trabalho Aprovados"
      },
      {
+      "municipio": "CAMPO ALEGRE DE GOIÁS",
+      "valor": 1432500,
+      "situacao": "Proposta/Plano de Trabalho Aprovados"
+     },
+     {
+      "municipio": "JATAÍ",
+      "valor": 1528000,
+      "situacao": "Proposta/Plano de Trabalho Aprovados"
+     },
+     {
+      "municipio": "PORTELÂNDIA",
+      "valor": 1432500,
+      "situacao": "Proposta/Plano de Trabalho Aprovados"
+     },
+     {
       "municipio": "BURITI ALEGRE",
       "valor": 1910000,
       "situacao": "Proposta/Plano de Trabalho Aprovados"
      },
      {
-      "municipio": "DAMIANÓPOLIS",
-      "valor": 1528000,
-      "situacao": "Proposta/Plano de Trabalho Aprovados"
-     },
-     {
       "municipio": "TURVELÂNDIA",
-      "valor": 1528000,
-      "situacao": "Proposta/Plano de Trabalho Aprovados"
-     },
-     {
-      "municipio": "JATAÍ",
       "valor": 1528000,
       "situacao": "Proposta/Plano de Trabalho Aprovados"
      },
@@ -3107,6 +4205,84 @@
    }
   },
   {
+   "codigo": "4200020260010",
+   "nome": "Territórios da Cultura 2026",
+   "orgao_superior": "MINISTERIO DA CULTURA",
+   "modalidade": "CONTRATO DE REPASSE",
+   "acao_orcamentaria": "00000001",
+   "disponibilizado_em": "2026-11-27",
+   "prazos": {
+    "proposta_ate": null,
+    "emendas_ate": null,
+    "beneficiario_especifico_ate": "2026-12-31"
+   },
+   "publico": [
+    "Administração Pública Estadual ou do Distrito Federal",
+    "Administração Pública Municipal"
+   ],
+   "ufs": [
+    "AC",
+    "AL",
+    "AM",
+    "AP",
+    "BA",
+    "CE",
+    "DF",
+    "ES",
+    "GO",
+    "MA",
+    "MG",
+    "MS",
+    "MT",
+    "PA",
+    "PB",
+    "PE",
+    "PI",
+    "PR",
+    "RJ",
+    "RN",
+    "RO",
+    "RR",
+    "RS",
+    "SC",
+    "SE",
+    "SP",
+    "TO"
+   ],
+   "temas": [
+    "cultura"
+   ],
+   "texto_oficial": {
+    "descricao": "Programa destinado à inclusão e execução de propostas para as modalidades do Programa Territórios da Cultura do Ministério da Cultura, no âmbito do exercício de 2026. Projetos recebidos neste programa serão executados unicamente por Entes Públicos, conforme a Portaria Conjunta MGI/MF/CGU nº 28, de 21 de maio de 2024, e subsidiariamente pela Portaria Conjunta MGI/MF/CGU nº 33, de 30 de agosto de 2023.",
+    "observacao": "",
+    "criterios": "",
+    "chamamento": "NÃO",
+    "qualificacao": "Proposta de Proponente Específico do Concedente",
+    "links": [],
+    "mencoes": []
+   },
+   "subtipo": null,
+   "subtipo_descricao": null,
+   "historico": {
+    "propostas_total": 3,
+    "propostas_municipais": 2,
+    "valor_global_municipal": {
+     "minimo": 234624,
+     "mediana": 633230.62,
+     "maximo": 633230.62
+    },
+    "contrapartida_pct_mediana": 1.7,
+    "valor_repasse_municipal": {
+     "minimo": 230624,
+     "mediana": 631964,
+     "maximo": 631964
+    },
+    "municipios_do_estado": [],
+    "municipios_do_estado_total": 0,
+    "capitais_que_propuseram": []
+   }
+  },
+  {
    "codigo": "2200020260017",
    "nome": "Fomento ao Setor Agropecuário - Proponente Específico",
    "orgao_superior": "MINISTÉRIO DA AGRICULTURA E PECUÁRIA",
@@ -3119,10 +4295,10 @@
     "beneficiario_especifico_ate": "2026-12-31"
    },
    "publico": [
-    "Consórcio Público",
     "Administração Pública Estadual ou do Distrito Federal",
-    "Empresa pública/Sociedade de economia mista",
-    "Administração Pública Municipal"
+    "Administração Pública Municipal",
+    "Consórcio Público",
+    "Empresa pública/Sociedade de economia mista"
    ],
    "ufs": [
     "AC",
@@ -3168,8 +4344,8 @@
    "subtipo": null,
    "subtipo_descricao": null,
    "historico": {
-    "propostas_total": 55,
-    "propostas_municipais": 54,
+    "propostas_total": 56,
+    "propostas_municipais": 55,
     "valor_global_municipal": {
      "minimo": 267400,
      "mediana": 449000,
@@ -3199,10 +4375,10 @@
     "beneficiario_especifico_ate": "2026-12-31"
    },
    "publico": [
-    "Consórcio Público",
+    "Administração Pública Estadual ou do Distrito Federal",
     "Empresa pública/Sociedade de economia mista",
-    "Administração Pública Municipal",
-    "Administração Pública Estadual ou do Distrito Federal"
+    "Consórcio Público",
+    "Administração Pública Municipal"
    ],
    "ufs": [
     "AC",
@@ -3279,8 +4455,8 @@
     "beneficiario_especifico_ate": "2026-12-31"
    },
    "publico": [
-    "Administração Pública Estadual ou do Distrito Federal",
     "Consórcio Público",
+    "Administração Pública Estadual ou do Distrito Federal",
     "Administração Pública Municipal"
    ],
    "ufs": [
@@ -3358,10 +4534,10 @@
     "beneficiario_especifico_ate": "2026-12-31"
    },
    "publico": [
-    "Administração Pública Municipal",
     "Administração Pública Estadual ou do Distrito Federal",
+    "Empresa pública/Sociedade de economia mista",
     "Consórcio Público",
-    "Empresa pública/Sociedade de economia mista"
+    "Administração Pública Municipal"
    ],
    "ufs": [
     "AC",
@@ -3438,8 +4614,8 @@
     "beneficiario_especifico_ate": "2026-12-31"
    },
    "publico": [
-    "Consórcio Público",
     "Administração Pública Estadual ou do Distrito Federal",
+    "Consórcio Público",
     "Administração Pública Municipal",
     "Empresa pública/Sociedade de economia mista"
    ],
@@ -3518,9 +4694,9 @@
     "beneficiario_especifico_ate": "2026-12-31"
    },
    "publico": [
-    "Consórcio Público",
+    "Administração Pública Municipal",
     "Administração Pública Estadual ou do Distrito Federal",
-    "Administração Pública Municipal"
+    "Consórcio Público"
    ],
    "ufs": [
     "AC",
@@ -3598,8 +4774,8 @@
    },
    "publico": [
     "Administração Pública Municipal",
-    "Empresa pública/Sociedade de economia mista",
-    "Administração Pública Estadual ou do Distrito Federal"
+    "Administração Pública Estadual ou do Distrito Federal",
+    "Empresa pública/Sociedade de economia mista"
    ],
    "ufs": [
     "AC",
@@ -3666,6 +4842,85 @@
    }
   },
   {
+   "codigo": "5400020260002",
+   "nome": "APOIO A PROJETOS DE INFRAESTRUTURA TURÍSTICA - CONTRATO DE REPASSE - PROPONENTE ESPECIFICO",
+   "orgao_superior": "MINISTERIO DO TURISMO",
+   "modalidade": "CONTRATO DE REPASSE",
+   "acao_orcamentaria": "232310V0",
+   "disponibilizado_em": "2026-02-13",
+   "prazos": {
+    "proposta_ate": null,
+    "emendas_ate": null,
+    "beneficiario_especifico_ate": "2026-12-15"
+   },
+   "publico": [
+    "Administração Pública Estadual ou do Distrito Federal",
+    "Consórcio Público",
+    "Administração Pública Municipal"
+   ],
+   "ufs": [
+    "AC",
+    "AL",
+    "AM",
+    "AP",
+    "BA",
+    "CE",
+    "DF",
+    "ES",
+    "GO",
+    "MA",
+    "MG",
+    "MS",
+    "MT",
+    "PA",
+    "PB",
+    "PE",
+    "PI",
+    "PR",
+    "RJ",
+    "RN",
+    "RO",
+    "RR",
+    "RS",
+    "SC",
+    "SE",
+    "SP",
+    "TO"
+   ],
+   "temas": [
+    "turismo"
+   ],
+   "texto_oficial": {
+    "descricao": "A ação de apoio a projetos de infraestrutura turística tem como objetivo o desenvolvimento dos municípios brasileiros com potencial turístico, dotando-os de infraestrutura para permitir a expansão das atividades turísticas e a melhoria da qualidade do produto turístico, por meio de execução de obras e serviços de engenharia.",
+    "observacao": "Para apoio aos projetos de infraestrutura turística, deverá ser observado que: As propostas de trabalho deverão ser elaboradas a fim de atender a Ação de Infraestrutura Turística, conforme a Portaria MTur nº 6, de 28 de março de 2025, que estabelece critérios e procedimentos para a formalização, execução e prestação de contas de convênios e contratos de repasse relativos às transferências de recursos para execução de projetos e atividades integrantes dos programas do Ministro do Turismo. As transferências com recursos do Orçamento Geral da União consignados na ação orçamentária 10V0 - Apoio a Projetos de Infraestrutura Turística - ocorrerão exclusivamente por meio de CONTRATO DE REPASSE, tendo como mandatária a Caixa Econômica Federal. As propostas e os planos de trabalho serão analisados por ordem cronológica de recebimento. Serão compreendidas como obras e serviços de engenharia aqueles voltados à: construção de novas infraestruturas turísticas; ampliação, adequação, adaptação, modernização, revitalização ou reforma de infraestruturas turísticas já existentes; ou aquisição de equipamentos para infraestruturas turísticas, desde que a proposta também contemple, no mínimo, uma meta de obra.Poderão ser objeto de aporte de recursos na ação de apoio a projetos de infraestrutura turística os equipamentos e/ou as intervenção relacionados no art. 50 da Portaria MTur nº 6/2025.A pavimentação e serviços complementares, execução de calçadas, passeios, iluminação pública e ciclovias ou ciclofaixas somente serão apoiados se os projetos estiverem associados a parques, orlas ou outro atrativo de relevante interesse turístico comprovado, sendo necessária a apresentação de croqui que evidencie a associação.Os projetos de pavimentação e serviços complementares, a execução de calçadas, passeios, iluminação pública e ciclovias ou ciclofaixas devem, obrigatoriamente, ter sua execução no local de início do atrativo de relevante interesse turístico comprovado.O proponente poderá solicitar, uma única vez, a alteração do objeto durante a fase de análise técnica da proposta de trabalho e a ausência de manifestação, a manifestação extemporânea, ou aquela manifestação que não atenda adequadamente ao pedido de diligencias efetuado pelo Ministério do Turismo, em um período superior a trinta dias a contar da data da notificação, implicará na rejeição automática da respectiva proposta de trabalho Nos dados da proposta de trabalho na plataforma Transferegov.br - Modulo Cadastro de Obras,",
+    "criterios": "São critérios preferenciais para aprovação dos projetos de infraestrutura turística: I. compatibilidade com os planos macrorregionais, estaduais, regionais ou municipais de turismo; II. obras que tenham maior relevância turística e abrangência territorial; III. obras para as quais haja projeto básico ou projeto executivo aprovado, com precedência deste sobre aquele; IV. obras para melhoria das condições de acessibilidade do destino turístico ou que priorizem o transporte não motorizado e a segurança nos deslocamentos de pedestres; e V. durabilidade e sustentabilidade das infraestruturas turísticas que são objeto da ação.",
+    "chamamento": "NÃO",
+    "qualificacao": "Proposta de Proponente Específico do Concedente",
+    "links": [],
+    "mencoes": []
+   },
+   "subtipo": null,
+   "subtipo_descricao": null,
+   "historico": {
+    "propostas_total": 68,
+    "propostas_municipais": 68,
+    "valor_global_municipal": {
+     "minimo": 253831.66,
+     "mediana": 1477000,
+     "maximo": 21194585.65
+    },
+    "contrapartida_pct_mediana": 0.5,
+    "valor_repasse_municipal": {
+     "minimo": 243750,
+     "mediana": 1461988.3,
+     "maximo": 21052632
+    },
+    "municipios_do_estado": [],
+    "municipios_do_estado_total": 0,
+    "capitais_que_propuseram": []
+   }
+  },
+  {
    "codigo": "3090520260001",
    "nome": "Apoio e Fomento a Projetos no âmbito do Fundo de Defesa de Direitos Difusos",
    "orgao_superior": "MINISTERIO DA JUSTICA E SEGURANCA PUBLICA",
@@ -3678,9 +4933,9 @@
     "beneficiario_especifico_ate": "2026-12-31"
    },
    "publico": [
+    "Administração Pública Municipal",
     "Administração Pública Estadual ou do Distrito Federal",
     "Empresa pública/Sociedade de economia mista",
-    "Administração Pública Municipal",
     "Consórcio Público"
    ],
    "ufs": [
@@ -3727,11 +4982,11 @@
    "subtipo": null,
    "subtipo_descricao": null,
    "historico": {
-    "propostas_total": 4,
+    "propostas_total": 5,
     "propostas_municipais": 3,
     "valor_global_municipal": {
      "minimo": 2525000,
-     "mediana": 3617256.27,
+     "mediana": 3617241.6,
      "maximo": 24910000
     },
     "contrapartida_pct_mediana": 1,
@@ -3743,6 +4998,104 @@
     "municipios_do_estado": [],
     "municipios_do_estado_total": 0,
     "capitais_que_propuseram": []
+   }
+  },
+  {
+   "codigo": "5400020260001",
+   "nome": "Fomento a Eventos Tur?sticos - Recurso de Programa??",
+   "orgao_superior": "MINISTERIO DO TURISMO",
+   "modalidade": "CONVENIO",
+   "acao_orcamentaria": "202620Y3",
+   "disponibilizado_em": "2026-01-14",
+   "prazos": {
+    "proposta_ate": null,
+    "emendas_ate": null,
+    "beneficiario_especifico_ate": "2026-12-11"
+   },
+   "publico": [
+    "Empresa pública/Sociedade de economia mista",
+    "Administração Pública Estadual ou do Distrito Federal",
+    "Consórcio Público",
+    "Administração Pública Municipal"
+   ],
+   "ufs": [
+    "AC",
+    "AL",
+    "AM",
+    "AP",
+    "BA",
+    "CE",
+    "DF",
+    "ES",
+    "GO",
+    "MA",
+    "MG",
+    "MS",
+    "MT",
+    "PA",
+    "PB",
+    "PE",
+    "PI",
+    "PR",
+    "RJ",
+    "RN",
+    "RO",
+    "RR",
+    "RS",
+    "SC",
+    "SE",
+    "SP",
+    "TO"
+   ],
+   "temas": [
+    "turismo"
+   ],
+   "texto_oficial": {
+    "descricao": "A a??o Fomento a Eventos Tur?sticos visa apoiar a realiza??o de eventos que contribuam para a promo??o, o posicionamento, do destino no mercado tur?stico e o fomento da atividade tur?sticas. O apoio do Minist?rio do Turismo est? restrito ao pagamento de cach?s para artistas e/ou bandas musicais; divulga??o do evento; loca??o de itens de estrutura e espa?o e; loca??o ou produ??o de materiais, conforme discriminados na Portaria MTur n? 06/2025. Os recursos ser?o destinados a eventos tur?sticos de abrang?ncia municipal, estadual, regional ou macrorregional, formalmente reconhecidos pelo ?rg?o Oficial de Turismo do Estado. No caso de divulga??o e loca??o de espa?os, os limites m?ximos s?o, respectivamente, de 20% e 15% do valor de repasse do conv?nio. A veracidade da documenta??o, inserida na Plataforma TRANSFEREGOV, ser? de responsabilidade do proponente.",
+    "observacao": "O proponente dever? enviar sua proposta para an?lise, por meio da Plataforma TRANSFEREGOV, com anteced?ncia m?nima de 60 (sessenta) dias da data de in?cio da vig?ncia do conv?nio e a proposta n?o deve possuir pend?ncias no prazo m?ximo de 30 (trinta) dias antes do in?cio da execu??o do objeto, de acordo com a Portaria MTur n? 06, de 28 de mar?o de 2025.",
+    "criterios": "Consideram-se eventos de car?ter tradicional e de not?rio conhecimento popular, aqueles de abrang?ncia Municipal, Estadual, Regional ou Macrorregional, formalmente reconhecidos pelo ?rg?o Oficial de Turismo do Estado. O apoio ser? para pagamento de cach?s art?sticos, para divulga??o do evento na m?dia e para estrutura, espa?o e materiais desde que n?o haja cobran?a de ingresso para acesso dos mesmos.MAPA DO TURISMO BRASILEIRO: http://www.mapa.turismo.gov.br TABELA DE PADRONIZA??O: http://www.turismo.gov.br/convenios/eventos-tabela-de-padronizacao.htmlCADASTRO DE ARTISTAS: http://www.gov.br/turismo/pt-br/acesso-a-informacao/acoes-e-programas/turismo-com-musica/turismo-com-musicaLegisla??o vigente: Portaria Conjunta n? 33, de 30 de novembro de 2023, Portaria Conjunta n? 28, de 21 de maio de 2024, Portaria Conjunta n? 29, de 22 de maio de 2024, Portaria MTur n? 06, de 28 de mar?o de 2025, Lei n? 15.121, de 10 de abril de 2025 e Lei n? 15.080, de 30 de dezembro de 2024.",
+    "chamamento": "NÃO",
+    "qualificacao": "Proposta de Proponente Específico do Concedente",
+    "links": [],
+    "mencoes": []
+   },
+   "subtipo": null,
+   "subtipo_descricao": null,
+   "historico": {
+    "propostas_total": 328,
+    "propostas_municipais": 308,
+    "valor_global_municipal": {
+     "minimo": 0.01,
+     "mediana": 501000,
+     "maximo": 5376750
+    },
+    "contrapartida_pct_mediana": 0.5,
+    "valor_repasse_municipal": {
+     "minimo": 0.01,
+     "mediana": 500000,
+     "maximo": 5350000
+    },
+    "municipios_do_estado": [
+     {
+      "municipio": "CATALÃO",
+      "valor": 598800,
+      "situacao": "Proposta/Plano de Trabalho Complementado Enviado para Análise"
+     },
+     {
+      "municipio": "BARRO ALTO",
+      "valor": 600000,
+      "situacao": "Proposta/Plano de Trabalho Enviado para Análise"
+     },
+     {
+      "municipio": "NIQUELÂNDIA",
+      "valor": 600000,
+      "situacao": "Proposta/Plano de Trabalho Enviado para Análise"
+     }
+    ],
+    "municipios_do_estado_total": 3,
+    "capitais_que_propuseram": [
+     "JOÃO PESSOA/PB"
+    ]
    }
   },
   {
@@ -3994,8 +5347,8 @@
     "beneficiario_especifico_ate": "2026-12-31"
    },
    "publico": [
-    "Administração Pública Estadual ou do Distrito Federal",
-    "Administração Pública Municipal"
+    "Administração Pública Municipal",
+    "Administração Pública Estadual ou do Distrito Federal"
    ],
    "ufs": [
     "AC",
@@ -4142,6 +5495,92 @@
    }
   },
   {
+   "codigo": "5300020260030",
+   "nome": "Ação 00SX - Apoio a Projetos de Desenvolvimento Sustentável Local Integrado - Decisão Judicial - Convênio",
+   "orgao_superior": "MINISTÉRIO DA INTEGRAÇÃO E DO DESENVOLVIMENTO REGIONAL",
+   "modalidade": "CONVENIO",
+   "acao_orcamentaria": "231700SX",
+   "disponibilizado_em": "2026-03-10",
+   "prazos": {
+    "proposta_ate": null,
+    "emendas_ate": null,
+    "beneficiario_especifico_ate": "2026-12-31"
+   },
+   "publico": [
+    "Consórcio Público",
+    "Administração Pública Estadual ou do Distrito Federal",
+    "Empresa pública/Sociedade de economia mista",
+    "Administração Pública Municipal"
+   ],
+   "ufs": [
+    "AC",
+    "AL",
+    "AM",
+    "AP",
+    "BA",
+    "CE",
+    "DF",
+    "ES",
+    "GO",
+    "MA",
+    "MG",
+    "MS",
+    "MT",
+    "PA",
+    "PB",
+    "PE",
+    "PI",
+    "PR",
+    "RJ",
+    "RN",
+    "RO",
+    "RR",
+    "RS",
+    "SC",
+    "SE",
+    "SP",
+    "TO"
+   ],
+   "temas": [
+    "desenvolvimento_economico"
+   ],
+   "texto_oficial": {
+    "descricao": "A ação atende a projetos para o Desenvolvimento Sustentável constantes no Manual de Ações do MIDR: obras de pavimentação de estradas vicinais destinadas à integração com rodovias estaduais e municipais; obras de pavimentação de rodovias estaduais e municipais destinadas ao escoamento produtivo; implantação de infraestrutura produtiva e obras complementares; desenvolvimento e implantação de tecnologias sustentáveis e inovadoras de apoio à produção.",
+    "observacao": "Programa específico para atendimento de propostas que, em virtude de decisão judicial, necessitam de novo cadastro.",
+    "criterios": "Existência de dotação orçamentária; disponibilização de limite orçamentário pelos órgãos setoriais responsáveis; atendimento às diretrizes e procedimentos estabelecidos em Portaria e aos princípios da legalidade, eficiência, eficácia, efetividade, publicidade, moralidade e economicidade.",
+    "chamamento": "NÃO",
+    "qualificacao": "Proposta de Proponente Específico do Concedente",
+    "links": [],
+    "mencoes": []
+   },
+   "subtipo": null,
+   "subtipo_descricao": null,
+   "historico": {
+    "propostas_total": 11,
+    "propostas_municipais": 11,
+    "valor_global_municipal": {
+     "minimo": 300000,
+     "mediana": 956500,
+     "maximo": 4666576.77
+    },
+    "contrapartida_pct_mediana": 1.5,
+    "valor_repasse_municipal": {
+     "minimo": 287306,
+     "mediana": 955000,
+     "maximo": 4616576.77
+    },
+    "municipios_do_estado": [
+     {
+      "municipio": "PLANALTINA",
+      "valor": 3487826,
+      "situacao": "Proposta/Plano de Trabalho Enviado para Análise"
+     }
+    ],
+    "municipios_do_estado_total": 1,
+    "capitais_que_propuseram": []
+   }
+  },
+  {
    "codigo": "3600020260076",
    "nome": "ATENÇÃO ESPECIALIZADA À SAÚDE - POLÍTICA NACIONAL DE SANGUE E HEMODERIVADOS - ESTRUTURAÇÃO DOS SERVIÇOS DE HEMATOLOGIA E HEMOTERAPIA",
    "orgao_superior": "MINISTERIO DA SAUDE",
@@ -4154,10 +5593,10 @@
     "beneficiario_especifico_ate": "2026-12-31"
    },
    "publico": [
-    "Administração Pública Municipal",
     "Consórcio Público",
+    "Administração Pública Estadual ou do Distrito Federal",
     "Organização da Sociedade Civil",
-    "Administração Pública Estadual ou do Distrito Federal"
+    "Administração Pública Municipal"
    ],
    "ufs": [
     "AC",
@@ -4301,186 +5740,6 @@
    }
   },
   {
-   "codigo": "5400020260001",
-   "nome": "Fomento a Eventos Tur?sticos - Recurso de Programa??",
-   "orgao_superior": "MINISTERIO DO TURISMO",
-   "modalidade": "CONVENIO",
-   "acao_orcamentaria": "202620Y3",
-   "disponibilizado_em": "2026-01-14",
-   "prazos": {
-    "proposta_ate": null,
-    "emendas_ate": null,
-    "beneficiario_especifico_ate": "2026-12-15"
-   },
-   "publico": [
-    "Administração Pública Municipal",
-    "Empresa pública/Sociedade de economia mista",
-    "Consórcio Público",
-    "Administração Pública Estadual ou do Distrito Federal"
-   ],
-   "ufs": [
-    "AC",
-    "AL",
-    "AM",
-    "AP",
-    "BA",
-    "CE",
-    "DF",
-    "ES",
-    "GO",
-    "MA",
-    "MG",
-    "MS",
-    "MT",
-    "PA",
-    "PB",
-    "PE",
-    "PI",
-    "PR",
-    "RJ",
-    "RN",
-    "RO",
-    "RR",
-    "RS",
-    "SC",
-    "SE",
-    "SP",
-    "TO"
-   ],
-   "temas": [
-    "turismo"
-   ],
-   "texto_oficial": {
-    "descricao": "A a??o Fomento a Eventos Tur?sticos visa apoiar a realiza??o de eventos que contribuam para a promo??o, o posicionamento, do destino no mercado tur?stico e o fomento da atividade tur?sticas. O apoio do Minist?rio do Turismo est? restrito ao pagamento de cach?s para artistas e/ou bandas musicais; divulga??o do evento; loca??o de itens de estrutura e espa?o e; loca??o ou produ??o de materiais, conforme discriminados na Portaria MTur n? 06/2025. Os recursos ser?o destinados a eventos tur?sticos de abrang?ncia municipal, estadual, regional ou macrorregional, formalmente reconhecidos pelo ?rg?o Oficial de Turismo do Estado. No caso de divulga??o e loca??o de espa?os, os limites m?ximos s?o, respectivamente, de 20% e 15% do valor de repasse do conv?nio. A veracidade da documenta??o, inserida na Plataforma TRANSFEREGOV, ser? de responsabilidade do proponente.",
-    "observacao": "O proponente dever? enviar sua proposta para an?lise, por meio da Plataforma TRANSFEREGOV, com anteced?ncia m?nima de 60 (sessenta) dias da data de in?cio da vig?ncia do conv?nio e a proposta n?o deve possuir pend?ncias no prazo m?ximo de 30 (trinta) dias antes do in?cio da execu??o do objeto, de acordo com a Portaria MTur n? 06, de 28 de mar?o de 2025.",
-    "criterios": "Consideram-se eventos de car?ter tradicional e de not?rio conhecimento popular, aqueles de abrang?ncia Municipal, Estadual, Regional ou Macrorregional, formalmente reconhecidos pelo ?rg?o Oficial de Turismo do Estado. O apoio ser? para pagamento de cach?s art?sticos, para divulga??o do evento na m?dia e para estrutura, espa?o e materiais desde que n?o haja cobran?a de ingresso para acesso dos mesmos.MAPA DO TURISMO BRASILEIRO: http://www.mapa.turismo.gov.br TABELA DE PADRONIZA??O: http://www.turismo.gov.br/convenios/eventos-tabela-de-padronizacao.htmlCADASTRO DE ARTISTAS: http://www.gov.br/turismo/pt-br/acesso-a-informacao/acoes-e-programas/turismo-com-musica/turismo-com-musicaLegisla??o vigente: Portaria Conjunta n? 33, de 30 de novembro de 2023, Portaria Conjunta n? 28, de 21 de maio de 2024, Portaria Conjunta n? 29, de 22 de maio de 2024, Portaria MTur n? 06, de 28 de mar?o de 2025, Lei n? 15.121, de 10 de abril de 2025 e Lei n? 15.080, de 30 de dezembro de 2024.",
-    "chamamento": "NÃO",
-    "qualificacao": "Proposta de Proponente Específico do Concedente",
-    "links": [],
-    "mencoes": []
-   },
-   "subtipo": null,
-   "subtipo_descricao": null,
-   "historico": {
-    "propostas_total": 291,
-    "propostas_municipais": 271,
-    "valor_global_municipal": {
-     "minimo": 0.01,
-     "mediana": 501000,
-     "maximo": 5376750
-    },
-    "contrapartida_pct_mediana": 1,
-    "valor_repasse_municipal": {
-     "minimo": 0.01,
-     "mediana": 500000,
-     "maximo": 5350000
-    },
-    "municipios_do_estado": [
-     {
-      "municipio": "CATALÃO",
-      "valor": 598800,
-      "situacao": "Proposta/Plano de Trabalho Enviado para Análise"
-     },
-     {
-      "municipio": "NIQUELÂNDIA",
-      "valor": 600000,
-      "situacao": "Proposta/Plano de Trabalho Enviado para Análise"
-     }
-    ],
-    "municipios_do_estado_total": 2,
-    "capitais_que_propuseram": [
-     "JOÃO PESSOA/PB"
-    ]
-   }
-  },
-  {
-   "codigo": "5600020260025",
-   "nome": "Novo PAC Áreas da União",
-   "orgao_superior": "MINISTERIO DAS CIDADES",
-   "modalidade": "TERMO DE COMPROMISSO",
-   "acao_orcamentaria": "560200SW",
-   "disponibilizado_em": "2026-04-01",
-   "prazos": {
-    "proposta_ate": null,
-    "emendas_ate": null,
-    "beneficiario_especifico_ate": "2026-11-30"
-   },
-   "publico": [
-    "Administração Pública Municipal",
-    "Administração Pública Estadual ou do Distrito Federal",
-    "Empresa pública/Sociedade de economia mista"
-   ],
-   "ufs": [
-    "AC",
-    "AL",
-    "AM",
-    "AP",
-    "BA",
-    "CE",
-    "DF",
-    "ES",
-    "GO",
-    "MA",
-    "MG",
-    "MS",
-    "MT",
-    "PA",
-    "PB",
-    "PE",
-    "PI",
-    "PR",
-    "RJ",
-    "RN",
-    "RO",
-    "RR",
-    "RS",
-    "SC",
-    "SE",
-    "SP",
-    "TO"
-   ],
-   "temas": [],
-   "texto_oficial": {
-    "descricao": "o Programa consiste em processo de tomada de recursos para que estados, Distrito Federal, municípios e consórcios intermunicipais apresentem manifestação de interesse para acesso aos recursos do PAC, destinados ao apoio à Regularização Fundiária Urbana de Interesse Social (Reurb-S) em áreas pertencentes ou vinculadas ao patrimônio da União definidas pela Secretaria do Patrimônio da União do Ministério da Gestão e da Inovação em Serviços Públicos por meio da Portaria SPU/MGI nº 10.147, de 12 de novembro de 2025 e Portaria SPU/MGI 1402, de 24 de Fevereiro de 2026.A iniciativa integra o Programa Periferia Viva e o Programa de Democratização de Imóveis da União, com o objetivo de garantir segurança da posse e titulação às famílias que vivem em territórios periféricos localizados em áreas públicas federais.",
-    "observacao": "As manifestações de interesse deverão observar o valor máximo de referência de R$ 1.413,00 (um mil, quatrocentos e treze reais) por lote registrado ou titulado, conforme detalhado no Anexo I. § 1º O valor deverá abranger a integralidade das atividades necessárias à regularização fundiária por lote, incluída averbação de edificações, compreendendo medidas de natureza jurídica, urbanística, ambiental e social, bem como despesas cartorárias não alcançadas pela gratuidade legal e taxas administrativas eventualmente devidas. § 2º Os custos que eventualmente excederem o valor máximo de repasse da União, inclusive aqueles decorrentes de alteração na estimativa dos lotes do núcleo informada na manifestação de interesse, deverão ser assumidos pelo estado, município ou consórcio público intermunicipal como contrapartida. Art. 5º As manifestações de interesse serão admitidas até o limite dos recursos disponibilizados pela União e desde que atendam integralmente aos requisitos e critérios estabelecidos nesta Portaria Conjunta, observado os termos de compromisso a serem firmados segundo a ordem cronológica de apresentação das referidas manifestações pelos interessados.",
-    "criterios": "Para participar do programa, o ente deverá estar relacionado em Portaria SPU/MGI 1402, de 24 de Fevereiro de 2026, da Secretaria do Patrimônio da União do Ministério da Gestão e da Inovação em Serviços Públicos, que conterá a discriminação das áreas passíveis de adesão ao apoio à Reurb-S.",
-    "chamamento": "NÃO",
-    "qualificacao": "Proposta de Proponente Específico do Concedente",
-    "links": [],
-    "mencoes": [
-     "As manifestações de interesse deverão observar o valor máximo de referência de R$ 1.413,00 (um mil, quatrocentos e treze reais) por lote registrado ou titulado, conforme detalhado no Anexo I.",
-     "§ 2º Os custos que eventualmente excederem o valor máximo de repasse da União, inclusive aqueles decorrentes de alteração na estimativa dos lotes do núcleo informada na manifestação de interesse, deverão ser assumidos pelo estado, município ou consórcio público intermunicipal como contrapartida."
-    ]
-   },
-   "subtipo": "NOVO PAC - FORMALIZAÇÃO",
-   "subtipo_descricao": "DECRETO Nº 11.855, DE 26 DE DEZEMBRO DE 2023. Dispõe sobre termos de compromisso relativos às transferências obrigatórias de recursos da União para a execução de ações do Programa de Aceleração do Crescimento - Novo PAC.",
-   "historico": {
-    "propostas_total": 29,
-    "propostas_municipais": 24,
-    "valor_global_municipal": {
-     "minimo": 424800,
-     "mediana": 991100,
-     "maximo": 6660882
-    },
-    "contrapartida_pct_mediana": 0,
-    "valor_repasse_municipal": {
-     "minimo": 423900,
-     "mediana": 989100,
-     "maximo": 6660882
-    },
-    "municipios_do_estado": [],
-    "municipios_do_estado_total": 0,
-    "capitais_que_propuseram": [
-     "NATAL/RN",
-     "PORTO VELHO/RO",
-     "ARACAJU/SE",
-     "SALVADOR/BA",
-     "MANAUS/AM",
-     "FORTALEZA/CE"
-    ]
-   }
-  },
-  {
    "codigo": "5500020260021",
    "nome": "ESTRUTURACAO DA REDE DE SERVICOS DO SISTEMA UNICO DE ASSISTENCIA SOCIAL (SUAS) - POLITICAS PUBLICAS",
    "orgao_superior": "MINISTÉRIO DO DESENVOLVIMENTO E ASSISTÊNCIA SOCIAL, FAMÍLIA E COMBATE FOME",
@@ -4493,8 +5752,8 @@
     "beneficiario_especifico_ate": "2026-12-31"
    },
    "publico": [
-    "Administração Pública Estadual ou do Distrito Federal",
-    "Administração Pública Municipal"
+    "Administração Pública Municipal",
+    "Administração Pública Estadual ou do Distrito Federal"
    ],
    "ufs": [
     "AC",
@@ -4571,10 +5830,10 @@
     "beneficiario_especifico_ate": "2026-12-31"
    },
    "publico": [
-    "Organização da Sociedade Civil",
+    "Administração Pública Estadual ou do Distrito Federal",
     "Administração Pública Municipal",
     "Consórcio Público",
-    "Administração Pública Estadual ou do Distrito Federal"
+    "Organização da Sociedade Civil"
    ],
    "ufs": [
     "AC",
@@ -4639,86 +5898,6 @@
    }
   },
   {
-   "codigo": "3600020260090",
-   "nome": "ATENÇÃO ESPECIALIZADA À SAÚDE - POLÍTICA NACIONAL DE SANGUE E HEMODERIVADOS - ESTRUTURAÇÃO DOS SERVIÇOS DE HEMATOLOGIA E HEMOTERAPIA",
-   "orgao_superior": "MINISTERIO DA SAUDE",
-   "modalidade": "CONTRATO DE REPASSE",
-   "acao_orcamentaria": "511821D9",
-   "disponibilizado_em": "2026-08-25",
-   "prazos": {
-    "proposta_ate": null,
-    "emendas_ate": null,
-    "beneficiario_especifico_ate": "2026-12-31"
-   },
-   "publico": [
-    "Administração Pública Municipal",
-    "Administração Pública Estadual ou do Distrito Federal",
-    "Consórcio Público",
-    "Organização da Sociedade Civil"
-   ],
-   "ufs": [
-    "AC",
-    "AL",
-    "AM",
-    "AP",
-    "BA",
-    "CE",
-    "DF",
-    "ES",
-    "GO",
-    "MA",
-    "MG",
-    "MS",
-    "MT",
-    "PA",
-    "PB",
-    "PE",
-    "PI",
-    "PR",
-    "RJ",
-    "RN",
-    "RO",
-    "RR",
-    "RS",
-    "SC",
-    "SE",
-    "SP",
-    "TO"
-   ],
-   "temas": [
-    "saude"
-   ],
-   "texto_oficial": {
-    "descricao": "Fortalecer a estruturação dos Serviços de Hemoterapia e Hematologia, fomentando a construção e adequação de áreas físicas e a aquisição de equipamentos, implantação de novas plataformas, visando à ampliação, adequação e qualificação da atenção e da segurança transfusional do sangue, a qualificação e universalização dos serviços envolvidos e a oferta de cuidado integral aos pacientes diagnosticados com coagulopatias, doença falciforme e outras hemoglobinopatias, em toda a Hemorrede Pública, para todas as Unidades Federadas.",
-    "observacao": "SOMENTE SERÃO ACEITAS PROPOSTAS CADASTRADAS NO PORTAL DO FUNDO NACIONAL DE SAÚDE, no endereço: WWW.PORTALFNS.SAUDE.GOV.BR.",
-    "criterios": "SÃO APTAS AS PROPOSTAS QUE ATENDAM AS DIRETRIZES DE INVESTIMENTO DO MINISTÉRIO DA SAÚDE E DO PROGRAMA, CONFORME O DISPOSTO NO PLANO PLURIANUAL 2024-2027, NA LEI ORÇAMENTÁRIA Nº 15.346/2026, NA LEI DE DIRETRIZES ORÇAMENTÁRIA N. 15.321/2025 E DEMAIS DISPOSITIVOS LEGAIS QUE REGEM A MATÉRIA.",
-    "chamamento": "NÃO",
-    "qualificacao": "Proposta de Proponente Específico do Concedente",
-    "links": [],
-    "mencoes": []
-   },
-   "subtipo": null,
-   "subtipo_descricao": null,
-   "historico": {
-    "propostas_total": 1,
-    "propostas_municipais": 0,
-    "valor_global_municipal": {
-     "minimo": null,
-     "mediana": null,
-     "maximo": null
-    },
-    "contrapartida_pct_mediana": null,
-    "valor_repasse_municipal": {
-     "minimo": null,
-     "mediana": null,
-     "maximo": null
-    },
-    "municipios_do_estado": [],
-    "municipios_do_estado_total": 0,
-    "capitais_que_propuseram": []
-   }
-  },
-  {
    "codigo": "5300020260033",
    "nome": "Ação 00VA - Apoio à Implantação de Tecnologias de Acesso à Água - RP2",
    "orgao_superior": "MINISTÉRIO DA INTEGRAÇÃO E DO DESENVOLVIMENTO REGIONAL",
@@ -4728,11 +5907,11 @@
    "prazos": {
     "proposta_ate": null,
     "emendas_ate": null,
-    "beneficiario_especifico_ate": "2026-11-30"
+    "beneficiario_especifico_ate": "2026-12-31"
    },
    "publico": [
-    "Empresa pública/Sociedade de economia mista",
     "Administração Pública Municipal",
+    "Empresa pública/Sociedade de economia mista",
     "Consórcio Público",
     "Administração Pública Estadual ou do Distrito Federal"
    ],
@@ -4800,6 +5979,86 @@
    }
   },
   {
+   "codigo": "3600020260090",
+   "nome": "ATENÇÃO ESPECIALIZADA À SAÚDE - POLÍTICA NACIONAL DE SANGUE E HEMODERIVADOS - ESTRUTURAÇÃO DOS SERVIÇOS DE HEMATOLOGIA E HEMOTERAPIA",
+   "orgao_superior": "MINISTERIO DA SAUDE",
+   "modalidade": "CONTRATO DE REPASSE",
+   "acao_orcamentaria": "511821D9",
+   "disponibilizado_em": "2026-08-25",
+   "prazos": {
+    "proposta_ate": null,
+    "emendas_ate": null,
+    "beneficiario_especifico_ate": "2026-12-31"
+   },
+   "publico": [
+    "Consórcio Público",
+    "Organização da Sociedade Civil",
+    "Administração Pública Estadual ou do Distrito Federal",
+    "Administração Pública Municipal"
+   ],
+   "ufs": [
+    "AC",
+    "AL",
+    "AM",
+    "AP",
+    "BA",
+    "CE",
+    "DF",
+    "ES",
+    "GO",
+    "MA",
+    "MG",
+    "MS",
+    "MT",
+    "PA",
+    "PB",
+    "PE",
+    "PI",
+    "PR",
+    "RJ",
+    "RN",
+    "RO",
+    "RR",
+    "RS",
+    "SC",
+    "SE",
+    "SP",
+    "TO"
+   ],
+   "temas": [
+    "saude"
+   ],
+   "texto_oficial": {
+    "descricao": "Fortalecer a estruturação dos Serviços de Hemoterapia e Hematologia, fomentando a construção e adequação de áreas físicas e a aquisição de equipamentos, implantação de novas plataformas, visando à ampliação, adequação e qualificação da atenção e da segurança transfusional do sangue, a qualificação e universalização dos serviços envolvidos e a oferta de cuidado integral aos pacientes diagnosticados com coagulopatias, doença falciforme e outras hemoglobinopatias, em toda a Hemorrede Pública, para todas as Unidades Federadas.",
+    "observacao": "SOMENTE SERÃO ACEITAS PROPOSTAS CADASTRADAS NO PORTAL DO FUNDO NACIONAL DE SAÚDE, no endereço: WWW.PORTALFNS.SAUDE.GOV.BR.",
+    "criterios": "SÃO APTAS AS PROPOSTAS QUE ATENDAM AS DIRETRIZES DE INVESTIMENTO DO MINISTÉRIO DA SAÚDE E DO PROGRAMA, CONFORME O DISPOSTO NO PLANO PLURIANUAL 2024-2027, NA LEI ORÇAMENTÁRIA Nº 15.346/2026, NA LEI DE DIRETRIZES ORÇAMENTÁRIA N. 15.321/2025 E DEMAIS DISPOSITIVOS LEGAIS QUE REGEM A MATÉRIA.",
+    "chamamento": "NÃO",
+    "qualificacao": "Proposta de Proponente Específico do Concedente",
+    "links": [],
+    "mencoes": []
+   },
+   "subtipo": null,
+   "subtipo_descricao": null,
+   "historico": {
+    "propostas_total": 1,
+    "propostas_municipais": 0,
+    "valor_global_municipal": {
+     "minimo": null,
+     "mediana": null,
+     "maximo": null
+    },
+    "contrapartida_pct_mediana": null,
+    "valor_repasse_municipal": {
+     "minimo": null,
+     "mediana": null,
+     "maximo": null
+    },
+    "municipios_do_estado": [],
+    "municipios_do_estado_total": 0,
+    "capitais_que_propuseram": []
+   }
+  },
+  {
    "codigo": "3600020260100",
    "nome": "ATENÇÃO ESPECIALIZADA À SAÚDE - POLÍTICAS DE ATENÇÃO AMBULATORIAL ESPECIALIZADA E SERVIÇOS HOSPITALARES DE ALTA COMPLEXIDADE - HOSPITAL DE ALTA COMPLEXIDADE",
    "orgao_superior": "MINISTERIO DA SAUDE",
@@ -4813,8 +6072,8 @@
    },
    "publico": [
     "Administração Pública Estadual ou do Distrito Federal",
-    "Administração Pública Municipal",
     "Consórcio Público",
+    "Administração Pública Municipal",
     "Organização da Sociedade Civil"
    ],
    "ufs": [
@@ -4880,84 +6139,6 @@
    }
   },
   {
-   "codigo": "5400020260018",
-   "nome": "Qualificação no Turismo - RP2",
-   "orgao_superior": "MINISTERIO DO TURISMO",
-   "modalidade": "CONVENIO",
-   "acao_orcamentaria": "232321FN",
-   "disponibilizado_em": "2026-03-24",
-   "prazos": {
-    "proposta_ate": null,
-    "emendas_ate": null,
-    "beneficiario_especifico_ate": "2026-12-01"
-   },
-   "publico": [
-    "Administração Pública Municipal",
-    "Administração Pública Estadual ou do Distrito Federal"
-   ],
-   "ufs": [
-    "AC",
-    "AL",
-    "AM",
-    "AP",
-    "BA",
-    "CE",
-    "DF",
-    "ES",
-    "GO",
-    "MA",
-    "MG",
-    "MS",
-    "MT",
-    "PA",
-    "PB",
-    "PE",
-    "PI",
-    "PR",
-    "RJ",
-    "RN",
-    "RO",
-    "RR",
-    "RS",
-    "SC",
-    "SE",
-    "SP",
-    "TO"
-   ],
-   "temas": [
-    "turismo"
-   ],
-   "texto_oficial": {
-    "descricao": "Apoio a ações voltadas ao estímulo da qualificação de profissionais para o turismo, con­templando os diversos segmentos do setor, oferecendo novas oportunidades e promovendo a inclusão social por meio de ferramentas que ampliem o conhecimento técnico-operacional e contribuam para o aumento da qualidade dos ser­viços ofertados, devendo considerar novas concepções, tecnologias e modernas ferramentas de gestão dos serviços turísticos destinadas aos profissionais e aos gestores do setor.",
-    "observacao": "",
-    "criterios": "",
-    "chamamento": "NÃO",
-    "qualificacao": "Proposta de Proponente Específico do Concedente",
-    "links": [],
-    "mencoes": []
-   },
-   "subtipo": null,
-   "subtipo_descricao": null,
-   "historico": {
-    "propostas_total": 9,
-    "propostas_municipais": 7,
-    "valor_global_municipal": {
-     "minimo": 251000,
-     "mediana": 501250,
-     "maximo": 505000
-    },
-    "contrapartida_pct_mediana": 1,
-    "valor_repasse_municipal": {
-     "minimo": 250000,
-     "mediana": 500000,
-     "maximo": 500000
-    },
-    "municipios_do_estado": [],
-    "municipios_do_estado_total": 0,
-    "capitais_que_propuseram": []
-   }
-  },
-  {
    "codigo": "5600020260003",
    "nome": "Novo PAC - Mobilidade Urbana Sustentável - Renovação de Frota",
    "orgao_superior": "MINISTERIO DAS CIDADES",
@@ -4970,8 +6151,8 @@
     "beneficiario_especifico_ate": "2026-12-31"
    },
    "publico": [
-    "Administração Pública Municipal",
-    "Administração Pública Estadual ou do Distrito Federal"
+    "Administração Pública Estadual ou do Distrito Federal",
+    "Administração Pública Municipal"
    ],
    "ufs": [
     "AC",
@@ -5204,8 +6385,8 @@
     "beneficiario_especifico_ate": "2026-12-31"
    },
    "publico": [
-    "Administração Pública Municipal",
-    "Administração Pública Estadual ou do Distrito Federal"
+    "Administração Pública Estadual ou do Distrito Federal",
+    "Administração Pública Municipal"
    ],
    "ufs": [
     "AC",

@@ -1,61 +1,61 @@
 {
- "atualizado_em": "2026-11-28T13:13:24.620Z",
+ "atualizado_em": "2026-12-10T12:59:56.009Z",
  "coletores": {
   "ibge": {
    "script": "coletores/ibge-municipios.ts",
-   "ultima_tentativa": "2026-11-28T12:50:36.770Z",
+   "ultima_tentativa": "2026-12-10T12:47:56.079Z",
    "resultado": "ok",
    "tentativas": 1,
    "erro": null,
-   "ultimo_sucesso": "2026-11-28T12:50:36.770Z"
+   "ultimo_sucesso": "2026-12-10T12:47:56.079Z"
   },
   "cauc": {
    "script": "coletores/cauc.ts",
-   "ultima_tentativa": "2026-11-28T13:13:24.620Z",
+   "ultima_tentativa": "2026-12-10T12:48:01.318Z",
    "resultado": "ok",
    "tentativas": 1,
    "erro": null,
-   "ultimo_sucesso": "2026-11-28T13:13:24.620Z"
+   "ultimo_sucesso": "2026-12-10T12:48:01.318Z"
   },
   "siconfi": {
    "script": "coletores/siconfi.ts",
-   "ultima_tentativa": "2026-11-28T12:56:10.241Z",
+   "ultima_tentativa": "2026-12-10T12:48:04.693Z",
    "resultado": "ok",
    "tentativas": 1,
    "erro": null,
-   "ultimo_sucesso": "2026-11-28T12:56:10.241Z"
+   "ultimo_sucesso": "2026-12-10T12:48:04.693Z"
   },
   "fns": {
    "script": "coletores/fns.ts",
-   "ultima_tentativa": "2026-11-28T13:07:54.647Z",
+   "ultima_tentativa": "2026-12-10T12:56:18.121Z",
    "resultado": "ok",
    "tentativas": 1,
    "erro": null,
-   "ultimo_sucesso": "2026-11-28T13:07:54.647Z"
+   "ultimo_sucesso": "2026-12-10T12:56:18.121Z"
   },
   "programas-abertos": {
    "script": "coletores/programas-abertos.ts",
-   "ultima_tentativa": "2026-11-28T13:12:10.359Z",
+   "ultima_tentativa": "2026-12-10T12:59:24.042Z",
    "resultado": "ok",
    "tentativas": 1,
    "erro": null,
-   "ultimo_sucesso": "2026-11-28T13:12:10.359Z"
+   "ultimo_sucesso": "2026-12-10T12:59:24.042Z"
   },
   "transferegov": {
    "script": "coletores/transferegov-convenios.ts",
-   "ultima_tentativa": "2026-11-28T13:12:46.642Z",
+   "ultima_tentativa": "2026-12-10T12:59:55.841Z",
    "resultado": "ok",
    "tentativas": 1,
    "erro": null,
-   "ultimo_sucesso": "2026-11-28T13:12:46.642Z"
+   "ultimo_sucesso": "2026-12-10T12:59:55.841Z"
   },
   "acompanhamento": {
    "script": "coletores/derivar-acompanhamento.ts",
-   "ultima_tentativa": "2026-11-28T13:12:46.888Z",
+   "ultima_tentativa": "2026-12-10T12:59:56.009Z",
    "resultado": "ok",
    "tentativas": 1,
    "erro": null,
-   "ultimo_sucesso": "2026-11-28T13:12:46.888Z"
+   "ultimo_sucesso": "2026-12-10T12:59:56.009Z"
   }
  }
 }
