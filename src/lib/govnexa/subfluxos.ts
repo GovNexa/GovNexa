@@ -49,6 +49,7 @@ const T = {
   parado: { rotulo: 'Onde está parado', url: '/plataforma/projetos-parado/' },
   areas: { rotulo: 'Áreas da equipe', url: '/plataforma/areas/' },
   conferencia: { rotulo: 'Conferência de nomes', url: '/plataforma/gestao-responsaveis/conferencia/' },
+  minhasTarefas: { rotulo: 'Minhas tarefas', url: '/plataforma/minhas-tarefas/' },
   responsaveis: { rotulo: 'Responsáveis', url: '/plataforma/gestao-responsaveis/' },
   licitacoes: { rotulo: 'Gestão das licitações', url: '/plataforma/gestao-licitacoes/' },
   secretariasPncp: { rotulo: 'Secretarias compradoras (PNCP)', url: '/plataforma/gestao-licitacoes/secretarias/' },
@@ -59,14 +60,15 @@ const EXC = 'Exceção aceita e registrada';
 export const SUBFLUXOS: Subfluxo[] = [
   {
     id: 'responsaveis', no: 'parado', titulo: 'Responsáveis por tarefa',
-    resumo: 'O administrador mantém as áreas e a chefia. O editor atribui pessoas cadastradas, e a conferência liga os nomes antigos às tarefas abertas.',
+    resumo: 'O administrador mantém as áreas e a chefia. O editor atribui pessoas cadastradas, e a conferência liga os nomes antigos às tarefas abertas. A pessoa acompanha prazos e registra o andamento em Minhas tarefas.',
     raias: [{ id: 'equipe', nome: 'Equipe', descricao: 'Áreas, responsáveis e conferência.' }],
     nos: [
       { id: 'areas', raia: 'equipe', linha: 1, tipo: 'inicio', titulo: 'Definir áreas e chefias', oQue: 'Cada pessoa tem uma área vigente. Gestores podem chefiar várias áreas.', valida: ['Usuários ativos da prefeitura'], quem: 'Administrador', situacao: 'disponivel', fase: 'L1', telas: [T.areas] },
       { id: 'atribuir', raia: 'equipe', linha: 2, tipo: 'tarefa', titulo: 'Definir responsável', oQue: 'Escolha a pessoa no cronograma ou ligue um nome em tarefa aberta durante a conferência.', valida: ['Revisão do cronograma', 'Permissão e escopo da área'], quem: 'Equipe conforme o perfil', situacao: 'disponivel', fase: 'L1', telas: [T.cronogramas, T.conferencia] },
-      { id: 'acompanhar', raia: 'equipe', linha: 3, tipo: 'fim', titulo: 'Acompanhar andamento', oQue: 'Os números por pessoa respeitam o perfil e as chefias vigentes.', valida: ['Conferência do escopo a cada pedido'], quem: 'Administrador e gestor', situacao: 'disponivel', fase: 'L1', telas: [T.responsaveis] },
+      { id: 'atualizar', raia: 'equipe', linha: 3, tipo: 'tarefa', titulo: 'Atualizar minha tarefa', oQue: 'Consulte os prazos, registre início e conclusão, comente e envie comprovantes. Gestores e administradores podem reabrir com motivo.', valida: ['Posse conforme o perfil', 'Revisão para mudança de estado', 'Data de hoje ou dos últimos 30 dias'], quem: 'Responsável, gestor ou administrador', situacao: 'disponivel', fase: 'L2', telas: [T.minhasTarefas] },
+      { id: 'acompanhar', raia: 'equipe', linha: 4, tipo: 'fim', titulo: 'Acompanhar andamento', oQue: 'Os números por pessoa respeitam o perfil e as chefias vigentes.', valida: ['Conferência do escopo a cada pedido'], quem: 'Administrador e gestor', situacao: 'disponivel', fase: 'L1', telas: [T.responsaveis] },
     ],
-    ligacoes: [{ de: 'areas', para: 'atribuir' }, { de: 'atribuir', para: 'acompanhar' }],
+    ligacoes: [{ de: 'areas', para: 'atribuir' }, { de: 'atribuir', para: 'atualizar' }, { de: 'atualizar', para: 'acompanhar' }],
   },
   {id:'acesso',no:'acesso',titulo:'Convite e acesso',resumo:'Senha com verificação em 2 etapas obrigatória, salvo dispensa temporária concedida por outro administrador (até 60 dias).',
    raias:[{id:'equipe',nome:'Equipe',descricao:'Administrador e pessoa convidada'}],

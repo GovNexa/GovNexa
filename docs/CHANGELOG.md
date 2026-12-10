@@ -1,5 +1,11 @@
 # Changelog
 
+## Tarefas por pessoa, lote L2 (10/12/2026)
+- **Minhas tarefas** reúne atrasos, prazos desta semana e os próximos 30 dias em horário de Brasília. A semana vai de segunda a domingo e inclui as tarefas concluídas na própria semana. Reaberturas mais antigas seguem pelo editor do cronograma.
+- Iniciar, concluir e reabrir conferem posse e revisão no lote. A conclusão sem início grava as duas datas e registra um evento de conclusão. Comentários ficam no detalhe da tarefa, e o Histórico guarda a indicação e o identificador do registro.
+- Comprovantes compartilham com documentos o limite de 30 envios por hora. Adotado o teto de 30 comprovantes ativos por pessoa em toda a prefeitura. O Histórico registra envio e remoção com o identificador, e o arquivo removido fica indisponível para download.
+- Sem D1, a página abre com os períodos vazios. Com D1, os filtros respeitam a chefia vigente e a área gravada das tarefas concluídas.
+
 ## Tarefas por pessoa, lote L1 (10/12/2026)
 - Áreas e chefias por prefeitura, seletor de responsável ativo e conferência dos nomes antigos. O editor registra início, conclusão e reabertura com revisão; a reabertura exige motivo e perfil de gestor ou administrador.
 - Os números por pessoa respeitam o perfil e as chefias vigentes. A exportação individual fica registrada no Histórico.

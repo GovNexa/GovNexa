@@ -22,8 +22,8 @@ export const idEquipe = (id: unknown): id is string =>
   typeof id === 'string' && id.length > 0 && id.length <= 64 && id.trim() === id && !/[\x00-\x1f\x7f]/.test(id);
 
 export async function pessoaAtiva(db: BancoD1, prefeitura: number, id: string) {
-  return db.prepare('SELECT id, nome, perfil FROM usuario WHERE prefeitura_id = ? AND id = ? AND ativo = 1')
-    .bind(prefeitura, id).first<PessoaEquipe>();
+  return db.prepare('SELECT id, nome, perfil, email FROM usuario WHERE prefeitura_id = ? AND id = ? AND ativo = 1')
+    .bind(prefeitura, id).first<PessoaEquipe & { email: string }>();
 }
 
 export async function lerEquipe(env: unknown, usuario: Usuario | null | undefined): Promise<Equipe | null> {

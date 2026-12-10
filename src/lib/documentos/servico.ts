@@ -5,6 +5,7 @@ import { usuarioPode, type Usuario } from '../usuarios/index.ts';
 import type { RepositorioProjetos } from '../repositorio/tipos.ts';
 import { LIMITE_BYTES, CODIGO_TIPO, ID_DOCUMENTO, ID_PROJETO, cabecalhoDownload, sha256Hex, validarArquivo } from './regras.ts';
 import type { RepositorioDocumentos } from './repositorio.ts';
+import { ERRO_LIMITE_ENVIOS, LIMITE_ENVIOS_POR_HORA } from './limite-envios.ts';
 
 export interface BucketR2 {
   put(chave: string, valor: ArrayBuffer | Uint8Array | Blob, opcoes?: { httpMetadata?: { contentType?: string } }): Promise<unknown>;
@@ -17,8 +18,7 @@ export type Resultado = { ok: true; id?: string; aviso?: string } | { ok: false;
 const falha = (status: number, erro: string): Resultado => ({ ok: false, status, erro });
 const prontos = (c: Contexto) => !!c.bucket && !!c.repositorio.documentos && c.repositorio.prefeituraId !== undefined;
 
-/** Limite de envios por pessoa por hora (protege o armazenamento e o custo). */
-export const LIMITE_ENVIOS_POR_HORA = 30;
+export { LIMITE_ENVIOS_POR_HORA };
 export const ERRO_TIPO = 'Tipo de documento inválido ou desativado.';
 export const ERRO_MUDOU = 'O documento mudou enquanto você classificava. Confira e tente de novo.';
 
@@ -49,7 +49,7 @@ export async function enviarDocumento(c: Contexto, projetoId: string, nome: stri
   const tipo = await resolverTipo(docs, tipoBruto);
   if (!tipo.ok) return falha(400, ERRO_TIPO);
   const umaHoraAtras = new Date(Date.now() - 3600_000).toISOString();
-  if ((await docs.enviosDesde(c.usuario.email, umaHoraAtras)) >= LIMITE_ENVIOS_POR_HORA) return falha(429, 'Muitos envios em pouco tempo. Tente de novo mais tarde.');
+  if ((await docs.enviosDesde(c.usuario.email, umaHoraAtras, c.usuario.id)) >= LIMITE_ENVIOS_POR_HORA) return falha(429, ERRO_LIMITE_ENVIOS);
   const hash = await sha256Hex(arquivo);
   const repetido = await docs.duplicado(projetoId, hash);
   if (repetido) return falha(409, `Este arquivo já foi enviado neste projeto (“${repetido.nome_original}”).`);
@@ -61,9 +61,10 @@ export async function enviarDocumento(c: Contexto, projetoId: string, nome: stri
     return falha(503, 'Armazenamento de documentos indisponível.');
   }
   try {
-    await docs.registrar({ id, projeto_id: projetoId, nome_original: v.nome, chave_r2: chave, tipo_mime: v.mime, tamanho_bytes: arquivo.size, sha256: hash, enviado_por: c.usuario.email, tipo_codigo: tipo.codigo });
+    await docs.registrar({ id, projeto_id: projetoId, nome_original: v.nome, chave_r2: chave, tipo_mime: v.mime, tamanho_bytes: arquivo.size, sha256: hash, enviado_por: c.usuario.email, tipo_codigo: tipo.codigo }, { usuario: c.usuario.id, desde: umaHoraAtras });
   } catch (erro) {
     await c.bucket!.delete(chave).catch(() => console.warn('[documentos] arquivo órfão no R2 (limpeza falhou)', chave));
+    if (erro instanceof Error && erro.message === ERRO_LIMITE_ENVIOS) return falha(429, ERRO_LIMITE_ENVIOS);
     // Dois envios iguais ao mesmo tempo: o índice único do banco deixa passar só um.
     if (/UNIQUE constraint failed/i.test(String(erro))) return falha(409, 'Este arquivo já foi enviado neste projeto.');
     if (/Tipo de documento inválido/.test(String(erro))) return falha(400, ERRO_TIPO);

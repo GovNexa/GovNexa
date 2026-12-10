@@ -94,6 +94,7 @@ Usuário desativado não entra no sistema, não recebe aviso e não pode ser esc
    - Iniciar grava o `inicio_real`. Concluir grava o `fim_real` (sem início, grava os dois). Data: hoje ou até 30 dias atrás, nunca no futuro, e `fim_real >= inicio_real`. Iniciar tarefa iniciada ou concluir concluída responde 409.
    - Comentário de até 2000 caracteres. Comprovante pela mesma validação dos documentos.
    - Tudo entra em `tarefa_evento`. No Histórico (`evento_sistema`, visível a todos) o comentário entra só como "comentário registrado" com o id, sem o texto.
+   - Comprovante **não** gera `tarefa_evento` (o CHECK da 0013 não tem esse tipo): o registro é a própria `tarefa_anexo` (quem, quando, remoção), mais uma linha no Histórico sem o nome do arquivo.
    - Concluir **não exige** comprovante no começo (ver pergunta 3).
 5. **E-mail.**
    - Aviso na hora: tarefa nova ou troca para a pessoa, e mudança de macroetapa da obra para os responsáveis das tarefas abertas daquela obra.
