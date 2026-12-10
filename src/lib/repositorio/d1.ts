@@ -477,7 +477,7 @@ export function criarRepositorioD1(db: BancoD1, prefeituraId: number): Repositor
         const agrupadas = normalizarOrdem(lidas.map((t, i) => ({ id: String(i), fase: t.fase }))).map((o) => lidas[Number(o.id)]);
         for (const [i, t] of datasDoModelo(agrupadas, modelo.inicio).entries()) {
           const dados = { ...t, inicio_real: null, fim_real: null };
-          const erro = validarTarefa(dados, hoje);
+          const erro = validarTarefa(dados, hoje) ?? ((t.fim_previsto ?? '') > '2100-12-31' ? 'O fim previsto passa de 31/12/2100.' : null);
           if (erro) return { ok: false, codigo: 'invalido', erro: `Tarefa ${i + 1} do modelo: ${erro}` };
           tarefas.push({ ...t, id: 'T-' + crypto.randomUUID(), ordem: i + 1, status: statusNaData(dados, hoje) });
         }

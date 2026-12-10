@@ -3,6 +3,7 @@
 ## Tarefas por pessoa, lote L4: modelos de cronograma (10/12/2026)
 - Tela **Modelos de cronograma** (só administrador): modelos por tipo de obra, com uma tarefa por linha (Fase; Nome; Dias; Área). Editar cria uma versão nova e desativa a anterior, porque a migração 0013 não permite apagar linhas.
 - **Novo cronograma** aceita um modelo do tipo da obra e a data de início. Até 200 tarefas são gravadas no mesmo lote do cronograma, em sequência e em dias corridos, com a área padrão. O modelo é lido no servidor, pela prefeitura da sessão. Sem modelo, nada muda.
+- Revisão: limite de 2000 versões de modelo por prefeitura e de 100 ativos, conferidos no próprio comando; só a versão desativada mais recente aparece e pode ser reativada; datas até 31/12/2100; nome de área não aceita ";" nem tabulação.
 - **Não mudou:** banco (sem migração nova), login e configuração de publicação.
 
 ## Tarefas por pessoa, lote L2 (10/12/2026)

@@ -5,6 +5,7 @@ import { chaveNome } from './responsaveis.ts';
 
 export const MAX_TAREFAS_MODELO = 200;
 export const MAX_MODELOS_ATIVOS = 100;
+export const MAX_VERSOES_MODELO = 2000;
 export const LIMITE_CORPO_MODELO = 262_144;
 export const TIPOS_OBRA: readonly string[] = TIPOS;
 
@@ -52,7 +53,7 @@ export function lerTarefasTexto(bruto: string, areas: AreaDoModelo[], hoje: stri
 
 export function tarefasEmTexto(tarefas: TarefaModelo[], areas: AreaDoModelo[]): string {
   return tarefas.map((t) => {
-    const area = areas.find((a) => a.id === t.area_id && a.ativa === 1)?.nome;
+    const area = areas.find((a) => a.id === t.area_id)?.nome; // inativa também aparece: o salvar acusa o erro
     return [t.fase, t.nome, t.duracao_prevista ?? 0, ...(area ? [area] : [])].join('; ');
   }).join('\n');
 }

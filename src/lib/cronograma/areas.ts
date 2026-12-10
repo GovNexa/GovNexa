@@ -10,7 +10,8 @@ export async function gravarArea(e: Equipe, campos: URLSearchParams): Promise<nu
   const agora = new Date().toISOString();
   if (acao === 'criar' || acao === 'renomear') {
     const nome = texto(campos.get('nome'), 120);
-    if (!nome) return 400;
+    // ";" e tabulação separam as colunas das tarefas nos modelos de cronograma.
+    if (!nome || /[;\t]/.test(campos.get('nome') ?? '')) return 400;
     if (acao === 'criar') {
       await db.batch([db.prepare('INSERT INTO area_equipe (prefeitura_id, id, nome) VALUES (?, ?, ?)')
         .bind(prefeitura, crypto.randomUUID(), nome)]);

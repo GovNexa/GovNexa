@@ -5,9 +5,8 @@ import Platform from '../../../layouts/Platform.astro';
 import Voltar from '../../../components/navegacao/Voltar.astro';
 import { lerEquipe, type Equipe } from '../../../lib/cronograma/equipe.ts';
 import { lerFormularioEquipe } from '../../../lib/cronograma/equipe-http.ts';
-import { gravarModelo, lerModelos, type ModeloCronograma } from '../../../lib/cronograma/modelos.ts';
+import { gravarModelo, lerModelos } from '../../../lib/cronograma/modelos.ts';
 import { LIMITE_CORPO_MODELO, tarefasEmTexto, TIPOS_OBRA } from '../../../lib/cronograma/modelos-regras.ts';
-import { chaveNome } from '../../../lib/cronograma/responsaveis.ts';
 import { limitadorDoAmbiente } from '../../../lib/seguranca/limite.ts';
 import { usuarioPode } from '../../../lib/usuarios/index.ts';
 import { voltaSegura } from '../../../lib/navegacao/volta.ts';
@@ -46,10 +45,7 @@ if (!pode && !erro) Astro.response.status = 403;
 const modelos = pode && equipe ? await lerModelos(equipe) : [];
 const areas = equipe?.areas ?? [];
 const ativos = modelos.filter((m) => m.ativo === 1);
-const chave = (m: ModeloCronograma) => `${m.tipo_obra}|${chaveNome(m.nome)}`;
-// Versões antigas de um modelo editado ficam desativadas e não aparecem aqui.
-const usados = new Set(ativos.map(chave));
-const desativados = modelos.filter((m) => m.ativo !== 1 && !usados.has(chave(m)) && usados.add(chave(m)));
+const desativados = modelos.filter((m) => m.ativo !== 1);
 const valor = (m: string, campo: string, padrao: string) => (enviado && (enviado.get('modelo') ?? '') === m ? enviado.get(campo) ?? padrao : padrao);
 const novoAberto = !!enviado && !enviado.get('modelo');
 ---
