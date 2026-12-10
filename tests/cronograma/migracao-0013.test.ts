@@ -417,3 +417,11 @@ test('0013: índices parciais cobrem chefias vigentes, tarefas ativas e avisos p
     assert.ok(String(indice.get(nome)!.sql).endsWith(definicao));
   }
 });
+
+test('0013: aceita o maior código de tarefa que o editor aceita (87 caracteres)', (t) => {
+  const { ok } = banco(t);
+  const longo = `C-${'x'.repeat(80)}#9999`;
+  ok(`UPDATE cronograma SET editado_na_tela=1 WHERE prefeitura_id=2 AND id='C';
+    INSERT INTO etapa_cronograma (prefeitura_id,id,cronograma_id,ordem,nome) VALUES (2,'${longo}','C',9,'Teste');
+    ${EVENTO}(2,'evento-longo','C','${longo}','iniciada','u',${T},NULL);`);
+});
