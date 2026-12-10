@@ -34,9 +34,28 @@ const COLUNAS = 'prefeitura_id, id, usuario_id, tipo, tarefa_id, projeto_id, cha
 
 interface Alvo { prefeitura: number; usuario: string; agora: string }
 
-/** Apaga o que passou do prazo de guarda (o gatilho do banco só aceita linhas com mais de 90 dias). */
+/**
+ * Apaga o que passou do prazo de guarda (o gatilho do banco só aceita linhas com mais de 90 dias).
+ * `criado_em < ?` usa o índice; o julianday garante a regra do gatilho. Roda no resumo e na tela, não nos gatilhos.
+ */
 export async function expurgarAvisos(db: BancoD1, prefeitura: number): Promise<void> {
-  await db.batch([db.prepare(`DELETE FROM aviso_email WHERE prefeitura_id = ? AND julianday(criado_em) < julianday('now', '-${DIAS_GUARDA} days')`).bind(prefeitura)]);
+  const corte = new Date(Date.now() - (DIAS_GUARDA + 1) * 86_400_000).toISOString();
+  await db.batch([db.prepare(`DELETE FROM aviso_email WHERE prefeitura_id = ? AND criado_em < ? AND julianday(criado_em) < julianday('now', '-${DIAS_GUARDA} days')`)
+    .bind(prefeitura, corte)]);
+}
+
+/** Só contagem no registro: sem pessoa, tarefa ou obra. */
+function registrarCorte(teto: string, n: number): void {
+  if (n > 0) console.warn(`[avisos] ${n} aviso(s) não registrado(s): ${teto}`);
+}
+
+/** Dos avisos que não entraram, conta os que não são repetição (cortados por teto). */
+async function contarCortes(db: BancoD1, prefeitura: number, chaves: string[]): Promise<number> {
+  let n = 0;
+  for (const c of chaves) {
+    if (!await db.prepare('SELECT 1 AS ok FROM aviso_email WHERE prefeitura_id = ? AND chave_unica = ?').bind(prefeitura, c).first()) n++;
+  }
+  return n;
 }
 
 /** Grava o aviso imediato; se a pessoa já bateu o teto do dia, garante o resumo do dia no lugar dele. */
@@ -67,8 +86,10 @@ export async function avisarTarefaNova(db: BancoD1, prefeitura: number, usuario:
   try {
     const linha = await db.prepare(`SELECT c.projeto_id ${TAREFA_ABERTA} AND t.id = ?`).bind(prefeitura, usuario, tarefa).first<{ projeto_id: string }>();
     if (!linha) return;
-    await db.batch(loteImediato(db, { prefeitura, usuario, agora }, 'nova', tarefa, linha.projeto_id));
-    await expurgarAvisos(db, prefeitura);
+    const [gravado] = await db.batch(loteImediato(db, { prefeitura, usuario, agora }, 'nova', tarefa, linha.projeto_id));
+    if (!gravado?.meta?.changes) {
+      registrarCorte('teto diário', await contarCortes(db, prefeitura, [chave(hojeEmBrasilia(new Date(agora)), 'nova', usuario, tarefa)]));
+    }
   } catch {
     console.warn('[avisos] falha ao registrar aviso de tarefa nova');
   }
@@ -89,10 +110,15 @@ export async function avisarMacroetapa(env: unknown, prefeitura: number, projeto
       central.prepare('SELECT id FROM usuario WHERE prefeitura_id = ? AND ativo = 1').bind(prefeitura).all(),
     ]);
     const validos = new Set(ativos.results.map((u) => String(u.id)));
-    const destinatarios = donos.results.map((r) => String(r.id)).filter((id) => validos.has(id)).slice(0, MAX_DESTINATARIOS_MUDANCA);
+    const elegiveis = donos.results.map((r) => String(r.id)).filter((id) => validos.has(id));
+    const destinatarios = elegiveis.slice(0, MAX_DESTINATARIOS_MUDANCA);
+    registrarCorte('teto de destinatários da mudança', elegiveis.length - destinatarios.length);
     if (!destinatarios.length) return;
-    await db.batch(destinatarios.flatMap((usuario) => loteImediato(db, { prefeitura, usuario, agora }, 'macroetapa', null, projeto)));
-    await expurgarAvisos(db, prefeitura);
+    const resultados = await db.batch(destinatarios.flatMap((usuario) => loteImediato(db, { prefeitura, usuario, agora }, 'macroetapa', null, projeto)));
+    const dia = hojeEmBrasilia(new Date(agora));
+    // O primeiro comando de cada par é o aviso imediato.
+    const fora = destinatarios.filter((_, i) => !resultados[i * 2]?.meta?.changes).map((u) => chave(dia, 'macroetapa', u, projeto));
+    registrarCorte('teto diário', await contarCortes(db, prefeitura, fora));
   } catch {
     console.warn('[avisos] falha ao registrar aviso de mudança de etapa');
   }
@@ -100,6 +126,7 @@ export async function avisarMacroetapa(env: unknown, prefeitura: number, projeto
 
 /** Botão "gerar resumo de hoje": uma linha por pessoa ativa com tarefa atrasada ou com prazo em até 3 dias. */
 export async function gerarResumo(e: Equipe, agora = new Date().toISOString()): Promise<number> {
+  if (e.ator.perfil !== 'admin') return 0;
   const { db, prefeitura } = e;
   const dia = hojeEmBrasilia(new Date(agora));
   await expurgarAvisos(db, prefeitura);
@@ -117,13 +144,24 @@ export async function gerarResumo(e: Equipe, agora = new Date().toISOString()): 
     // Repetido no mesmo dia: o gatilho do banco ignora a linha (changes = 0).
     for (const r of await db.batch(lote)) criados += r.meta?.changes ?? 0;
   }
+  if (criados < pessoas.length) {
+    registrarCorte('teto diário da prefeitura', await contarCortes(db, prefeitura, pessoas.map((u) => chave(dia, 'resumo', u))));
+  }
   return criados;
+}
+
+export async function tetoPrefeituraAtingido(e: Equipe, agora = new Date().toISOString()): Promise<boolean> {
+  const dia = hojeEmBrasilia(new Date(agora));
+  const linha = await e.db.prepare('SELECT count(*) AS n FROM aviso_email WHERE prefeitura_id = ? AND criado_em >= ? AND substr(chave_unica,1,10) = ?')
+    .bind(e.prefeitura, dia, dia).first<{ n: number }>();
+  return Number(linha?.n ?? 0) >= MAX_AVISOS_PREFEITURA_DIA;
 }
 
 export interface ItemMensagem { tarefa: string; obra: string; prazo: string | null; situacao?: string }
 
 const escapar = (t: string) => t.replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]!);
-const umaLinha = (t: string) => t.replace(/[\u0000-\u001f\u007f-\u009f\u2028\u2029]+/g, ' ').trim();
+// Marcas de direção de texto saem: poderiam inverter o que se lê no assunto.
+const umaLinha = (t: string) => t.replace(/[\u200e\u200f\u202a-\u202e\u2066-\u2069]/g, '').replace(/[\u0000-\u001f\u007f-\u009f\u2028\u2029]+/g, ' ').trim();
 
 function linkAbsoluto(origem: unknown): string {
   try {
@@ -149,17 +187,19 @@ export function montarMensagem(m: { tipo: TipoAviso; itens: ItemMensagem[]; orig
 }
 
 export interface AvisoVisto {
-  id: string; tipo: TipoAviso; estado: string; criado_em: string; pessoa: string;
+  id: string; tipo: TipoAviso; estado: string; criado_em: string; pessoa: string; antigo: boolean;
   mensagem: ReturnType<typeof montarMensagem> | null;
 }
 interface LinhaAviso { id: string; usuario_id: string; tipo: TipoAviso; tarefa_id: string | null; projeto_id: string | null; estado: string; criado_em: string }
 interface Aberta { id: string; nome: string; fim_previsto: string | null; usuario: string; projeto_id: string; obra: string }
 
 /**
- * Lista os avisos e faz a conferência "da hora do envio": usuário ativo e da prefeitura, tarefa aberta e ainda dele.
- * O que não passa vira 'descartado'. `e.pessoas` só tem usuários ativos desta prefeitura.
+ * Lista os avisos e faz, só nos criados hoje (dia de Brasília), a conferência "da hora do envio": usuário ativo e da
+ * prefeitura, tarefa aberta e ainda dele. O que não passa vira 'descartado'. Os de outros dias aparecem sem conteúdo e
+ * não mudam. `e.pessoas` só tem usuários ativos desta prefeitura.
  */
-export async function lerAvisos(e: Equipe, origem: unknown): Promise<AvisoVisto[]> {
+export async function lerAvisos(e: Equipe, origem: unknown, agora = new Date().toISOString()): Promise<AvisoVisto[]> {
+  if (e.ator.perfil !== 'admin') return [];
   const { db, prefeitura } = e;
   await expurgarAvisos(db, prefeitura);
   const { results } = await db.prepare(`SELECT id, usuario_id, tipo, tarefa_id, projeto_id, estado, criado_em FROM aviso_email
@@ -167,7 +207,9 @@ export async function lerAvisos(e: Equipe, origem: unknown): Promise<AvisoVisto[
   const avisos = results as LinhaAviso[];
   if (!avisos.length) return [];
   const diaDe = (a: LinhaAviso) => hojeEmBrasilia(new Date(a.criado_em));
-  const desde = avisos.reduce((menor, a) => (a.criado_em < menor ? a.criado_em : menor), avisos[0].criado_em).slice(0, 10);
+  const hoje = hojeEmBrasilia(new Date(agora));
+  // O dia de Brasília começa depois da meia-noite UTC de mesma data: serve de piso para as consultas.
+  const desde = hoje;
   const [abertas, trocas, mudancas, imediatos] = await Promise.all([
     db.prepare(`SELECT t.id, t.nome, t.fim_previsto, t.responsavel_usuario_id AS usuario, p.id AS projeto_id, p.nome AS obra
       FROM etapa_cronograma t JOIN cronograma c ON c.prefeitura_id = t.prefeitura_id AND c.id = t.cronograma_id
@@ -206,15 +248,16 @@ export async function lerAvisos(e: Equipe, origem: unknown): Promise<AvisoVisto[
   const descartar: StatementD1[] = [];
   const vistos = avisos.map((a): AvisoVisto => {
     const pessoa = e.pessoas.get(a.usuario_id);
+    const antigo = diaDe(a) !== hoje;
     let estado = a.estado;
-    const itens = pessoa && estado === 'simulado' ? itensDe(a) : [];
-    if (estado === 'simulado' && !itens.length) {
+    const itens = !antigo && pessoa && estado === 'simulado' ? itensDe(a) : [];
+    if (!antigo && estado === 'simulado' && !itens.length) {
       estado = 'descartado';
       descartar.push(db.prepare("UPDATE aviso_email SET estado = 'descartado' WHERE prefeitura_id = ? AND id = ? AND estado = 'simulado'").bind(prefeitura, a.id));
     }
     return {
-      id: a.id, tipo: a.tipo, estado, criado_em: a.criado_em, pessoa: pessoa?.nome ?? 'Usuário inativo',
-      mensagem: estado === 'simulado' ? montarMensagem({ tipo: a.tipo, itens, origem }) : null,
+      id: a.id, tipo: a.tipo, estado, criado_em: a.criado_em, pessoa: pessoa?.nome ?? 'Usuário inativo', antigo,
+      mensagem: !antigo && estado === 'simulado' ? montarMensagem({ tipo: a.tipo, itens, origem }) : null,
     };
   });
   for (let i = 0; i < descartar.length; i += 50) await db.batch(descartar.slice(i, i + 50));

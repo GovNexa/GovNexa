@@ -45,6 +45,7 @@ export const POST: APIRoute = async ({ request, locals, params }) => {
   const r = await moverProjeto(contexto, String(params.id ?? ''), corpo);
   if (!r.ok) return json(r.status, { ok: false, erro: r.erro, ...(r.faltando ? { faltando: r.faltando } : {}), ...(r.forcavel ? { forcavel: true } : {}) });
   // L5: aviso simulado para quem tem tarefa aberta na obra. Roda depois da resposta e nunca derruba a mudança.
-  waitUntil(avisarMacroetapa(env, contexto.usuario.prefeitura_id, String(params.id)));
+  const prefeitura = contexto.repositorio.prefeituraId;
+  if (prefeitura) waitUntil(avisarMacroetapa(env, prefeitura, String(params.id)));
   return json(200, { ok: true, revisao: r.revisao, macroetapa: r.macroetapa, saida: r.saida, forcado: r.forcado });
 };

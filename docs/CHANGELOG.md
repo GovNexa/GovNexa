@@ -5,6 +5,7 @@
 - Tela **Avisos por e-mail** (só administrador, `/plataforma/avisos/`): mostra o que seria enviado e tem o botão "Gerar resumo de hoje" (atrasadas e prazo em até 3 dias, um por pessoa por dia). Aviso de pessoa inativa ou de tarefa que já não é dela vira "descartado".
 - Tetos: 10 avisos imediatos por pessoa por dia (o excesso vai para o resumo), 50 destinatários por mudança de etapa e 500 avisos por prefeitura por dia. Linhas com mais de 90 dias são apagadas.
 - A ligação de nomes antigos (conferência) não gera aviso.
+- Revisão: só os avisos do dia são conferidos e podem virar "descartado"; os antigos aparecem só com tipo, pessoa e data. A 2ª mudança de etapa da mesma obra no dia não gera aviso. A tela avisa quando o teto diário da prefeitura é atingido, e o corte por teto é registrado só como contagem. O assunto perde as marcas de direção de texto. O expurgo roda só no resumo e na tela.
 - **Não mudou:** banco (sem migração nova), `wrangler.jsonc`, cron, e-mail do login e publicação.
 
 ## Tarefas por pessoa, lote L4: modelos de cronograma (10/12/2026)

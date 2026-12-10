@@ -3,7 +3,7 @@
 import { env } from 'cloudflare:workers';
 import Platform from '../../../layouts/Platform.astro';
 import Voltar from '../../../components/navegacao/Voltar.astro';
-import { gerarResumo, lerAvisos, MAX_AVISOS_NA_TELA, DIAS_GUARDA } from '../../../lib/cronograma/avisos.ts';
+import { gerarResumo, lerAvisos, tetoPrefeituraAtingido, MAX_AVISOS_NA_TELA, DIAS_GUARDA } from '../../../lib/cronograma/avisos.ts';
 import { lerEquipe, type Equipe } from '../../../lib/cronograma/equipe.ts';
 import { lerFormularioEquipe } from '../../../lib/cronograma/equipe-http.ts';
 import { dataHoraBr } from '../../../lib/datas.ts';
@@ -42,6 +42,7 @@ equipe = permitido ? await lerEquipe(env, usuario) : null;
 const pode = permitido && (equipe ? equipe.ator.perfil === 'admin' : !Astro.locals.repositorio?.podeGravar);
 if (!pode && !erro) Astro.response.status = 403;
 const avisos = pode && equipe ? await lerAvisos(equipe, (env as { ORIGEM_PUBLICA?: string }).ORIGEM_PUBLICA) : [];
+const noTeto = pode && equipe ? await tetoPrefeituraAtingido(equipe) : false;
 const criados = /^\d{1,4}$/.test(Astro.url.searchParams.get('criados') ?? '') ? Number(Astro.url.searchParams.get('criados')) : null;
 const TIPOS: Record<string, string> = { nova: 'Tarefa nova', macroetapa: 'Mudança de etapa', resumo: 'Resumo do dia', prazo: 'Prazo', atrasada: 'Atraso' };
 const ESTADOS: Record<string, string> = { simulado: 'Simulado', descartado: 'Descartado' };
@@ -58,13 +59,14 @@ const ESTADOS: Record<string, string> = { simulado: 'Simulado', descartado: 'Des
           <button name="acao" value="resumo" type="submit" class="primary">Gerar resumo de hoje</button>
         </form>
         {criados !== null && <p role="status">{criados === 0 ? 'Nenhum resumo novo para hoje.' : `Resumos gerados: ${criados}.`}</p>}
+        {noTeto && <p role="alert">Teto diário da prefeitura atingido: novos avisos de hoje não são registrados.</p>}
         {avisos.length === 0 && <p>Nenhum aviso.</p>}
         {avisos.length === MAX_AVISOS_NA_TELA && <p>Mostrando os {MAX_AVISOS_NA_TELA} avisos mais recentes.</p>}
         {avisos.map((a) => (
           <section class="card" data-aviso={a.tipo}>
             <h2>{a.mensagem?.assunto ?? TIPOS[a.tipo]}</h2>
-            <p>Para: {a.pessoa} · {TIPOS[a.tipo]} · {ESTADOS[a.estado] ?? a.estado} · {dataHoraBr(a.criado_em)}</p>
-            {a.mensagem ? (
+            <p>Para: {a.pessoa} · {TIPOS[a.tipo]}{a.antigo ? '' : ` · ${ESTADOS[a.estado] ?? a.estado}`} · {dataHoraBr(a.criado_em)}</p>
+            {a.antigo ? null : a.mensagem ? (
               <>
                 <ul>{a.mensagem.linhas.map((l) => <li>{l}</li>)}</ul>
                 <p>Link: {a.mensagem.link}</p>
