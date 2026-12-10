@@ -420,7 +420,7 @@ export function criarRepositorioD1(db: BancoD1, prefeituraId: number): Repositor
         if (depois) {
           const eventos = [];
           if (depois.inicio_real && !antes?.inicio_real) eventos.push(['iniciada', null]);
-          if (depois.fim_real && depois.fim_real !== antes?.fim_real) eventos.push(['concluida', null]);
+          if (depois.fim_real && !antes?.fim_real) eventos.push(['concluida', null]);
           if (antes?.fim_real && !depois.fim_real) eventos.push(['reaberta', plano.evento.motivo]);
           for (const [tipo, motivo] of eventos) {
             lote.push(db.prepare(`INSERT INTO tarefa_evento (prefeitura_id, id, cronograma_id, tarefa_id, tipo, texto, fim_previsto_no_momento, autor_usuario_id, em)
