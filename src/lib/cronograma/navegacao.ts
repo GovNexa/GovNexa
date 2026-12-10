@@ -45,6 +45,7 @@ export const ancoraTarefa = (id: string): string => 't-' + id.replace(/[^A-Za-z0
 // E20: aba "Envolvidos e recursos".
 export const ancoraEnvolvidos = (id: string): string => 'ev-' + id.replace(/[^A-Za-z0-9_-]/g, '_');
 export const ROTA_CSV_RECURSOS = '/plataforma/cronograma/recursos-csv/';
+export const ROTA_XLSX_RECURSOS = '/plataforma/cronograma/recursos-xlsx/';
 
 export function urlCronograma(id: string, op: { aba?: AbaCronograma | null; volta?: string | null; tarefa?: string | null } = {}): string {
   const q = new URLSearchParams();

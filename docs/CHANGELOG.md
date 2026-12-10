@@ -1,5 +1,11 @@
 # Changelog
 
+## Exportação em Excel (10/12/2026)
+- Botão "Baixar Excel" (.xlsx) ao lado do CSV em: relatório de inconsistências, Gestão das licitações, Responsáveis e Envolvidos e recursos do cronograma; "Exportar Excel" no Histórico de alterações. O CSV continua igual.
+- Mesmos dados, filtros, permissões e isolamento por prefeitura do CSV (uma só tabela e uma só rota de dados para os dois formatos). Gerador próprio em `src/lib/planilha/` (ZIP sem compressão + XML), sem dependência nova.
+- Texto é gravado sempre como texto (nunca fórmula); valores em reais, quantidades e dias vão como número; datas seguem como texto em DD/MM/AAAA.
+- **Não mudou:** login, middleware, banco, publicação e o conteúdo dos CSV. Ainda não publicado.
+
 ## Manual funcional versionado (28/11/2026)
 - `docs/manual/`: capítulos 00 a 05 e 99 do manual funcional, gerados a partir do código pela skill `manual-sistema` (`.claude/skills/`), e os PDFs `manual-funcional-govnexa.pdf` e `manual-usuario.pdf` com os scripts que os constroem (Pandoc, MiKTeX e mermaid-cli).
 - `.gitignore`: os arquivos gerados no build (`pdf/.construcao*`, `pdf/diagramas`, `pdf/assets`) ficam fora do repositório. Os rascunhos por módulo, já consolidados nos capítulos, foram apagados.

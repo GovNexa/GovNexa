@@ -99,6 +99,11 @@ test('inconsistências: nome com HTML aparece como texto e o CSV protege contra 
   expect(r.headers()['content-type']).toBe('text/csv; charset=utf-8');
   expect(r.headers()['content-disposition']).toMatch(/^attachment; filename="inconsistencias-govnexa-\d{4}-\d{2}-\d{2}\.csv"$/);
   expect(r.headers()['cache-control']).toBe('private, no-store');
+  await expect(page.locator('[data-inc-xlsx]')).toHaveAttribute('href', CSV.replace('csv', 'xlsx') + '?orgao=SMS&regra=datas_fora_de_ordem');
+  const excel = await request.get(CSV.replace('csv', 'xlsx') + '?orgao=SMS&regra=datas_fora_de_ordem');
+  expect(excel.status()).toBe(200);
+  expect(excel.headers()['content-type']).toBe('application/vnd.openxmlformats-officedocument.spreadsheetml.sheet');
+  expect((await excel.body()).subarray(0, 2).toString()).toBe('PK');
   const corpo = await r.text();
   expect(corpo.startsWith('\uFEFF"Órgão";"Código do projeto";"Projeto";"Regra";"O que corrigir"\r\n')).toBe(true);
   expect(corpo).toContain(`"SMS";"${id}";"'=HYPERLINK(""https://externo.example"") <img src=x onerror=alert(1)> E10-`);

@@ -1,6 +1,7 @@
 // Painel "Responsáveis" (E13, áudio 31): com quem está cada tarefa aberta dos cronogramas e há quantos dias. Funções puras.
 import { dataBr } from '../datas.ts';
-import { celula } from '../log/visoes.ts';
+import { paraCsvTabela } from '../log/visoes.ts';
+import type { Tabela } from '../planilha/xlsx.ts';
 import { chaveNome, tempoNaMao, type AlertaTempo } from './responsaveis.ts';
 import { ROTA_RESPONSAVEIS } from './navegacao.ts';
 import type { Cronograma } from './tipos.ts';
@@ -102,6 +103,7 @@ export function urlPainel(f: Partial<FiltrosResponsaveis>, base: string = ROTA_R
   return s ? `${base}?${s}` : base;
 }
 export const urlCsvResponsaveis = (f: Partial<FiltrosResponsaveis>): string => urlPainel(f, ROTA_RESPONSAVEIS + 'csv/');
+export const urlXlsxResponsaveis = (f: Partial<FiltrosResponsaveis>): string => urlPainel(f, ROTA_RESPONSAVEIS + 'xlsx/');
 
 export function situacaoDoItem(i: TarefaEmMaos): string {
   if (!i.iniciada) return 'A iniciar';
@@ -116,17 +118,19 @@ export const ordenarLista = (itens: TarefaEmMaos[]): TarefaEmMaos[] =>
 
 const CABECALHO_CSV = ['Pessoa', 'Área', 'Tarefa', 'Fase', 'Cronograma', 'Projeto', 'Com a pessoa desde', 'Dias com a pessoa (agora)', 'Dias com a pessoa (total na tarefa)', 'Duração prevista (dias)', 'Situação'];
 
-/** CSV com separador ';', toda célula protegida contra fórmula e linhas em CRLF. */
-export function paraCsvResponsaveis(itens: TarefaEmMaos[]): string {
-  const linhas = [CABECALHO_CSV.map(celula).join(';')];
+/** Linhas da lista "Tarefas em mãos": a mesma tabela alimenta o CSV e o Excel. */
+export function tabelaResponsaveis(itens: TarefaEmMaos[]): Tabela {
+  const linhas: Tabela = [CABECALHO_CSV];
   for (const i of ordenarLista(itens)) {
     linhas.push([
       i.responsavel ?? ROTULO_SEM_PESSOA, i.unidade ?? ROTULO_SEM_AREA, i.tarefa, i.fase, i.cronograma, i.projeto ?? '',
       i.desde ? dataBr(i.desde) : '', i.iniciada ? i.diasAtual : '', i.iniciada ? i.diasPessoa : '', i.duracao ?? '', situacaoDoItem(i),
-    ].map(celula).join(';'));
+    ]);
   }
-  return `${linhas.join('\r\n')}\r\n`;
+  return linhas;
 }
+/** CSV com separador ';', toda célula protegida contra fórmula e linhas em CRLF. */
+export const paraCsvResponsaveis = (itens: TarefaEmMaos[]): string => paraCsvTabela(tabelaResponsaveis(itens));
 export const nomeArquivoCsvResponsaveis = (hoje: string): string => `responsaveis-govnexa-${hoje}.csv`;
 
 /** Os dados do painel já filtrados (as três listas), usados pela página e pelo CSV. */

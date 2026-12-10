@@ -8,7 +8,7 @@ import { dataBr } from '../../../lib/datas.ts';
 import { municipioAtivo } from '../../../lib/municipio-ativo.ts';
 import { hrefContratacao } from '../../../lib/contratacoes/navegacao.ts';
 import { aquiDe, comVolta } from '../../../lib/navegacao/volta.ts';
-import { ROTA_LICITACOES, lerFiltros, montarPainel, subtituloBloco, urlCsvPainel, urlPainel } from '../../../lib/contratacoes/painel.ts';
+import { ROTA_LICITACOES, lerFiltros, montarPainel, subtituloBloco, urlCsvPainel, urlPainel, urlXlsxPainel } from '../../../lib/contratacoes/painel.ts';
 import {
   CAMPOS, ID_PROJETO_LIGADO, MODALIDADES, ORDEM_TELA, ROTULO_AGUARDANDO, ROTULO_ETAPA, ROTULO_MODALIDADE,
   formatarCampo, hojeBrasilia, percentualPago, reaisResumido, type CampoEditavel, type Etapa,
@@ -144,6 +144,7 @@ const mod = (m: string | null) => (m && m !== 'licitacao' ? ROTULO_MODALIDADE[m 
         <div class="ct-acoes">
           <button type="button" class="ct-botao" data-ct-imprimir>Imprimir</button>
           <a class="ct-botao" href={urlCsvPainel(filtros)} download data-ct-csv>Baixar CSV</a>
+          <a class="ct-botao" href={urlXlsxPainel(filtros)} download data-ct-xlsx>Baixar Excel</a>
           {podeEditar && <a href="#ct-nova" class="primary">Nova contratação</a>}
         </div>
 

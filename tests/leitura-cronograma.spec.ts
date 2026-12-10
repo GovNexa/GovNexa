@@ -32,13 +32,16 @@ test('leitura E20: a aba Envolvidos e recursos mostra o resumo, sem botões, e o
   const r = await request.post('/plataforma/cronograma/gravar/C-exemplo-001/', { headers: { origin, 'content-type': 'application/json' }, data: { revisao: 0, acao: 'incluir_envolvido', tarefa_id: 'C-exemplo-001#1', envolvido: { nome: 'Pessoa Teste' } } });
   expect(r.status()).toBe(403);
   expect((await request.get('/plataforma/cronograma/recursos-csv/C-exemplo-001/')).status()).toBe(200);
+  expect((await request.get('/plataforma/cronograma/recursos-xlsx/C-exemplo-001/')).status()).toBe(200);
 });
 
-test('leitura: o painel Responsáveis abre e aparece no menu', async ({ page }) => {
+test('leitura: o painel Responsáveis abre e aparece no menu', async ({ page, request }) => {
   await page.setViewportSize({ width: 1280, height: 900 });
   const r = await page.goto('/plataforma/gestao-responsaveis/');
   expect(r?.status()).toBe(200);
   await expect(page.locator('h1')).toHaveText('Responsáveis');
   await expect(page.locator('.side-links a[href="/plataforma/gestao-responsaveis/"]')).toHaveCount(1);
   await expect(page.locator('[data-rp-csv]')).toBeVisible();
+  await expect(page.locator('[data-rp-xlsx]')).toBeVisible();
+  expect((await request.get('/plataforma/gestao-responsaveis/xlsx/')).status()).toBe(200);
 });

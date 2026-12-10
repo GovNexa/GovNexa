@@ -260,7 +260,12 @@ test('10. CSV e impressão', async ({ page, request }) => {
   const linhas = texto.split('\r\n').filter(Boolean);
   expect(linhas).toHaveLength(5);
   for (const id of ['C-EX02', 'C-EX04', 'C-EX05', 'C-EX10']) expect(texto).toContain(id);
+  const excel = await request.get(`${PAINEL}xlsx/?orgao=SME`);
+  expect(excel.status()).toBe(200);
+  expect(excel.headers()['content-disposition']).toMatch(/^attachment; filename="licitacoes-govnexa-.+\.xlsx"$/);
+  expect((await excel.body()).subarray(0, 2).toString()).toBe('PK');
   await page.goto(PAINEL);
+  await expect(page.locator('[data-ct-xlsx]')).toBeVisible();
   await page.emulateMedia({ media: 'print' });
   await expect(page.locator('[data-ct-filtros]')).toBeHidden();
   await expect(page.locator('.ct-editar').first()).toBeHidden();

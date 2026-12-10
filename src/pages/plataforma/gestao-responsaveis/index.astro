@@ -6,7 +6,7 @@ import '../../../styles/responsaveis.css';
 import { carregarCarteira } from '../../../lib/carteira/carga.ts';
 import { carregarCronogramas } from '../../../lib/cronograma/carga.ts';
 import { ROTA_RESPONSAVEIS, urlCronograma } from '../../../lib/cronograma/navegacao.ts';
-import { montarPainel, ROTULO_SEM_AREA, ROTULO_SEM_PESSOA, SEM, situacaoDoItem, urlCsvResponsaveis, urlPainel } from '../../../lib/cronograma/painel-responsaveis.ts';
+import { montarPainel, ROTULO_SEM_AREA, ROTULO_SEM_PESSOA, SEM, situacaoDoItem, urlCsvResponsaveis, urlPainel, urlXlsxResponsaveis } from '../../../lib/cronograma/painel-responsaveis.ts';
 import { chaveNome } from '../../../lib/cronograma/responsaveis.ts';
 import { dataBr, hojeEmBrasilia } from '../../../lib/datas.ts';
 import { municipioAtivo } from '../../../lib/municipio-ativo.ts';
@@ -68,6 +68,7 @@ const dias = (n: number) => `${n} ${n === 1 ? 'dia' : 'dias'}`;
         <div class="inc-acoes rp-sem-impressao">
           <button type="button" class="inc-botao" data-rp-imprimir>Imprimir</button>
           <a class="inc-botao" href={urlCsvResponsaveis(painel.filtros)} download data-rp-csv>Baixar CSV</a>
+          <a class="inc-botao" href={urlXlsxResponsaveis(painel.filtros)} download data-rp-xlsx>Baixar Excel</a>
         </div>
 
         <p class="inc-resumo" role="status" data-rp-resumo>

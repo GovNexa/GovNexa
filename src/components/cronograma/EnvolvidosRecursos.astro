@@ -4,7 +4,7 @@
 import '../../styles/inconsistencias.css';
 import '../../styles/responsaveis.css';
 import { dataBr } from '../../lib/datas.ts';
-import { ancoraEnvolvidos, ROTA_CSV_RECURSOS } from '../../lib/cronograma/navegacao.ts';
+import { ancoraEnvolvidos, ROTA_CSV_RECURSOS, ROTA_XLSX_RECURSOS } from '../../lib/cronograma/navegacao.ts';
 import {
   plural, quantidadeTexto, quemEnvolvido, reaisDeCentavos, resumoItens, resumoPorTarefa, ROTULO_TIPO_RECURSO, TIPOS_RECURSO, valorEditavel,
   type ItensCronograma,
@@ -57,6 +57,7 @@ const valorOuTraco = (n: number, v: bigint) => (n > 0 ? reaisDeCentavos(v) : '‚Ä
       <p class="actions ev-sem-impressao">
         <button type="button" class="inc-botao" data-ev-imprimir>Imprimir</button>
         <a class="inc-botao" href={ROTA_CSV_RECURSOS + encodeURIComponent(c.id) + '/'} download data-ev-csv>Baixar CSV</a>
+        <a class="inc-botao" href={ROTA_XLSX_RECURSOS + encodeURIComponent(c.id) + '/'} download data-ev-xlsx>Baixar Excel</a>
       </p>
       <label class="ev-filtro ev-sem-impressao"><input type="checkbox" data-ev-filtro /> Mostrar s√≥ tarefas com envolvidos ou recursos</label>
     </section>

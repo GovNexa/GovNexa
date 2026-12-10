@@ -251,7 +251,7 @@ O tema claro usa menu lateral branco, texto e ícones azul-escuros, destaques az
 | Pendências de etapa | Aprovar avança; reprovar volta uma etapa com motivo; grava no banco pela mesma regra do Kanban (perfis de gestão) | Disponível, no ar (E7) | `src/components/carteira/PendenciasEtapa.astro`, `src/pages/plataforma/projeto/mover/[id].ts` |
 | Reunião semanal | Pauta, decisões, ações e ata | Simulação | `src/lib/reuniao/` |
 | Sala de guerra | Missões com objetivo, prazo, responsável, riscos, ações, problemas e decisões | Simulação | `src/lib/sala/` |
-| Histórico de alterações | Log com o quê, quem, quando, origem, antes e depois; filtros e CSV | Disponível para carga; gravação de movimentos em integração | `src/lib/log/` |
+| Histórico de alterações | Log com o quê, quem, quando, origem, antes e depois; filtros e CSV. Onde há exportação em CSV (Histórico, inconsistências, licitações, Responsáveis e Envolvidos e recursos) há também em Excel .xlsx (10/12/2026, `src/lib/planilha/`, aguardando publicação) | Disponível para carga; gravação de movimentos em integração | `src/lib/log/` |
 | Processos no SEI | Leitor da página pública, documentos-chave, etapa sugerida e link por projeto | Simulação; rotina automática a fazer. A aba Processos SEI da ficha do projeto está no ar (E6); a ligação real com o SEI depende do B7 (banco) | `src/lib/sei/`, `src/components/sei/` |
 
 ### Captação (dados públicos)
