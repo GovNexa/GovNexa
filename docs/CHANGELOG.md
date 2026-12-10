@@ -1,5 +1,9 @@
 # Changelog
 
+## Lista de obras do mapa sem rolagem horizontal (10/12/2026)
+- Em telas de até 1100px, a lista "Ver as obras em lista" do mapa (`/plataforma/gestao/`) mostra um cartão por obra, com o nome de cada campo; antes sobrava 37px em 390px e a página estourava 77px em 768px (`MapaObras.astro` e `mapa.css`).
+- **Não mudou:** o desktop, os dados e os filtros.
+
 ## Qualidade dos dados sem rolagem horizontal (10/12/2026)
 - A mensagem de erro de uma coleta traz um endereço de internet sem espaços, que alargava a tabela de `/plataforma/captacao-qualidade/` em 1280px. Células com trecho contínuo de 30 caracteres ou mais passam a poder quebrar (`DataTable.astro` e `visual.css`); o texto continua inteiro.
 - **Não mudou:** dados, coletores, outras células e o teste.

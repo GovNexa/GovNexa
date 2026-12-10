@@ -304,6 +304,8 @@ document.addEventListener('astro:page-load', () => {
   const marcadoresObra = new Map<string, L.Marker>();
   const contagem = q('[data-mp-contagem]');
   const corpo = q('[data-mp-lista-corpo]');
+  // Em telas estreitas cada linha da lista vira um cartão; o rótulo de cada campo vem do cabeçalho da tabela.
+  const rotulosLista = [...raiz.querySelectorAll('.mp-lista thead th')].map((th) => th.textContent ?? '');
   const painel = q('[data-mp-painel]');
   const legenda = q('[data-mp-legenda]');
   const aviso = el('p', undefined, 'mp-aviso');
@@ -895,6 +897,7 @@ document.addEventListener('astro:page-load', () => {
         el('td', typeof obra.valor === 'number' && Number.isFinite(obra.valor) ? MOEDA.format(obra.valor) : '—'),
         el('td', localTexto(obra)),
       );
+      [...linha.children].forEach((celula, i) => celula.setAttribute('data-label', rotulosLista[i] ?? ''));
       corpo.append(linha);
     }
     renderLegenda(visiveis);
