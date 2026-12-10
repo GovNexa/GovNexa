@@ -139,7 +139,7 @@ const total = c.fases.reduce((s, f) => s + f.etapas.length, 0);
             <label>Fim previsto<input name="fim_previsto" type="date" /></label>
             <label>Início real<input name="inicio_real" type="date" max={hoje} /></label>
             <label>Fim real<input name="fim_real" type="date" max={hoje} /></label>
-             {podeReabrir && <label data-cr-reabertura hidden>Motivo da reabertura <input name="motivo_reabertura" maxlength="500" /></label>}
+             {podeReabrir && <label data-cr-reabertura hidden>Motivo (para reabrir ou apagar o início real) <input name="motivo_reabertura" maxlength="500" /></label>}
             <div data-cr-so-nova class="cr-grupo">
               <label>Área<input name="unidade" maxlength="80" list="cr-unidades" autocomplete="off" /></label>
               {pessoasEquipe.length > 0 && <label>Usuário cadastrado<select name="usuario_incluir"><option value="">Usar texto livre</option>{pessoasEquipe.map((p) => <option value={p.id}>{p.nome}</option>)}</select></label>}
@@ -282,6 +282,11 @@ document.addEventListener('astro:page-load', () => {
 
   dialogo.querySelector<HTMLButtonElement>('[data-cr-cancelar]')!.addEventListener('click', () => dialogo.close());
   botaoRecarregar.addEventListener('click', () => location.reload());
+  // Apagar o início real pede motivo, como reabrir.
+  campo('inicio_real').addEventListener('input', () => {
+    const motivo = dialogo.querySelector<HTMLElement>('[data-cr-reabertura]');
+    if (motivo && modo === 'editar') motivo.hidden = !alvo?.fim_real && !(alvo?.inicio_real && !campo('inicio_real').value);
+  });
 
   form.addEventListener('submit', (ev) => {
     ev.preventDefault();

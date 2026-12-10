@@ -419,7 +419,7 @@ export function criarRepositorioD1(db: BancoD1, prefeituraId: number): Repositor
         const depois = plano.inserir ?? (antes && { ...antes, ...plano.atualizar?.campos });
         if (depois) {
           const eventos = [];
-          if (depois.inicio_real && depois.inicio_real !== antes?.inicio_real) eventos.push(['iniciada', null]);
+          if (depois.inicio_real && !antes?.inicio_real) eventos.push(['iniciada', null]);
           if (depois.fim_real && depois.fim_real !== antes?.fim_real) eventos.push(['concluida', null]);
           if (antes?.fim_real && !depois.fim_real) eventos.push(['reaberta', plano.evento.motivo]);
           for (const [tipo, motivo] of eventos) {

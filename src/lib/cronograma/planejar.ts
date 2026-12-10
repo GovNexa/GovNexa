@@ -189,7 +189,9 @@ export function planejar(estado: EstadoCronograma, op: OperacaoCronograma, ctx: 
   }
   const mudados = CAMPOS_TAREFA.filter((c) => depois[c] !== antes[c]);
   if (mudados.length === 0) return falha('sem_mudanca', 'Nada mudou.');
-  if (antes.inicio_real && !depois.inicio_real) return falha('invalido', 'O início real já registrado precisa de uma data.');
+  const semInicio = !!antes.inicio_real && !depois.inicio_real;
+  if (semInicio && !ctx.podeReabrir) return falha('proibido', 'Seu perfil não permite apagar o início real.');
+  if (semInicio && !op.motivo) return falha('invalido', 'Informe o motivo para apagar o início real.');
   const reaberta = !!antes.fim_real && !depois.fim_real;
   if (reaberta && !ctx.podeReabrir) return falha('proibido', 'Seu perfil não permite reabrir tarefas.');
   if (reaberta && !op.motivo) return falha('invalido', 'Informe o motivo da reabertura.');
@@ -207,5 +209,5 @@ export function planejar(estado: EstadoCronograma, op: OperacaoCronograma, ctx: 
   }
   let descricao = `Cronograma ${T}: tarefa «${atual.nome}» alterada · ${mudados.map((c) => `${ROTULO[c]}: ${valorTexto(c, antes[c])} → ${valorTexto(c, depois[c])}`).join('; ')}`;
   if (mudados.includes('fim_real')) descricao += !antes.fim_real && depois.fim_real ? ' (tarefa concluída)' : antes.fim_real && !depois.fim_real ? ' (tarefa reaberta)' : '';
-  return { ok: true, tarefa_id: atual.id, plano: { atualizar: { id: atual.id, campos }, ordens, evento: { tipo: 'tarefa_alterada', motivo: reaberta ? op.motivo ?? null : null, descricao: cortar(descricao) } } };
+  return { ok: true, tarefa_id: atual.id, plano: { atualizar: { id: atual.id, campos }, ordens, evento: { tipo: 'tarefa_alterada', motivo: reaberta || semInicio ? op.motivo ?? null : null, descricao: cortar(descricao) } } };
 }

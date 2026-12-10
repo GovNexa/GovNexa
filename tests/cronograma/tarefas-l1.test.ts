@@ -1,11 +1,13 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { gravarArea } from '../../src/lib/cronograma/areas.ts';
-import { assinatura, gravarConferencia, lerConferencia } from '../../src/lib/cronograma/conferencia.ts';
+import { assinatura, gravarConferencia, lerConferencia, MAX_TAREFAS_POR_OPERACAO } from '../../src/lib/cronograma/conferencia.ts';
 import { gravarCronograma } from '../../src/lib/cronograma/edicao.ts';
 import { lerFormularioEquipe } from '../../src/lib/cronograma/equipe-http.ts';
 import { escopoPessoas, lerEquipe } from '../../src/lib/cronograma/equipe.ts';
+import { registrarCsv } from '../../src/lib/cronograma/painel-pessoas.ts';
 import { paraCsvRecursos } from '../../src/lib/cronograma/recursos-csv.ts';
+import type { Cronograma } from '../../src/lib/cronograma/tipos.ts';
 import { comInvalidacao } from '../../src/lib/repositorio/cache.ts';
 import { repositorioD1ParaTestes } from '../../src/lib/repositorio/index.ts';
 import { criarLimitadorMemoria } from '../../src/lib/seguranca/limite.ts';
@@ -95,7 +97,8 @@ test('L1 valida usuários, restringe chefias, liga e desfaz sem apagar o histór
   assert.equal(await gravarConferencia(await equipe(gestor), form({
     acao: 'desfazer', ligacao: ligacao.id, revisoes: await assinatura(visao.tarefas),
   })), 200);
-  assert.equal((await lerConferencia(await equipe(gestor))).tarefas.length, 0);
+  // A área vinda da ligação de área vigente permanece; só a ligação de pessoa sai.
+  assert.equal((await lerConferencia(await equipe(gestor))).tarefas.length, 1);
   assert.equal(local.sqlite.prepare('SELECT desfeito_por FROM ligacao_nome WHERE id = ?').get(ligacao.id)?.desfeito_por, gestor.id);
   assert.equal(local.sqlite.prepare('SELECT count(*) AS n FROM tarefa_evento WHERE tarefa_id = ?').get(tarefa.id)?.n, 3);
 
@@ -139,7 +142,6 @@ test('L1 valida usuários, restringe chefias, liga e desfaz sem apagar o histór
   const cronograma = (await repo.obterCronograma!(c.id))!.cronograma;
   const csv = paraCsvRecursos(cronograma, { envolvidos: [], recursos: [] }, escopoPessoas(leitura, await equipe(leitura), false).permite);
   assert.match(csv, /Total/);
-  assert.doesNotMatch(csv, /pessoa-b|script/);
 });
 
 test('L1 aplica origem, autorização, formato, limite e tamanho nessa ordem', async () => {
@@ -156,4 +158,136 @@ test('L1 aplica origem, autorização, formato, limite e tamanho nessa ordem', a
   assert.equal((await ler(criar(undefined, undefined, '20000')) as { status: number }).status, 413);
   for (let i = 0; i < 29; i++) assert.ok('campos' in await ler(criar()));
   assert.equal((await ler(criar(undefined, undefined, '20000')) as { status: number }).status, 429);
+});
+
+/** Duas áreas (A chefiada por "ges"), pessoa "pa" na área A e uma obra com cronograma. */
+async function cenario(t: { after(f: () => void): void }) {
+  const local = bancoTeste();
+  const central = bancoTeste('central');
+  t.after(() => { local.sqlite.close(); central.sqlite.close(); });
+  local.sqlite.prepare("INSERT INTO prefeitura (id, nome, uf) VALUES (?, 'Teste', 'GO')").run(prefeitura);
+  for (const [id, perfil] of [['adm', 'admin'], ['ges', 'gestor'], ['edi', 'editor'], ['pa', 'leitura']] as const) {
+    central.sqlite.prepare('INSERT INTO usuario (id,email,nome,perfil,prefeitura_id,ativo) VALUES (?,?,?,?,?,1)')
+      .run(id, id + '@exemplo.invalid', id, perfil, prefeitura);
+  }
+  const env = { DB_CENTRAL: central.db, ['DB_PREFEITURA_' + prefeitura]: local.db };
+  const eq = async (u: Usuario) => (await lerEquipe(env, u))!;
+  const adm = usuario('adm', 'admin'), ges = usuario('ges', 'gestor'), edi = usuario('edi', 'editor');
+  const area = async (dados: Record<string, string>) => gravarArea(await eq(adm), form(dados));
+  for (const nome of ['A', 'B']) assert.equal(await area({ acao: 'criar', nome }), 200);
+  const areas = (await eq(adm)).areas;
+  const [a, b] = ['A', 'B'].map((n) => areas.find((x) => x.nome === n)!.id);
+  assert.equal(await area({ acao: 'membro', area: a, usuario: 'pa' }), 200);
+  assert.equal(await area({ acao: 'chefia', area: a, usuario: 'ges' }), 200);
+  const repo = comInvalidacao(repositorioD1ParaTestes(local.db, prefeitura), prefeitura);
+  const pr = await repo.criarProjeto({ nome: 'Obra', orgao: 'Unidade' }, adm.email);
+  assert.ok(pr.ok);
+  const c = await repo.criarCronograma!({ projeto_id: pr.projeto.id, titulo: 'Obra' }, { autor: adm.email, agora: relogio.agora });
+  assert.ok(c.ok);
+  const revisao = () => Number(local.sqlite.prepare('SELECT revisao FROM cronograma WHERE id = ?').get(c.id)!.revisao);
+  const gravar = (u: Usuario, dados: object) => gravarCronograma({ usuario: u, repositorio: repo, central: central.db }, c.id, { revisao: revisao(), ...dados }, relogio);
+  const incluir = async (nome: string, responsavel: string, unidade: string) => {
+    const r = await gravar(edi, { acao: 'incluir_tarefa', tarefa: { nome, fase: 'F', responsavel, unidade } });
+    assert.ok(r.ok && r.tarefa_id);
+    return r.tarefa_id;
+  };
+  const tarefa = (id: string) => local.sqlite.prepare('SELECT responsavel_usuario_id, area_id, ligacao_id, inicio_real FROM etapa_cronograma WHERE id = ?').get(id)!;
+  const eventos = (id: string) => local.sqlite.prepare('SELECT tipo FROM tarefa_evento WHERE tarefa_id = ? ORDER BY rowid').all(id).map((x) => x.tipo);
+  /** Liga (por nome) ou desfaz (por id da ligação), assinando o que o ator enxerga. */
+  const conferir = async (u: Usuario, dados: Record<string, string>) => {
+    const visao = await lerConferencia(await eq(u));
+    const alvo = dados.ligacao ? visao.tarefas.filter((x) => x.ligacao_id === dados.ligacao)
+      : visao.tarefas.filter((x) => !x.responsavel_usuario_id && (dados.tipo === 'pessoa' || !x.area_id && !x.ligacao_id));
+    return gravarConferencia(await eq(u), form({ acao: dados.ligacao ? 'desfazer' : 'ligar', ...dados, revisoes: await assinatura(alvo) }));
+  };
+  const ligacao = (tipo: string) => String(local.sqlite.prepare('SELECT id FROM ligacao_nome WHERE tipo = ? AND desfeito_em IS NULL').get(tipo)!.id);
+  return { local, central, env, eq, area, adm, ges, edi, a, b, c, repo, gravar, incluir, tarefa, eventos, conferir, ligacao };
+}
+
+test('desfazer ligação de pessoa devolve a área da ligação de área vigente; só a de área zera', async (t) => {
+  const s = await cenario(t);
+  const id = await s.incluir('T1', 'Fulano', 'Setor X');
+  assert.equal(await s.conferir(s.adm, { tipo: 'area', chave: 'setor x', alvo: s.a }), 200);
+  const daArea = s.ligacao('area');
+  assert.equal(await s.conferir(s.ges, { tipo: 'pessoa', chave: 'fulano', alvo: 'pa' }), 200);
+  assert.equal(await s.conferir(s.ges, { ligacao: s.ligacao('pessoa') }), 200);
+  assert.deepEqual({ ...s.tarefa(id) }, { responsavel_usuario_id: null, area_id: s.a, ligacao_id: daArea, inicio_real: null });
+  assert.equal((await lerConferencia(await s.eq(s.ges))).tarefas.length, 1);
+  assert.equal(await s.conferir(s.adm, { ligacao: daArea }), 200);
+  assert.equal(s.tarefa(id).area_id, null);
+  assert.equal(s.tarefa(id).ligacao_id, null);
+  // Sem ligação de área vigente, a área atual permanece.
+  assert.equal(await s.conferir(s.adm, { tipo: 'pessoa', chave: 'fulano', alvo: 'pa' }), 200);
+  assert.equal(await s.conferir(s.adm, { ligacao: s.ligacao('pessoa') }), 200);
+  assert.equal(s.tarefa(id).area_id, s.a);
+  assert.equal(s.tarefa(id).ligacao_id, null);
+});
+
+test('corrigir o início real não gera evento; apagar exige gestor ou admin com motivo', async (t) => {
+  const s = await cenario(t);
+  const id = await s.incluir('T1', 'Fulano', 'Setor X');
+  const editar = (u: Usuario, inicio_real: string | null, motivo?: string) =>
+    s.gravar(u, { acao: 'editar_tarefa', tarefa_id: id, campos: { inicio_real }, motivo });
+  for (const dia of ['2026-12-01', '2026-12-02', '2026-12-03']) assert.ok((await editar(s.edi, dia)).ok);
+  assert.deepEqual(s.eventos(id), ['iniciada']);
+  const editor = await editar(s.edi, null, 'Erro');
+  assert.ok(!editor.ok && editor.status === 403);
+  const semMotivo = await editar(s.ges, null);
+  assert.ok(!semMotivo.ok && semMotivo.status === 400);
+  assert.ok((await editar(s.ges, null, 'Lançado por engano')).ok);
+  assert.equal(s.tarefa(id).inicio_real, null);
+  assert.equal(s.local.sqlite.prepare("SELECT motivo FROM evento_projeto WHERE tipo = 'tarefa_alterada' ORDER BY rowid DESC").get()?.motivo, 'Lançado por engano');
+  assert.ok((await editar(s.edi, '2026-12-04')).ok);
+  assert.deepEqual(s.eventos(id), ['iniciada', 'iniciada']);
+});
+
+test('CSV por pessoa: limite estourado não registra evento', async (t) => {
+  const s = await cenario(t);
+  const limite = criarLimitadorMemoria({ limite: 2 });
+  const equipe = await s.eq(s.ges);
+  const pedir = () => registrarCsv(equipe, {}, limite, s.ges.email);
+  assert.deepEqual([await pedir(), await pedir(), await pedir()], [true, true, false]);
+  assert.equal(s.local.sqlite.prepare("SELECT count(*) AS n FROM evento_sistema WHERE tipo = 'csv_pessoas_gerado'").get()?.n, 2);
+});
+
+test('ligar e desfazer em partes de no máximo 100 tarefas', async (t) => {
+  const s = await cenario(t);
+  const total = MAX_TAREFAS_POR_OPERACAO * 2 + 5;
+  for (let i = 0; i < total; i++) await s.incluir('T' + i, 'Fulano', 'Setor X');
+  const contar = () => Number(s.local.sqlite.prepare('SELECT count(*) AS n FROM etapa_cronograma WHERE ligacao_id IS NOT NULL').get()!.n);
+  for (const esperado of [100, 200, total]) {
+    assert.equal(await s.conferir(s.adm, { tipo: 'pessoa', chave: 'fulano', alvo: 'pa' }), 200);
+    assert.equal(contar(), esperado);
+  }
+  const id = s.ligacao('pessoa');
+  for (const esperado of [total - 100, total - 200, 0]) {
+    assert.equal(await s.conferir(s.ges, { ligacao: id }), 200);
+    assert.equal(contar(), esperado);
+    assert.equal(!!s.local.sqlite.prepare('SELECT desfeito_em FROM ligacao_nome WHERE id = ?').get(id)?.desfeito_em, esperado === 0);
+  }
+});
+
+test('CSV de recursos: sem ver_painel_pessoas saem todas as linhas, só com o Responsável em branco', async (t) => {
+  const s = await cenario(t);
+  await s.incluir('Primeira', 'Pessoa Secreta', 'Setor Secreto');
+  await s.incluir('Segunda', 'Outra Secreta', 'Setor Secreto');
+  const id = (await s.repo.obterCronograma!(s.c.id))!.cronograma.fases[0].etapas[0].id!;
+  assert.ok((await s.gravar(s.edi, { acao: 'incluir_envolvido', tarefa_id: id, envolvido: { nome: 'Envolvido Teste' } })).ok);
+  const cronograma: Cronograma = (await s.repo.obterCronograma!(s.c.id))!.cronograma;
+  const itens = await s.repo.listarItensCronograma!(s.c.id);
+  const leitura = usuario('pa', 'leitura');
+  const csv = paraCsvRecursos(cronograma, itens, escopoPessoas(leitura, await s.eq(leitura), false).permite);
+  const completo = paraCsvRecursos(cronograma, itens);
+  assert.equal(csv.split('\r\n').length, completo.split('\r\n').length);
+  assert.match(csv, /"Primeira";"";"Envolvido"/);
+  assert.doesNotMatch(csv, /Secret/);
+});
+
+test('encerrar vínculo que falha no lote responde 409', async (t) => {
+  const s = await cenario(t);
+  const vinculo = String(s.local.sqlite.prepare("SELECT id FROM membro_area WHERE usuario_id = 'pa'").get()!.id);
+  const equipe = await s.eq(s.adm);
+  // Simula o CHECK (ate >= desde) recusando o encerramento.
+  const db = { ...equipe.db, batch: async () => { throw new Error('CHECK constraint failed: julianday(ate) >= julianday(desde)'); } };
+  assert.equal(await gravarArea({ ...equipe, db }, form({ acao: 'encerrar_membro', vinculo })), 409);
 });
