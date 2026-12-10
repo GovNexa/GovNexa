@@ -4,7 +4,7 @@ import type { Usuario } from '../usuarios/tipos.ts';
 import { LIMITE_CORPO_CRONOGRAMA } from './edicao.ts';
 
 export async function lerFormularioEquipe(
-  request: Request, usuario: Usuario, autorizar: () => Promise<boolean>, limitador: Limitador,
+  request: Request, usuario: Usuario, autorizar: () => Promise<boolean>, limitador: Limitador, maximo = LIMITE_CORPO_CRONOGRAMA,
 ): Promise<{ campos: URLSearchParams } | { status: number; erro: string }> {
   if (!mesmaOrigem(request) || !(await autorizar())) return { status: 403, erro: 'Sem permissão.' };
   if (!/^application\/x-www-form-urlencoded\s*(;|$)/i.test(request.headers.get('content-type') ?? '')) {
@@ -14,10 +14,10 @@ export async function lerFormularioEquipe(
     return { status: 429, erro: 'Muitas ações em pouco tempo. Tente de novo em um minuto.' };
   }
   const tamanho = request.headers.get('content-length');
-  if (!tamanho || !/^\d+$/.test(tamanho) || Number(tamanho) > LIMITE_CORPO_CRONOGRAMA) {
+  if (!tamanho || !/^\d+$/.test(tamanho) || Number(tamanho) > maximo) {
     return { status: 413, erro: 'Pedido grande demais.' };
   }
   const corpo = await request.text();
-  if (new TextEncoder().encode(corpo).byteLength > LIMITE_CORPO_CRONOGRAMA) return { status: 413, erro: 'Pedido grande demais.' };
+  if (new TextEncoder().encode(corpo).byteLength > maximo) return { status: 413, erro: 'Pedido grande demais.' };
   return { campos: new URLSearchParams(corpo) };
 }

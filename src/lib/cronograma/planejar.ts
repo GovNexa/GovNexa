@@ -44,7 +44,7 @@ const falha = (codigo: 'invalido' | 'inexistente' | 'sem_mudanca' | 'proibido', 
  * campo alterado afeta; dado antigo inválido que não foi tocado não impede, por exemplo, mudar só o nome (Delta 1, item 7).
  * Se uma relação afetada esbarra em dado antigo já inválido, a mensagem diz qual campo antigo corrigir.
  */
-function validarTarefa(t: DadosTarefa, hoje: string, antes?: DadosTarefa, mudados?: readonly CampoTarefa[]): string | null {
+export function validarTarefa(t: DadosTarefa, hoje: string, antes?: DadosTarefa, mudados?: readonly CampoTarefa[]): string | null {
   const m = (c: CampoTarefa): boolean => !mudados || mudados.includes(c);
   const relacao = (ini: 'inicio_previsto' | 'inicio_real', fim: 'fim_previsto' | 'fim_real', rotulo: string, padrao: string): string | null => {
     if (!(m(ini) || m(fim)) || !t[ini] || !t[fim] || t[fim]! >= t[ini]!) return null;

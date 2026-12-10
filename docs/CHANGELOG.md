@@ -8,7 +8,22 @@
 - O gestor com chefia continua vendo as próprias tarefas de outras áreas. A lista aberta mostra a soma dos recursos das tarefas listadas, e o Histórico do CSV não grava nome em texto livre.
 - Continuam no painel, ao lado dos indicadores novos, o tempo na mão com a duração prevista, os alertas Atenção (passou da duração) e Urgente (passou do dobro), o filtro «Só com alerta», os totais Em andamento, A iniciar, Dias em mãos e a tarefa mais antiga, também no CSV. Tempo e situação de cada tarefa só aparecem para quem pode ver a pessoa; as áreas saem em ordem alfabética.
 
+## Tarefas por pessoa, lote L5: avisos por e-mail simulados (10/12/2026)
+- **Nenhum e-mail é enviado.** Tarefa nova, troca de responsável e mudança de macroetapa gravam o aviso como "simulado" (um por pessoa, alvo e dia). A falha do aviso não desfaz a ação.
+- Tela **Avisos por e-mail** (só administrador, `/plataforma/avisos/`): mostra o que seria enviado e tem o botão "Gerar resumo de hoje" (atrasadas e prazo em até 3 dias, um por pessoa por dia). Aviso de pessoa inativa ou de tarefa que já não é dela vira "descartado".
+- Tetos: 10 avisos imediatos por pessoa por dia (o excesso vai para o resumo), 50 destinatários por mudança de etapa e 500 avisos por prefeitura por dia. Linhas com mais de 90 dias são apagadas.
+- A ligação de nomes antigos (conferência) não gera aviso.
+- Revisão: só os avisos do dia são conferidos e podem virar "descartado"; os antigos aparecem só com tipo, pessoa e data. A 2ª mudança de etapa da mesma obra no dia não gera aviso. A tela avisa quando o teto diário da prefeitura é atingido, e o corte por teto é registrado só como contagem. O assunto perde as marcas de direção de texto. O expurgo roda só no resumo e na tela.
+- **Não mudou:** banco (sem migração nova), `wrangler.jsonc`, cron, e-mail do login e publicação.
+
+## Tarefas por pessoa, lote L4: modelos de cronograma (10/12/2026)
+- Tela **Modelos de cronograma** (só administrador): modelos por tipo de obra, com uma tarefa por linha (Fase; Nome; Dias; Área). Editar cria uma versão nova e desativa a anterior, porque a migração 0013 não permite apagar linhas.
+- **Novo cronograma** aceita um modelo do tipo da obra e a data de início. Até 200 tarefas são gravadas no mesmo lote do cronograma, em sequência e em dias corridos, com a área padrão. O modelo é lido no servidor, pela prefeitura da sessão. Sem modelo, nada muda.
+- Revisão: limite de 2000 versões de modelo por prefeitura e de 100 ativos, conferidos no próprio comando; só a versão desativada mais recente aparece e pode ser reativada; datas até 31/12/2100; nome de área não aceita ";" nem tabulação.
+- **Não mudou:** banco (sem migração nova), login e configuração de publicação.
+
 ## Tarefas por pessoa, lote L2 (10/12/2026)
+- Revisão de segurança: comprovante repetido responde 409; tarefa sem prazo aparece em "Próximas"; teto de 300 comprovantes ativos por pessoa.
 - **Minhas tarefas** reúne atrasos, prazos desta semana e os próximos 30 dias em horário de Brasília. A semana vai de segunda a domingo e inclui as tarefas concluídas na própria semana. Reaberturas mais antigas seguem pelo editor do cronograma.
 - Iniciar, concluir e reabrir conferem posse e revisão no lote. A conclusão sem início grava as duas datas e registra um evento de conclusão. Comentários ficam no detalhe da tarefa, e o Histórico guarda a indicação e o identificador do registro.
 - Comprovantes compartilham com documentos o limite de 30 envios por hora. Adotado o teto de 30 comprovantes ativos por pessoa em toda a prefeitura. O Histórico registra envio e remoção com o identificador, e o arquivo removido fica indisponível para download.

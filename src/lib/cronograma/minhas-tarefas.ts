@@ -10,7 +10,7 @@ interface LinhaTarefa {
 interface Comentario { tarefa_id: string; texto: string; em: string }
 interface Anexo { tarefa_id: string; id: string; nome_original: string; enviado_por_usuario_id: string }
 type Tarefa = LinhaTarefa & { comentarios: Comentario[]; anexos: (Anexo & { removivel: boolean })[] };
-const GRUPOS = ['Atrasadas', 'Desta semana', 'Próximas (até 30 dias)'] as const;
+const GRUPOS = ['Atrasadas', 'Desta semana', 'Próximas (até 30 dias) e sem prazo'] as const;
 
 export async function minhasTarefas(equipe: Equipe | null, usuario: Usuario, hoje: string, filtro: string | null) {
   const grupos = GRUPOS.map((titulo) => ({ titulo, tarefas: [] as Tarefa[] }));
@@ -30,7 +30,7 @@ export async function minhasTarefas(equipe: Equipe | null, usuario: Usuario, hoj
     JOIN projeto p ON p.prefeitura_id = c.prefeitura_id AND p.id = c.projeto_id
     WHERE t.prefeitura_id = ? AND t.removida_em IS NULL AND c.editado_na_tela = 1
       AND (? IS NULL OR t.responsavel_usuario_id = ?)
-      AND ((t.fim_real IS NULL AND t.fim_previsto <= ?) OR t.fim_real BETWEEN ? AND ?)
+      AND ((t.fim_real IS NULL AND (t.fim_previsto IS NULL OR t.fim_previsto <= ?)) OR t.fim_real BETWEEN ? AND ?)
     ORDER BY coalesce(t.fim_real, t.fim_previsto), c.id, t.ordem
   `).bind(prefeitura, pessoa, pessoa, horizonte, segunda, hoje).all();
   const visiveis = (resultado.results as LinhaTarefa[]).filter((t) =>
@@ -46,7 +46,7 @@ export async function minhasTarefas(equipe: Equipe | null, usuario: Usuario, hoj
   for (const t of visiveis) {
     if (escopo.porPessoa && filtro && t.responsavel_usuario_id !== filtro) continue;
     const tarefa: Tarefa = { ...t, comentarios: [], anexos: [] };
-    const grupo = t.fim_real ? 1 : t.fim_previsto! < hoje ? 0 : t.fim_previsto! <= domingo ? 1 : 2;
+    const grupo = t.fim_real ? 1 : !t.fim_previsto ? 2 : t.fim_previsto < hoje ? 0 : t.fim_previsto <= domingo ? 1 : 2;
     grupos[grupo].tarefas.push(tarefa);
     porId.set(t.id, tarefa);
   }

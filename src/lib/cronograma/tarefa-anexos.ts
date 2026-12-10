@@ -7,7 +7,7 @@ import {
   buscarTarefa, CONDICAO_POSSE, ehIdTarefa, falhaTarefa, historicoTarefa, posseTarefa, sumiuTarefa, type ContextoTarefa,
 } from './tarefa-acoes.ts';
 
-const LIMITE_ATIVOS_POR_PESSOA = 30;
+const LIMITE_ATIVOS_POR_PESSOA = 300;
 const limiteEnvios = () => falhaTarefa(429, 'Limite de envios por hora ou de comprovantes ativos atingido.');
 const erroRegistro = () => falhaTarefa(503, 'Não foi possível registrar o comprovante. Tente de novo.');
 const semArmazenamento = () => falhaTarefa(503, 'Armazenamento de comprovantes indisponível.');
@@ -66,7 +66,7 @@ export async function enviarAnexoTarefa(c: ContextoTarefa, bucket: BucketR2 | un
     }
   } catch (erro) {
     await limpar();
-    if (/limite (?:total )?de anexos|UNIQUE constraint failed: tarefa_anexo/i.test(String(erro))) {
+    if (/limite (?:total )?de anexos|Anexo já existe|UNIQUE constraint failed: tarefa_anexo/i.test(String(erro))) {
       return falhaTarefa(409, 'Comprovante repetido ou limite da tarefa atingido.');
     }
     return erroRegistro();

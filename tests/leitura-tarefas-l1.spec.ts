@@ -11,7 +11,7 @@ test('Leitura vê totais sem pessoas e não acessa a administração de áreas',
   const parado = await page.goto('/plataforma/projetos-parado/');
   expect(parado?.status()).toBe(200);
   await expect(page.getByRole('heading', { name: 'Por responsável' })).toHaveCount(0);
-  for (const rota of ['/plataforma/areas/', '/plataforma/gestao-responsaveis/conferencia/']) {
+  for (const rota of ['/plataforma/areas/', '/plataforma/gestao-responsaveis/conferencia/', '/plataforma/avisos/']) {
     expect((await page.goto(rota))?.status()).toBe(403);
     await expect(page.getByText('Sem permissão.')).toBeVisible();
   }

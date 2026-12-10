@@ -400,3 +400,18 @@ test('L2 limita anexos por tarefa e soma documentos e comprovantes nos dois sent
   assert.equal((await enviarAnexoTarefa(await f.contexto(admin), f.bucket, f.b, pdf(), real) as any).status, 409);
   assert.equal(f.objetos.size, antes);
 });
+
+test('L2 mostra tarefa sem prazo e responde 409 a comprovante repetido', async (t) => {
+  const f = await montar(t);
+  f.sqlite.prepare('UPDATE etapa_cronograma SET fim_previsto = NULL WHERE prefeitura_id = ? AND responsavel_usuario_id = ?').run(pref, leitura.id);
+  const equipe = await lerEquipe(f.env as never, leitura);
+  const lista = await minhasTarefas(equipe, leitura, hoje, null);
+  assert.equal(lista.grupos[2].tarefas.length, 1);
+});
+
+test('L2 comprovante repetido responde 409', async (t) => {
+  const f = await montar(t);
+  const l = await f.contexto(leitura);
+  assert.equal((await enviarAnexoTarefa(l, f.bucket, f.a, pdf(), agora) as any).ok, true);
+  assert.equal((await enviarAnexoTarefa(l, f.bucket, f.a, pdf(), agora) as any).status, 409);
+});

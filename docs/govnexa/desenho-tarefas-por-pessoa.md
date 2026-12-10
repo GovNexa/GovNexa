@@ -132,6 +132,11 @@ Para depois (fora deste desenho):
   - O conteúdo é mínimo: nome da tarefa, obra e prazo. Sem valores.
 - **Conferido na hora do envio:** usuário ativo e da mesma prefeitura; tarefa aberta, ativa e com o mesmo responsável. Senão o aviso vira `descartado`.
 - Link absoluto montado com `ORIGEM_PUBLICA`, nunca com o Host do pedido. Gancho de macroetapa só para cronograma com `projeto_id`. Tetos de destinatários por mudança e de e-mails por prefeitura por dia.
+- **Decisões da fase A (L5, 10/12/2026):**
+  - Há um aviso por pessoa, alvo e dia: a **2ª mudança de etapa da mesma obra no mesmo dia não gera aviso**.
+  - **Ligar um nome na conferência não gera aviso**, porque não é tarefa nova nem troca de responsável.
+  - Tetos: 10 avisos imediatos por pessoa por dia (o excesso entra no resumo), 50 destinatários por mudança e 500 avisos por prefeitura por dia. O corte é registrado só como contagem.
+  - A conferência da hora do envio vale para os avisos do dia; os de dias anteriores aparecem só com tipo, pessoa e data.
 - **Fase B (exige autorização expressa do dono)**, mudança exata no `wrangler.jsonc`:
   - acrescentar `"triggers": { "crons": ["0 10 * * 1-5"] }`, que é 7h de Brasília em dias úteis;
   - acrescentar em `vars`: `"AVISOS_EMAIL_MODO": "simulado"`. Trocar para `"real"` é um segundo passo, também autorizado.
