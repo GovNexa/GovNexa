@@ -143,6 +143,7 @@ Situação por fase do produto:
 
 ### Entregas recentes
 
+- 10/12/2026: **L3, Responsáveis**. Indicadores por pessoa, área e obra, detalhamento de tarefas e recursos e CSV auditado conforme o perfil.
 - 10/12/2026: **L2, Minhas tarefas**. Prazos, início, conclusão, reabertura com motivo, comentários e comprovantes na plataforma.
 - 10/12/2026: **L0, tarefas por pessoa** (nesta branch): migração 0013 com proteção contra sobrescrita, regras para avisos e testes locais de compatibilidade com a carga.
 - 23/11/2026: **E20, envolvidos e recursos de cada tarefa** (publicada em 25/11/2026; migração 0012 do banco da prefeitura): a aba "Envolvidos e recursos" do cronograma mostra, por tarefa, quem participa além do responsável (nome e/ou área, com papel) e os recursos usados (humano, material ou equipamento e financeiro, com quantidade, valores estimado e utilizado e data de uso). Criar, editar e remover na tela, com Histórico; o perfil Leitura só vê. Resumo por tipo e total, filtro, impressão, CSV e resumo na aba Cronograma da ficha. Pedido do áudio 31 e resposta do dono de 23/11/2026. Fase 2 sobe para 96%.

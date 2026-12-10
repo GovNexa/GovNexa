@@ -4,6 +4,8 @@ import { contextoTarefa, gravarAcaoTarefa, type ContextoTarefa } from '../../src
 import { baixarAnexoTarefa, enviarAnexoTarefa, removerAnexoTarefa } from '../../src/lib/cronograma/tarefa-anexos.ts';
 import { atenderAcaoTarefa, atenderAnexoTarefa } from '../../src/lib/cronograma/tarefa-http.ts';
 import { minhasTarefas } from '../../src/lib/cronograma/minhas-tarefas.ts';
+import { csvPainelChefia } from '../../src/lib/cronograma/painel-chefia.ts';
+import { painelDoPedido, registrarCsv } from '../../src/lib/cronograma/painel-pessoas.ts';
 import { lerEquipe } from '../../src/lib/cronograma/equipe.ts';
 import { gravarCronograma } from '../../src/lib/cronograma/edicao.ts';
 import { LIMITE_BYTES } from '../../src/lib/documentos/regras.ts';
@@ -75,6 +77,143 @@ async function montar(t: TestContext) {
   };
   return { db, sqlite, central, env, contexto, projeto, cronograma: c.id, a, b, bucket, objetos, repo };
 }
+
+test('L3 calcula prazos e dias pelo histórico e aplica o mesmo escopo à tela e ao CSV', async (t) => {
+  const f = await montar(t);
+  const painel = async (u: Usuario, filtros = '') => {
+    const r = await painelDoPedido(f.env, u, f.repo, hoje, new URLSearchParams(filtros));
+    assert.ok(r);
+    return r.painel;
+  };
+  f.sqlite.prepare(`INSERT INTO chefia_area (prefeitura_id,id,usuario_id,area_id,desde,definido_por)
+    VALUES (?, 'chefia-teste', ?, 'a', ?, ?)`).run(pref, gestor.id, agora.toISOString(), admin.id);
+  assert.ok((await gravarAcaoTarefa(await f.contexto(leitura), {
+    acao: 'concluir', revisao: 2, tarefa_id: f.a, data: hoje,
+  }, agora)).ok);
+  f.sqlite.prepare("UPDATE etapa_cronograma SET fim_previsto = '2026-12-09' WHERE prefeitura_id = ? AND id = ?").run(pref, f.a);
+  const evento = f.sqlite.prepare(`INSERT INTO tarefa_evento
+    (prefeitura_id,id,cronograma_id,tarefa_id,tipo,texto,autor_usuario_id,em) VALUES (?,?,?,?,?,?,?,?)`);
+  evento.run(pref, 'estado-teste', f.cronograma, f.b, 'iniciada', null, editor.id, '2026-12-06T12:00:00.000Z');
+  const texto = '<script>comentário fictício</script>';
+  evento.run(pref, 'comentario-teste', f.cronograma, f.b, 'comentario', texto, editor.id, agora.toISOString());
+  f.sqlite.prepare(`INSERT INTO troca_responsavel
+    (prefeitura_id,id,cronograma_id,tarefa_id,tipo,para_unidade,desde,registrado_por,registrado_em)
+    VALUES (?,'troca-teste',?,?,'troca','Área B','2026-12-07',?,'2026-12-08T01:00:00.000Z')`)
+    .run(pref, f.cronograma, f.b, admin.id);
+  const recurso = f.sqlite.prepare(`INSERT INTO tarefa_recurso
+    (prefeitura_id,id,cronograma_id,tarefa_id,tipo,descricao,valor_estimado_centavos,valor_utilizado_centavos,criado_por,criado_em)
+    VALUES (?,?,?,?,'financeiro','Teste',?,?,?,?)`);
+  for (const [id, estimado, utilizado] of [
+    ['R-00000000-0000-4000-8000-000000000000', 1234, 800],
+    ['R-00000000-0000-4000-8000-000000000001', 6, 4],
+    ['R-00000000-0000-4000-8000-000000000002', 900, 900],
+  ] as const) recurso.run(pref, id, f.cronograma, f.b, estimado, utilizado, admin.id, agora.toISOString());
+  f.sqlite.prepare(`UPDATE tarefa_recurso SET removido_em = ?, removido_por = ?
+    WHERE prefeitura_id = ? AND id = 'R-00000000-0000-4000-8000-000000000002'`).run(agora.toISOString(), admin.id, pref);
+
+  const doAdmin = await painel(admin, 'metrica=atrasadas');
+  assert.equal(doAdmin.areas[0].totais.noPrazo, 1);
+  assert.deepEqual(doAdmin.areas[1].totais, { abertas: 1, atrasadas: 1, noPrazo: 0, foraDoPrazo: 0, semRegistro: 0, dias: 3 });
+  assert.equal(doAdmin.lista[0].comentario, texto);
+  assert.equal(doAdmin.lista[0].estimado, 1240);
+  assert.equal(doAdmin.lista[0].utilizado, 804);
+  assert.match(csvPainelChefia(doAdmin), /"12,40";"8,04"/);
+  assert.deepEqual((await painel(gestor)).areas.map((a) => a.nome), ['Área A']);
+  assert.equal((await painel(gestor, 'pessoa=id:editor-teste')).lista.length, 0);
+
+  const daLeitura = await painel(leitura, 'pessoa=id:editor-teste&metrica=atrasadas');
+  assert.equal(daLeitura.filtros.pessoa, null);
+  assert.equal(daLeitura.areas.length, 2);
+  assert.equal(daLeitura.lista[0].pessoa, null);
+  assert.equal(daLeitura.lista[0].comentario, null);
+  assert.doesNotMatch(csvPainelChefia(daLeitura), /editor-teste|script/);
+  assert.deepEqual((await painel(leitura, 'propria=1')).lista.map((i) => i.id), [f.a]);
+  assert.deepEqual((await painel(editor, 'propria=1')).lista.map((i) => i.id), [f.b]);
+  assert.equal((await painel(externo)).areas.length, 0);
+
+  f.sqlite.prepare("UPDATE etapa_cronograma SET inicio_real = ?, fim_real = ? WHERE prefeitura_id = ? AND id = ?")
+    .run(hoje, hoje, pref, f.b);
+  assert.equal((await painel(admin, 'metrica=semRegistro')).lista[0].id, f.b);
+  f.sqlite.prepare(`INSERT INTO tarefa_evento
+    (prefeitura_id,id,cronograma_id,tarefa_id,tipo,fim_previsto_no_momento,autor_usuario_id,em)
+    VALUES (?,'conclusao-teste',?,?,'concluida','2026-12-09',?,?)`).run(pref, f.cronograma, f.b, editor.id, agora.toISOString());
+  f.central.sqlite.prepare("UPDATE usuario SET ativo = 0 WHERE id = ?").run(editor.id);
+  const inativo = await painel(admin, 'metrica=foraDoPrazo');
+  assert.equal(inativo.lista[0].pessoa?.nome, 'Responsável inativo');
+  assert.equal(inativo.lista[0].id, f.b);
+  assert.equal(await painelDoPedido(f.env, editor, f.repo, hoje, new URLSearchParams()), null);
+
+  const equipe = await lerEquipe(f.env, leitura);
+  assert.ok(await registrarCsv(equipe, daLeitura.filtros, criarLimitadorMemoria(), leitura.email));
+  const auditado = f.sqlite.prepare("SELECT autor,descricao FROM evento_sistema WHERE tipo = 'csv_pessoas_gerado'").get();
+  assert.equal(auditado?.autor, leitura.id);
+  assert.doesNotMatch(String(auditado?.descricao), /editor-teste|script/);
+  const exemplo = await painelDoPedido({}, admin, { ...f.repo, podeGravar: false }, hoje, new URLSearchParams());
+  assert.ok(exemplo?.painel.areas.length);
+});
+
+test('L3 abuso: gestor sem chefia ou com duas áreas, outra prefeitura, filtros forjados e CSV', async (t) => {
+  const f = await montar(t);
+  const painel = async (u: Usuario, filtros = '') => {
+    const r = await painelDoPedido(f.env, u, f.repo, hoje, new URLSearchParams(filtros));
+    assert.ok(r);
+    return r.painel;
+  };
+  const ids = async (u: Usuario, filtros = '') => (await painel(u, filtros)).lista.map((i) => i.id).sort();
+  // Tarefa C: do próprio gestor, que é membro da Área B.
+  f.sqlite.prepare("INSERT INTO membro_area(prefeitura_id,id,usuario_id,area_id,desde,definido_por) VALUES (?,'m-gestor',?,'b',?,?)")
+    .run(pref, gestor.id, agora.toISOString(), admin.id);
+  const revisao = Number(f.sqlite.prepare('SELECT revisao FROM cronograma WHERE id = ?').get(f.cronograma)?.revisao);
+  const r = await gravarCronograma({ usuario: admin, repositorio: f.repo, central: f.central.db }, f.cronograma, {
+    acao: 'incluir_tarefa', revisao, para_usuario_id: gestor.id, tarefa: { nome: '=HYPERLINK("x")', fase: 'Fase teste', fim_previsto: hoje },
+  }, { agora: agora.toISOString(), hoje });
+  assert.ok(r.ok && r.tarefa_id, JSON.stringify(r));
+  const c = r.tarefa_id;
+
+  // Gestor sem chefia: só as próprias, e ?pessoa= forjado é ignorado.
+  const sem = await painel(gestor, 'pessoa=id:editor-teste&metrica=abertas');
+  assert.equal(sem.porPessoa, false);
+  assert.equal(sem.filtros.pessoa, null);
+  assert.deepEqual(sem.lista.map((i) => i.id), [c]);
+  assert.deepEqual(await ids(gestor, 'propria=1'), [c]);
+  assert.doesNotMatch(csvPainelChefia(sem), /editor-teste|leitura-teste/);
+
+  // Chefia só da Área A: a área chefiada e as próprias, nunca a tarefa alheia da Área B.
+  const chefiar = f.sqlite.prepare('INSERT INTO chefia_area (prefeitura_id,id,usuario_id,area_id,desde,definido_por) VALUES (?,?,?,?,?,?)');
+  chefiar.run(pref, 'chefia-a', gestor.id, 'a', agora.toISOString(), admin.id);
+  assert.deepEqual(await ids(gestor), [f.a, c].sort());
+  assert.deepEqual(await ids(gestor, 'pessoa=id:gestor-teste'), [c]);
+  assert.deepEqual(await ids(gestor, 'pessoa=id:editor-teste'), []);
+  assert.deepEqual(await ids(gestor, 'obra=P-forjada&metrica=abertas'), []);
+  assert.equal((await painel(gestor, 'area=forjada')).filtroInvalido, true);
+  assert.deepEqual(await ids(gestor, 'area=b&metrica=abertas'), [c]);
+
+  // Duas áreas: vê as duas.
+  chefiar.run(pref, 'chefia-b', gestor.id, 'b', agora.toISOString(), admin.id);
+  assert.deepEqual(await ids(gestor), [f.a, f.b, c].sort());
+  assert.deepEqual(await ids(gestor, 'pessoa=id:editor-teste'), [f.b]);
+
+  // Pessoa de outra prefeitura no parâmetro, e usuário de outra prefeitura olhando o painel.
+  assert.deepEqual(await ids(admin, 'pessoa=id:externo-teste'), []);
+  const deFora = await painel(externo, 'pessoa=id:editor-teste&obra=' + f.projeto + '&metrica=abertas');
+  assert.equal(deFora.lista.length, 0);
+  assert.doesNotMatch(csvPainelChefia(deFora), /Tarefa fictícia|Obra fictícia/);
+
+  // Perfil do pedido forjado não amplia o acesso: vale o perfil do banco central.
+  const forjado = await painel({ ...editor, perfil: 'admin' }, 'pessoa=id:leitura-teste');
+  assert.equal(forjado.porPessoa, false);
+  assert.equal(forjado.filtros.pessoa, null);
+
+  // CSV protege fórmula; o Histórico não guarda nome em texto livre; o limite vale.
+  assert.match(csvPainelChefia(await painel(admin)), /"'=HYPERLINK\(""x""\)"/);
+  const equipe = await lerEquipe(f.env, admin);
+  const limite = criarLimitadorMemoria({ limite: 1 });
+  assert.equal(await registrarCsv(equipe, { pessoa: 'texto:fulana ficticia' }, limite, admin.email), true);
+  assert.equal(await registrarCsv(equipe, {}, limite, admin.email), false);
+  const eventos = f.sqlite.prepare("SELECT descricao FROM evento_sistema WHERE tipo = 'csv_pessoas_gerado'").all();
+  assert.equal(eventos.length, 1);
+  assert.doesNotMatch(String(eventos[0].descricao), /fulana/);
+});
 
 test('L2 protege posse, prefeitura, revisão, datas e histórico das ações', async (t) => {
   const f = await montar(t);

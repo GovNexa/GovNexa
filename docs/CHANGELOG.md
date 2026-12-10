@@ -1,5 +1,12 @@
 # Changelog
 
+## Tarefas por pessoa, lote L3 (10/12/2026)
+- **Responsáveis** mostra indicadores em ordem alfabética por pessoa, área da equipe e obra. Cada número abre a lista de tarefas com a obra e os valores estimado e utilizado dos recursos ativos.
+- A conclusão usa o prazo registrado no evento. Sem evento ou prazo gravado, entra em «Concluídas sem registro». Dias parados somam apenas tarefas abertas com mudança de estado ou troca registrada, pela data de Brasília. Comentários ficam à parte e não reiniciam a contagem.
+- O administrador vê toda a prefeitura. O gestor vê as áreas que chefia ou as próprias tarefas quando não tem chefia. Editor e Leitura veem totais e os próprios números. Listas agregadas omitem nomes e comentários de terceiros para esses perfis. Responsáveis inativos aparecem sob um rótulo comum. A área da tarefa aberta segue o vínculo vigente, e a concluída usa a área gravada.
+- O CSV segue os mesmos filtros e registra a geração no Histórico com limite. O filtro «Só atrasadas» usa o prazo atual das tarefas abertas. Sem D1, o painel usa os dados fictícios de exemplo.
+- O gestor com chefia continua vendo as próprias tarefas de outras áreas. A lista aberta mostra a soma dos recursos das tarefas listadas, e o Histórico do CSV não grava nome em texto livre.
+
 ## Tarefas por pessoa, lote L2 (10/12/2026)
 - **Minhas tarefas** reúne atrasos, prazos desta semana e os próximos 30 dias em horário de Brasília. A semana vai de segunda a domingo e inclui as tarefas concluídas na própria semana. Reaberturas mais antigas seguem pelo editor do cronograma.
 - Iniciar, concluir e reabrir conferem posse e revisão no lote. A conclusão sem início grava as duas datas e registra um evento de conclusão. Comentários ficam no detalhe da tarefa, e o Histórico guarda a indicação e o identificador do registro.

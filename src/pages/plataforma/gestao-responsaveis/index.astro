@@ -1,163 +1,155 @@
 ---
-// Painel Responsáveis (E13, áudio 31): com quem está cada tarefa aberta dos cronogramas e há quantos dias. Só leitura; impressão e CSV.
 import Platform from '../../../layouts/Platform.astro';
-import '../../../styles/inconsistencias.css';
-import '../../../styles/responsaveis.css';
 import { env } from 'cloudflare:workers';
 import { painelDoPedido } from '../../../lib/cronograma/painel-pessoas.ts';
+import { METRICAS, metricas, situacaoChefia, urlPainelChefia } from '../../../lib/cronograma/painel-chefia.ts';
+import { reaisDeCentavos } from '../../../lib/cronograma/recursos.ts';
 import { aquiDe, comVolta } from '../../../lib/navegacao/volta.ts';
 import { ROTA_RESPONSAVEIS, urlCronograma } from '../../../lib/cronograma/navegacao.ts';
-import { ROTULO_SEM_AREA, ROTULO_SEM_PESSOA, SEM, situacaoDoItem, urlCsvResponsaveis, urlPainel } from '../../../lib/cronograma/painel-responsaveis.ts';
-import { chaveNome } from '../../../lib/cronograma/responsaveis.ts';
-import { dataBr, hojeEmBrasilia } from '../../../lib/datas.ts';
-import { municipioAtivo } from '../../../lib/municipio-ativo.ts';
+import { hrefFicha } from '../../../lib/carteira/ficha.ts';
+import { dataBr, dataHoraBr, hojeEmBrasilia } from '../../../lib/datas.ts';
 import { usuarioPode } from '../../../lib/usuarios/index.ts';
+import '../../../styles/inconsistencias.css';
+import '../../../styles/responsaveis.css';
 
 export const prerender = false;
-const pode = usuarioPode(Astro.locals.usuario, 'ver');
-if (!pode) Astro.response.status = 403;
+Astro.response.headers.set('Cache-Control', 'private, no-store');
 const hoje = hojeEmBrasilia();
-const dados = pode ? await painelDoPedido(env, Astro.locals.usuario, Astro.locals.repositorio, hoje, Astro.url.searchParams) : null;
+const dados = usuarioPode(Astro.locals.usuario, 'ver')
+  ? await painelDoPedido(env, Astro.locals.usuario, Astro.locals.repositorio, hoje, Astro.url.searchParams)
+  : null;
+if (!dados) Astro.response.status = 403;
 const painel = dados?.painel;
-const porPessoa = !!dados?.escopo.porPessoa;
 const podeConferir = !!dados && (dados.escopo.admin || dados.escopo.chefias.size > 0);
-const inteiro = (n: number) => n.toLocaleString('pt-BR');
-const plural = (n: number, um: string, varios: string) => `${inteiro(n)} ${n === 1 ? um : varios}`;
-const rotuloArea = (v: string | null) => (v === null ? 'todas as áreas' : v === SEM ? ROTULO_SEM_AREA : v);
-const rotuloPessoa = (v: string | null) => (v === null ? 'todas as pessoas' : v === SEM ? ROTULO_SEM_PESSOA : v);
-const escopo = painel
-  ? [`área: ${rotuloArea(painel.filtros.area)}`, ...(porPessoa ? [`pessoa: ${rotuloPessoa(painel.filtros.pessoa)}`] : []), painel.filtros.soAlerta ? 'só com alerta' : 'com e sem alerta'].join(' · ')
-  : '';
-const volta = painel ? urlPainel(painel.filtros) : ROTA_RESPONSAVEIS;
-const comAlerta = painel ? painel.lista.filter((i) => i.alerta !== null).length : 0;
-const nPessoas = painel ? new Set(painel.lista.map((i) => chaveNome(i.responsavel) || SEM)).size : 0;
-const dias = (n: number) => `${n} ${n === 1 ? 'dia' : 'dias'}`;
+const aqui = aquiDe(Astro.url);
+const numero = (n: number) => n.toLocaleString('pt-BR');
+const secoes = painel ? [
+  { eixo: 'area', titulo: 'Por área', grupos: painel.areas, marca: 'areas' },
+  { eixo: 'obra', titulo: 'Por obra', grupos: painel.obras, marca: 'obras' },
+  ...(painel.porPessoa ? [{ eixo: 'pessoa', titulo: 'Por pessoa', grupos: painel.pessoas, marca: 'pessoas' }]
+    : painel.pessoas.length ? [{ eixo: 'propria', titulo: 'Minhas tarefas', grupos: painel.pessoas, marca: 'proprias' }] : []),
+] as const : [];
 ---
 <Platform title="Responsáveis" slug="gestao-responsaveis">
-  <div class="inc" data-inc data-rp>
-    <div class="section-head"><div>
+  <div class="inc painel-chefia" data-inc data-rp>
+    <header class="section-head"><div>
       <h1>Responsáveis</h1>
-      <p class="muted">Acompanhe o andamento das obras. Atenção indica que a tarefa passou da duração prevista. Urgente indica que passou do dobro.</p>
-    </div></div>
-    {podeConferir && <p><a href={comVolta('/plataforma/gestao-responsaveis/conferencia/', aquiDe(Astro.url))}>Conferência de nomes</a></p>}
+      <p class="muted">Este painel serve para acompanhar as obras, sem avaliar pessoas.</p>
+    </div></header>
+    {!painel ? <p class="inc-aviso" role="alert" data-rp-sem-permissao>Sem permissão para ver este painel.</p> : <>
+      <p class="inc-impressao">Relatório de {dataBr(hoje)}</p>
+      {podeConferir && <p><a href={comVolta('/plataforma/gestao-responsaveis/conferencia/', aqui)}>Conferência de nomes</a></p>}
+      <form class="inc-filtros rp-sem-impressao" method="get" action={ROTA_RESPONSAVEIS} data-rp-filtros aria-label="Filtros do painel">
+        <label>Área
+          <select name="area">
+            <option value="">Todas as áreas</option>
+            {painel.opcoes.areas.map((g) => <option value={g.chave} selected={painel.filtros.area === g.chave}>{g.nome}</option>)}
+          </select>
+        </label>
+        <label>Obra
+          <select name="obra">
+            <option value="">Todas as obras</option>
+            {painel.opcoes.obras.map((g) => <option value={g.chave} selected={painel.filtros.obra === g.chave}>{g.nome}</option>)}
+          </select>
+        </label>
+        {painel.porPessoa && <label>Pessoa
+          <select name="pessoa">
+            <option value="">Todas as pessoas</option>
+            {painel.opcoes.pessoas.map((g) => <option value={g.chave} selected={painel.filtros.pessoa === g.chave}>{g.nome}</option>)}
+          </select>
+        </label>}
+        <label class="rp-alerta"><input type="checkbox" name="alerta" value="1" checked={painel.filtros.soAlerta} /> Só atrasadas</label>
+        <button class="primary" type="submit">Aplicar filtros</button>
+        <a class="inc-botao" href={ROTA_RESPONSAVEIS}>Limpar filtros</a>
+      </form>
+      <div class="inc-acoes rp-sem-impressao">
+        <button type="button" class="inc-botao" data-rp-imprimir>Imprimir</button>
+        <a class="inc-botao" href={urlPainelChefia(painel.filtros, true)} download data-rp-csv>Baixar CSV</a>
+      </div>
+      {painel.pessoaInvalida && <p role="status" data-rp-aviso-pessoa>Nenhuma tarefa para a pessoa selecionada.</p>}
+      {painel.filtroInvalido && <p role="status" data-rp-aviso-area>Nenhuma tarefa para a área ou obra informada.</p>}
+      <p>Dias parados somam os dias das tarefas abertas desde a última mudança de estado ou troca de responsável registrada.</p>
 
-    {!painel && <p class="inc-aviso" role="alert" data-rp-sem-permissao>Sem permissão para ver este painel.</p>}
-
-    {painel && (
-      <>
-        <p class="inc-impressao" data-rp-impressao>{municipioAtivo().nomeExibicao} · Relatório de {dataBr(hoje)} · {escopo}</p>
-        {painel.areaInvalida && <p class="inc-aviso" role="status" data-rp-aviso-area>A área informada no endereço não existe entre as tarefas em aberto. Mostrando todas as áreas.</p>}
-        {painel.pessoaInvalida && <p class="inc-aviso" role="status" data-rp-aviso-pessoa>A pessoa informada no endereço não existe entre as tarefas em aberto. Nenhuma tarefa para o filtro informado.</p>}
-
-        <form class="inc-filtros rp-sem-impressao" method="get" action={ROTA_RESPONSAVEIS} data-rp-filtros aria-label="Filtros do painel">
-          <label>Área
-            <select name="area">
-              <option value="">Todas as áreas</option>
-              {painel.opcoes.areas.map((o) => <option value={o} selected={painel.filtros.area === o}>{o}</option>)}
-              <option value={SEM} selected={painel.filtros.area === SEM}>{ROTULO_SEM_AREA}</option>
-            </select>
-          </label>
-          {porPessoa && <label>Pessoa
-            <select name="pessoa">
-              <option value="">Todas as pessoas</option>
-              {painel.opcoes.pessoas.map((o) => <option value={o} selected={painel.filtros.pessoa === o}>{o}</option>)}
-              <option value={SEM} selected={painel.filtros.pessoa === SEM}>{ROTULO_SEM_PESSOA}</option>
-            </select>
-          </label>}
-          <label class="rp-alerta"><input type="checkbox" name="alerta" value="1" checked={painel.filtros.soAlerta} /> Só com alerta</label>
-          <button class="primary" type="submit">Aplicar filtros</button>
-          <a class="inc-botao" href={ROTA_RESPONSAVEIS}>Limpar</a>
-        </form>
-
-        <div class="inc-acoes rp-sem-impressao">
-          <button type="button" class="inc-botao" data-rp-imprimir>Imprimir</button>
-          <a class="inc-botao" href={urlCsvResponsaveis(painel.filtros)} download data-rp-csv>Baixar CSV</a>
-        </div>
-
-        <p class="inc-resumo" role="status" data-rp-resumo>
-          {painel.todos.length === 0
-            ? 'Nenhuma tarefa em aberto nos cronogramas.'
-            : `${plural(painel.lista.length, 'tarefa', 'tarefas')} ${porPessoa ? `em mãos de ${plural(nPessoas, 'pessoa', 'pessoas')}` : 'em aberto'}; ${comAlerta} com alerta.`}
-        </p>
-
-        {porPessoa && <section class="inc-bloco rp-bloco" aria-labelledby="rp-por-pessoa">
-          <h2 id="rp-por-pessoa">Por pessoa</h2>
-          {painel.pessoas.length === 0 ? <p class="inc-vazio" data-rp-vazio-pessoa>Nenhuma tarefa nos filtros atuais.</p> : (
-            <table class="inc-tabela rp-cel" data-rp-pessoas>
-              <caption class="sr-only">Tarefas em mãos por pessoa ({escopo})</caption>
-              <thead><tr><th scope="col">Pessoa</th><th scope="col">Áreas</th><th scope="col" class="inc-num">Em andamento</th><th scope="col" class="inc-num">A iniciar</th><th scope="col" class="inc-num">Dias em mãos</th><th scope="col">Mais antiga</th><th scope="col" class="inc-num">Atenção</th><th scope="col" class="inc-num">Urgente</th></tr></thead>
-              <tbody>
-                {painel.pessoas.map((l) => (
-                  <tr data-rp-pessoa={l.chave}>
-                    <th scope="row"><a href={urlPainel({ ...painel.filtros, pessoa: l.chave === SEM ? SEM : l.nome })}>{l.nome}</a></th>
-                    <td data-rotulo="Áreas">{l.areas.length ? l.areas.join(', ') : ROTULO_SEM_AREA}</td>
-                    <td class="inc-num" data-rotulo="Em andamento">{inteiro(l.emAndamento)}</td>
-                    <td class="inc-num" data-rotulo="A iniciar">{inteiro(l.aIniciar)}</td>
-                    <td class="inc-num" data-rotulo="Dias em mãos">{inteiro(l.dias)}</td>
-                    <td data-rotulo="Mais antiga">{l.maisAntiga ? `${l.maisAntiga.tarefa} · ${dias(l.maisAntiga.dias)}` : '—'}</td>
-                    <td class="inc-num" data-rotulo="Atenção">{inteiro(l.atencao)}</td>
-                    <td class="inc-num" data-rotulo="Urgente">{inteiro(l.urgente)}</td>
-                  </tr>
+      {secoes.map(({ eixo, titulo, grupos, marca }) => (
+        <section class="inc-bloco" aria-labelledby={`rp-${marca}`} {...{ [`data-rp-${marca}`]: '' }}>
+          <h2 id={`rp-${marca}`}>{titulo}</h2>
+          {!grupos.length && <p class="inc-vazio">Nenhuma tarefa nos filtros atuais.</p>}
+          <div class="rp-grade">
+            {grupos.map((g) => <article class="card rp-grupo">
+              <h3>{g.nome}</h3>
+              <dl>
+                {metricas.map((metrica) => (
+                  <div>
+                    <dt>{METRICAS[metrica]}</dt>
+                    <dd><a
+                      href={urlPainelChefia({ ...painel.filtros, [eixo]: eixo === 'propria' ? true : g.chave, metrica }) + '#rp-lista'}
+                      aria-label={`${METRICAS[metrica]} em ${g.nome}, ${numero(g.totais[metrica])}`}>{numero(g.totais[metrica])}</a></dd>
+                  </div>
                 ))}
-              </tbody>
-            </table>
-          )}
-        </section>}
-
-        <section class="inc-bloco rp-bloco" aria-labelledby="rp-por-area">
-          <h2 id="rp-por-area">Por área</h2>
-          {painel.areas.length === 0 ? <p class="inc-vazio" data-rp-vazio-area>Nenhuma tarefa nos filtros atuais.</p> : (
-            <table class="inc-tabela rp-cel" data-rp-areas>
-              <caption class="sr-only">Tarefas em mãos por área ({escopo})</caption>
-              <thead><tr><th scope="col">Área</th><th scope="col" class="inc-num">Em andamento</th><th scope="col" class="inc-num">A iniciar</th><th scope="col" class="inc-num">Dias em mãos</th><th scope="col">Mais antiga</th><th scope="col" class="inc-num">Atenção</th><th scope="col" class="inc-num">Urgente</th></tr></thead>
-              <tbody>
-                {painel.areas.map((l) => (
-                  <tr data-rp-area={l.chave}>
-                    <th scope="row"><a href={urlPainel({ ...painel.filtros, area: l.chave === SEM ? SEM : l.nome })}>{l.nome}</a></th>
-                    <td class="inc-num" data-rotulo="Em andamento">{inteiro(l.emAndamento)}</td>
-                    <td class="inc-num" data-rotulo="A iniciar">{inteiro(l.aIniciar)}</td>
-                    <td class="inc-num" data-rotulo="Dias em mãos">{inteiro(l.dias)}</td>
-                    <td data-rotulo="Mais antiga">{l.maisAntiga ? `${l.maisAntiga.tarefa} · ${dias(l.maisAntiga.dias)}` : '—'}</td>
-                    <td class="inc-num" data-rotulo="Atenção">{inteiro(l.atencao)}</td>
-                    <td class="inc-num" data-rotulo="Urgente">{inteiro(l.urgente)}</td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          )}
+              </dl>
+            </article>)}
+          </div>
         </section>
-
-        {porPessoa && <section class="inc-bloco rp-bloco" aria-labelledby="rp-lista">
-          <h2 id="rp-lista">Tarefas em mãos</h2>
-          {painel.lista.length === 0
-            ? <p class="inc-vazio" data-rp-vazio>{painel.todos.length === 0 ? 'Nenhuma tarefa em aberto nos cronogramas.' : 'Nenhuma tarefa nos filtros atuais.'}</p>
-            : (
-              <table class="inc-tabela rp-cel" data-rp-itens>
-                <caption class="sr-only">Tarefas em mãos ({escopo})</caption>
-                <thead><tr><th scope="col">Tarefa</th><th scope="col">Cronograma</th><th scope="col">Responsável</th><th scope="col">Área</th><th scope="col">Tempo na mão</th><th scope="col">Duração prevista</th><th scope="col">Situação</th></tr></thead>
-                <tbody>
-                  {painel.lista.map((i) => (
-                    <tr data-rp-linha data-cronograma={i.cronogramaId}>
-                      <td data-rotulo="Tarefa">{i.tarefaId ? <a href={urlCronograma(i.cronogramaId, { aba: 'tarefas', volta, tarefa: i.tarefaId })}>{i.tarefa}</a> : i.tarefa}</td>
-                      <td data-rotulo="Cronograma">{i.cronograma}</td>
-                      <td data-rotulo="Responsável">{i.responsavel ?? ROTULO_SEM_PESSOA}</td>
-                      <td data-rotulo="Área">{i.unidade ?? ROTULO_SEM_AREA}</td>
-                      <td data-rotulo="Tempo na mão">{i.iniciada ? `${dias(i.diasAtual)}${i.desde ? ` (desde ${dataBr(i.desde)})` : ''}` : 'Ainda não iniciada'}</td>
-                      <td data-rotulo="Duração prevista">{i.duracao !== null ? dias(i.duracao) : '—'}</td>
-                      <td data-rotulo="Situação">{situacaoDoItem(i)}</td>
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
-            )}
-        </section>}
-      </>
-    )}
+      ))}
+      {(painel.filtros.metrica || painel.lista.length > 0 || painel.filtros.pessoa || painel.filtros.propria) && (
+        <section class="inc-bloco" aria-labelledby="rp-lista" data-rp-itens>
+          <h2 id="rp-lista">{painel.filtros.metrica ? METRICAS[painel.filtros.metrica] : 'Tarefas'}</h2>
+          {painel.filtros.metrica && <p><a href={urlPainelChefia({ ...painel.filtros, metrica: null })}>Voltar aos indicadores</a></p>}
+          {!painel.lista.length && <p class="inc-vazio">Nenhuma tarefa nos filtros atuais.</p>}
+          {painel.lista.length > 0 && <p data-rp-total>Recursos das tarefas listadas: estimado {reaisDeCentavos(painel.total.estimado)}, utilizado {reaisDeCentavos(painel.total.utilizado)}.</p>}
+          <div class="rp-grade">
+            {painel.lista.map((t) => (
+              <article class="card rp-grupo" data-rp-linha data-cronograma={t.cronogramaId}>
+                <h3>{t.id ? <a href={comVolta(urlCronograma(t.cronogramaId, { aba: 'tarefas', tarefa: t.id }), aqui)}>{t.nome}</a> : t.nome}</h3>
+                <p>{t.projetoId ? <a href={hrefFicha(t.projetoId, aqui)}>{t.obra.nome}</a> : `${t.obra.nome} · ${t.cronograma}`} · {t.area.nome}</p>
+                {t.pessoa && t.pessoa.chave !== 'propria' && <p>{t.pessoa.nome}</p>}
+                <p>{situacaoChefia(t)}{t.fimReal && ` em ${dataBr(t.fimReal)}`}{t.prazo && ` · Prazo ${dataBr(t.prazo)}`}</p>
+                <dl>
+                  <div><dt>Valor estimado</dt><dd>{reaisDeCentavos(t.estimado)}</dd></div>
+                  <div><dt>Valor utilizado</dt><dd>{reaisDeCentavos(t.utilizado)}</dd></div>
+                </dl>
+                {t.pessoa && <>
+                  {!t.fimReal && <p>Dias parados: {t.dias === null ? 'sem registro' : `${numero(t.dias)} (desde ${dataHoraBr(t.desde!)})`}</p>}
+                  <p>Último comentário: {t.comentarioEm ? dataHoraBr(t.comentarioEm) : 'sem registro'}</p>
+                  {t.comentario && <p class="rp-comentario">{t.comentario}</p>}
+                </>}
+              </article>
+            ))}
+          </div>
+        </section>
+      )}
+    </>}
   </div>
 </Platform>
 
 <script>
-document.addEventListener('astro:page-load', () => {
-  document.querySelector<HTMLButtonElement>('[data-rp-imprimir]')?.addEventListener('click', () => window.print());
-});
+  document.addEventListener('astro:page-load', () => {
+    document.querySelector<HTMLButtonElement>('[data-rp-imprimir]')?.addEventListener('click', () => window.print());
+  });
 </script>
+
+<style>
+  .painel-chefia { overflow-wrap: anywhere; }
+  .painel-chefia select { min-width: 0; max-width: 100%; }
+  .rp-grade {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 19rem), 1fr));
+    gap: .75rem;
+  }
+  .rp-grupo { min-width: 0; margin: 0; padding: .85rem; }
+  .rp-grupo h3, .rp-grupo p { margin: 0 0 .5rem; }
+  .rp-grupo dl { margin: .4rem 0; }
+  .rp-grupo dl div {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: .5rem;
+    align-items: baseline;
+    padding-block: .15rem;
+  }
+  .rp-grupo dd { margin: 0; text-align: end; font-variant-numeric: tabular-nums; }
+  .rp-grupo dd a { display: inline-block; min-inline-size: 2rem; padding-block: .15rem; }
+  .rp-comentario { white-space: pre-wrap; }
+  @media print {
+    .rp-grupo { break-inside: avoid; }
+  }
+</style>

@@ -12,7 +12,7 @@ const PESSOA_B = `Pessoa Teste B ${token}`;
 const PESSOA_C = `Pessoa Teste C ${token}`;
 const MOTIVO_XSS = '<img src=x onerror=alert(1)>';
 const semRolagem = (page: Page) => page.evaluate(() => document.documentElement.scrollWidth <= document.documentElement.clientWidth);
-const HEADER_CSV = 'Pessoa;Área;Tarefa;Fase;Cronograma;Projeto;Com a pessoa desde;Dias com a pessoa (agora);Dias com a pessoa (total na tarefa);Duração prevista (dias);Situação';
+const HEADER_CSV = 'Grupo;Área;Obra;Pessoa;Tarefa;Situação;Prazo;Fim real;Último comentário;Abertas;Atrasadas;Concluídas no prazo;Concluídas fora do prazo;Concluídas sem registro;Dias parados;Valor estimado;Valor utilizado';
 
 async function enviarFormulario(page: Page, campos: Record<string, string>) {
   const dlg = page.locator('[data-cr-dialogo]');
@@ -99,7 +99,7 @@ test('base carregada: troca o responsável, abre o painel Responsáveis e volta 
   await expect(page.locator('[data-voltar]')).toHaveText('← Voltar para Responsáveis');
   await page.locator('[data-voltar] a').click();
   await expect(page).toHaveURL(new RegExp(`/plataforma/gestao-responsaveis/\\?pessoa=${encodeURIComponent(PESSOA_C).replaceAll('%20', '(%20|\\+)')}`));
-  await expect(page.locator('select[name="pessoa"]')).toHaveValue(PESSOA_C);
+  await expect(page.locator('select[name="pessoa"] option:checked')).toHaveText(PESSOA_C);
 });
 
 test('abuso das rotas: origem alheia, formato, versão velha, corpo grande, cronograma inexistente e projeto repetido', async ({ page, request }) => {
