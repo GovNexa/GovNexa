@@ -143,6 +143,8 @@ Situação por fase do produto:
 
 ### Entregas recentes
 
+- 10/12/2026: pacote tarefas por pessoa (#86-#91) publicado em produção, com a migração 0013 aplicada; avisos por e-mail seguem simulados.
+- 10/12/2026: Qualidade dos dados sem rolagem horizontal em 1280px (endereço longo em mensagem de erro de coleta agora quebra de linha, sem esconder texto).
 - 10/12/2026: **L3, Responsáveis**. Indicadores por pessoa, área e obra, detalhamento de tarefas e recursos e CSV auditado conforme o perfil, mantendo o tempo na mão e os alertas Atenção/Urgente.
 - 10/12/2026: **L5, avisos por e-mail simulados**. Tela do administrador com o que seria enviado e o resumo do dia; nenhum e-mail é enviado.
 - 10/12/2026: **L4, modelos de cronograma**. Modelos por tipo de obra, mantidos pelo administrador, que geram as tarefas no novo cronograma.
