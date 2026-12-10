@@ -35,6 +35,9 @@ Mudanças:
 - `aviso_email`: `usuario_id`, `tipo` (nova, prazo, atrasada, macroetapa, resumo), `tarefa_id`/`projeto_id`, `chave_unica` UNIQUE (usuário+tipo+alvo+dia), `estado` (pendente, simulado, enviado, falhou, descartado), `tentativas`, datas. Guardado por no máximo 90 dias.
 - Concorrência: iniciar, concluir, reabrir, atribuir, ligar e desligar somam 1 em `cronograma.revisao` no mesmo lote (ligar/desligar somam em cada cronograma afetado), e o lote confere a revisão (padrão de `repositorio/d1.ts:373`). Comentário e anexo **não** somam.
 - Atribuir a usuário, ações da pessoa e avisos valem só para cronograma com `projeto_id` (nenhuma tarefa sem obra). As demais seguem só com texto e aparecem como "sem obra" na conferência.
+- Definições do esquema (L0): `tarefa_evento`, `tarefa_anexo` e `aviso_email` têm `id` TEXT (UUID gerado no servidor), chave `(prefeitura_id, id)`.
+- `tarefa_anexo` usa `enviado_por_usuario_id` e `removido_por_usuario_id` no lugar das colunas de e-mail de `documento`; mantém `projeto_id`, e um gatilho exige que seja igual ao `projeto_id` (não nulo) do cronograma da tarefa.
+- `aviso_email` tem `criado_em` (obrigatório) e `processado_em` (preenchido ao sair de `pendente`). Não usa remoção lógica: `DELETE` físico só é aceito para linha com `criado_em` há mais de 90 dias (gatilho).
 
 ## 3. Matriz de permissões
 Ações novas em `usuarios/index.ts`: `atualizar_propria_tarefa`, `gerir_tarefas`, `ver_painel_pessoas`, `gerir_modelos`. A regra "é minha?" é sempre `responsavel_usuario_id = sessão.usuario.id`.
