@@ -1,5 +1,11 @@
 # Changelog
 
+## Tempo por macroetapa no Painel do prefeito (10/12/2026)
+- Gestão · Painel: para cada macroetapa (00 a 05), a média das passagens concluídas, a média de quem está nela agora e quantas obras não têm registro de entrada; lista recolhida com o tempo de cada obra (etapa atual e passagens concluídas).
+- Calculado do Histórico já existente (de, para, quando). Sem registro aparece como "sem registro"; mudança sem evento (importação) não vira duração.
+- Mesma permissão e mesmo isolamento por prefeitura do Painel; nenhum dado por pessoa.
+- **Não mudou:** banco (sem migração), gravações, login e configuração.
+
 ## Manual funcional versionado (28/11/2026)
 - `docs/manual/`: capítulos 00 a 05 e 99 do manual funcional, gerados a partir do código pela skill `manual-sistema` (`.claude/skills/`), e os PDFs `manual-funcional-govnexa.pdf` e `manual-usuario.pdf` com os scripts que os constroem (Pandoc, MiKTeX e mermaid-cli).
 - `.gitignore`: os arquivos gerados no build (`pdf/.construcao*`, `pdf/diagramas`, `pdf/assets`) ficam fora do repositório. Os rascunhos por módulo, já consolidados nos capítulos, foram apagados.

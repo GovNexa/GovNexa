@@ -1,0 +1,43 @@
+---
+// Tempo por macroetapa (Painel do prefeito). Dados já carregados e isolados por prefeitura pelo middleware; nada por pessoa.
+import { carregarCarteira } from '../../lib/carteira/carga.ts';
+import { hrefFicha } from '../../lib/carteira/ficha.ts';
+import { nomeMacroetapa } from '../../lib/carteira/macroetapas.ts';
+import { dataBr } from '../../lib/datas.ts';
+import { montarTempoPorEtapa, textoDias } from '../../lib/gestao/tempo-etapa.ts';
+import { carregarHistorico } from '../../lib/log/carga.ts';
+import { aquiDe } from '../../lib/navegacao/volta.ts';
+
+const t = montarTempoPorEtapa(carregarCarteira().projetos, carregarHistorico().registros);
+const aqui = aquiDe(Astro.url);
+const obrasTexto = (n: number) => `${n} ${n === 1 ? 'obra' : 'obras'}`;
+const comRegistro = t.obras.filter((o) => o.atual || o.anteriores.length).length;
+---
+<section class="pn-bloco" aria-labelledby="pn-tempo" data-tempo>
+  <h2 id="pn-tempo">Tempo por macroetapa</h2>
+  <p class="pn-vazio">Em dias, só pelo que está registrado no Histórico. {obrasTexto(comRegistro)} de {t.obras.length} com algum registro.</p>
+  <ul class="te-etapas">
+    {t.etapas.map((e) => (
+      <li data-tempo-etapa={e.codigo}>
+        <strong>{e.nome}</strong>
+        <span>Média das passagens concluídas: <b>{e.concluidas.media === null ? 'sem registro' : textoDias(e.concluidas.media)}</b>{e.concluidas.obras > 0 && ` (${obrasTexto(e.concluidas.obras)})`}</span>
+        <span>Quem está agora, em média: <b>{e.atuais.media === null ? 'sem registro' : textoDias(e.atuais.media)}</b>{e.atuais.obras > 0 && ` (${obrasTexto(e.atuais.obras)})`}</span>
+        {e.semRegistro > 0 && <span>{obrasTexto(e.semRegistro)} nesta etapa sem registro de entrada</span>}
+      </li>
+    ))}
+  </ul>
+  <details class="te-obras">
+    <summary>Ver o tempo de cada obra</summary>
+    <ul class="pn-lista">
+      {t.obras.map((o) => (
+        <li data-tempo-obra={o.id}>
+          <a href={hrefFicha(o.id, aqui)}>{o.nome}</a>
+          <span>{o.orgao ?? 'Sem órgão'} · {nomeMacroetapa(o.macroetapa)}: {o.atual
+            ? (o.macroetapa === '06' ? `concluída em ${dataBr(o.atual.desde)}` : `há ${textoDias(o.atual.dias)} (desde ${dataBr(o.atual.desde)})`)
+            : 'sem registro'}</span>
+          {o.anteriores.length > 0 && <span>Passagens concluídas: {o.anteriores.map((a) => `${nomeMacroetapa(a.codigo)}, ${textoDias(a.dias)}`).join(' · ')}</span>}
+        </li>
+      ))}
+    </ul>
+  </details>
+</section>
