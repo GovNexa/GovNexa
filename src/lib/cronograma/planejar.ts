@@ -8,12 +8,12 @@ export interface DadosTarefa { nome: string; fase: string; duracao_prevista: num
 export type CampoTarefa = keyof DadosTarefa;
 export const CAMPOS_TAREFA: readonly CampoTarefa[] = ['nome', 'fase', 'duracao_prevista', 'inicio_previsto', 'fim_previsto', 'inicio_real', 'fim_real'];
 export type OperacaoCronograma =
-  | { acao: 'incluir_tarefa'; tarefa: DadosTarefa & { responsavel: string | null; unidade: string | null } }
-  | { acao: 'editar_tarefa'; tarefa_id: string; campos: Partial<DadosTarefa> }
-  | { acao: 'trocar_responsavel'; tarefa_id: string; para_responsavel: string | null; para_unidade: string | null; desde: string; motivo: string | null }
+  | { acao: 'incluir_tarefa'; tarefa: DadosTarefa & { responsavel: string | null; unidade: string | null }; para_usuario_id?: string | null }
+  | { acao: 'editar_tarefa'; tarefa_id: string; campos: Partial<DadosTarefa>; motivo?: string | null }
+  | { acao: 'trocar_responsavel'; tarefa_id: string; para_responsavel: string | null; para_unidade: string | null; para_usuario_id?: string | null; desde: string; motivo: string | null }
   | { acao: 'reordenar'; ids: string[] }
   | { acao: 'remover_tarefa'; tarefa_id: string; motivo: string | null };
-export interface TarefaAtual extends DadosTarefa { id: string; ordem: number; unidade: string | null; responsavel: string | null; ultima_troca: string | null; tem_trocas: boolean }
+export interface TarefaAtual extends DadosTarefa { id: string; ordem: number; unidade: string | null; responsavel: string | null; ultima_troca: string | null; tem_trocas: boolean; responsavel_usuario_id?: string | null; area_id?: string | null; ligacao_id?: string | null }
 export interface EstadoCronograma { id: string; titulo: string; projeto_id: string | null; revisao: number; tarefas: TarefaAtual[] } // tarefas ativas, por ordem
 export type TipoEventoCronograma = 'cronograma_criado' | 'tarefa_incluida' | 'tarefa_alterada' | 'responsavel_trocado' | 'tarefas_reordenadas' | 'tarefa_removida';
 export interface PlanoGravacao {
@@ -24,8 +24,8 @@ export interface PlanoGravacao {
   troca?: TrocaResponsavel & { tarefa_id: string }; // grava a linha e atualiza responsavel/unidade da tarefa
   evento: { tipo: TipoEventoCronograma; descricao: string; motivo: string | null };
 }
-export interface ContextoPlano { autor: string; agora: string; hoje: string; novoId: () => string }
-export type ResultadoPlano = { ok: true; plano: PlanoGravacao; tarefa_id?: string } | { ok: false; codigo: 'invalido' | 'inexistente' | 'sem_mudanca'; erro: string };
+export interface ContextoPlano { autor: string; agora: string; hoje: string; podeReabrir?: boolean; novoId: () => string }
+export type ResultadoPlano = { ok: true; plano: PlanoGravacao; tarefa_id?: string } | { ok: false; codigo: 'invalido' | 'inexistente' | 'sem_mudanca' | 'proibido'; erro: string };
 
 /** Fases na ordem da 1ª aparição; tarefas agrupadas por fase (estável dentro do grupo); devolve 1..n. */
 export function normalizarOrdem(tarefas: { id: string; fase: string | null }[]): { id: string; ordem: number }[] {
@@ -37,7 +37,7 @@ export function normalizarOrdem(tarefas: { id: string; fase: string | null }[]):
   return [...grupos.values()].flat().map((id, i) => ({ id, ordem: i + 1 }));
 }
 
-const falha = (codigo: 'invalido' | 'inexistente' | 'sem_mudanca', erro: string): ResultadoPlano => ({ ok: false, codigo, erro });
+const falha = (codigo: 'invalido' | 'inexistente' | 'sem_mudanca' | 'proibido', erro: string): ResultadoPlano => ({ ok: false, codigo, erro });
 
 /**
  * Valida a tarefa resultante. Na edição (`antes` e `mudados` informados) só vale o que foi alterado e as relações que o
@@ -158,7 +158,7 @@ export function planejar(estado: EstadoCronograma, op: OperacaoCronograma, ctx: 
     const para_responsavel = limpar(op.para_responsavel);
     const para_unidade = limpar(op.para_unidade);
     if (!para_responsavel && !para_unidade) return falha('invalido', 'Informe o responsável ou a área.');
-    if (chaveNome(para_responsavel) === chaveNome(atual.responsavel) && chaveNome(para_unidade) === chaveNome(atual.unidade)) {
+    if ((op.para_usuario_id ?? null) === (atual.responsavel_usuario_id ?? null) && !atual.area_id && !atual.ligacao_id && chaveNome(para_responsavel) === chaveNome(atual.responsavel) && chaveNome(para_unidade) === chaveNome(atual.unidade)) {
       return falha('invalido', 'O responsável e a área informados já são os atuais.');
     }
     const inicial = !atual.tem_trocas && atual.responsavel == null && atual.unidade == null;
@@ -189,6 +189,10 @@ export function planejar(estado: EstadoCronograma, op: OperacaoCronograma, ctx: 
   }
   const mudados = CAMPOS_TAREFA.filter((c) => depois[c] !== antes[c]);
   if (mudados.length === 0) return falha('sem_mudanca', 'Nada mudou.');
+  if (antes.inicio_real && !depois.inicio_real) return falha('invalido', 'O início real já registrado precisa de uma data.');
+  const reaberta = !!antes.fim_real && !depois.fim_real;
+  if (reaberta && !ctx.podeReabrir) return falha('proibido', 'Seu perfil não permite reabrir tarefas.');
+  if (reaberta && !op.motivo) return falha('invalido', 'Informe o motivo da reabertura.');
   const erro = validarTarefa(depois, ctx.hoje, antes, mudados);
   if (erro) return falha('invalido', erro);
   if (mudados.includes('fim_real') && depois.fim_real && atual.ultima_troca && atual.ultima_troca > depois.fim_real) {
@@ -203,5 +207,5 @@ export function planejar(estado: EstadoCronograma, op: OperacaoCronograma, ctx: 
   }
   let descricao = `Cronograma ${T}: tarefa «${atual.nome}» alterada · ${mudados.map((c) => `${ROTULO[c]}: ${valorTexto(c, antes[c])} → ${valorTexto(c, depois[c])}`).join('; ')}`;
   if (mudados.includes('fim_real')) descricao += !antes.fim_real && depois.fim_real ? ' (tarefa concluída)' : antes.fim_real && !depois.fim_real ? ' (tarefa reaberta)' : '';
-  return { ok: true, tarefa_id: atual.id, plano: { atualizar: { id: atual.id, campos }, ordens, evento: { tipo: 'tarefa_alterada', motivo: null, descricao: cortar(descricao) } } };
+  return { ok: true, tarefa_id: atual.id, plano: { atualizar: { id: atual.id, campos }, ordens, evento: { tipo: 'tarefa_alterada', motivo: reaberta ? op.motivo ?? null : null, descricao: cortar(descricao) } } };
 }

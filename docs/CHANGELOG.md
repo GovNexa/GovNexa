@@ -1,5 +1,9 @@
 # Changelog
 
+## Tarefas por pessoa, lote L1 (10/12/2026)
+- Áreas e chefias por prefeitura, seletor de responsável ativo e conferência dos nomes antigos. O editor registra início, conclusão e reabertura com revisão; a reabertura exige motivo e perfil de gestor ou administrador.
+- Os números por pessoa respeitam o perfil e as chefias vigentes. A exportação individual fica registrada no Histórico.
+
 ## Tarefas por pessoa, lote L0 (10/12/2026)
 - Migração 0013 acrescenta atribuições, áreas, histórico, anexos, modelos e avisos por prefeitura. Inclui checagem prévia somente leitura e testes de preservação e limites.
 

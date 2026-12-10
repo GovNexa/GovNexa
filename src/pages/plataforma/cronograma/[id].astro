@@ -1,5 +1,7 @@
 ---
 import '../../../styles/carteira.css';
+import { env } from 'cloudflare:workers';
+import { escopoPessoas, lerEquipe } from '../../../lib/cronograma/equipe.ts';
 import '../../../styles/responsaveis.css';
 import Platform from '../../../layouts/Platform.astro';
 import LinhaDoTempo from '../../../components/cronograma/LinhaDoTempo.astro';
@@ -31,7 +33,11 @@ const c = fresco ? fresco.cronograma : carregarCronogramas().cronogramas.find((x
 const revisao: number | null = fresco ? fresco.revisao : null;
 if (!c) return new Response('Página não encontrada', { status: 404 });
 const hoje = hojeEmBrasilia();
-const podeEditar = usuarioPode(Astro.locals.usuario, 'editar_projeto') && !!repo?.podeGravar && !!repo?.gravarCronograma && revisao !== null;
+const equipe = await lerEquipe(env, Astro.locals.usuario);
+const escopo = escopoPessoas(Astro.locals.usuario, equipe, !repo?.podeGravar);
+const pessoasEquipe = equipe && c.projeto_id ? [...equipe.pessoas.values()] : [];
+const podeReabrir = equipe?.ator.perfil === 'admin' || equipe?.ator.perfil === 'gestor';
+const podeEditar = (!equipe || equipe.ator.perfil !== 'leitura') && usuarioPode(Astro.locals.usuario, 'editar_projeto') && !!repo?.podeGravar && !!repo?.gravarCronograma && revisao !== null;
 const volta = voltaCronograma(Astro.url.searchParams.get('volta'), Astro.url.origin);
 const aqui = aquiDe(Astro.url);
 const r = resumoCronograma(c, hoje);
@@ -107,10 +113,10 @@ const escondido = (n: string) => aba !== n;
         <button type="button" aria-pressed={aba === 'dados' ? 'true' : 'false'} data-cr-aba="dados">Pendências de dado <span class="pill">{pend.length}</span></button>
       </>}
     </div>
-    <section data-cr-painel="tarefas" aria-label="Tarefas e responsáveis" hidden={escondido('tarefas')}><TarefasResponsaveis cronograma={c} hoje={hoje} podeEditar={podeEditar} revisao={revisao} sugestoes={sugestoes} porTarefa={porTarefa} volta={volta} /></section>
+    <section data-cr-painel="tarefas" aria-label="Tarefas e responsáveis" hidden={escondido('tarefas')}><TarefasResponsaveis cronograma={c} hoje={hoje} podeEditar={podeEditar} revisao={revisao} sugestoes={sugestoes} porTarefa={porTarefa} volta={volta} pessoasEquipe={pessoasEquipe} equipe={equipe} podeReabrir={podeReabrir} permiteNumeros={escopo.permite} verHistorico={escopo.admin} /></section>
     {!vazio && <>
       <section data-cr-painel="tempo" aria-label="Linha do tempo" hidden={escondido('tempo')}><LinhaDoTempo cronograma={c} hoje={hoje} /></section>
-      <section data-cr-painel="quadro" aria-label="Quadro de tarefas" hidden={escondido('quadro')}><QuadroTarefas cronograma={c} hoje={hoje} porTarefa={porTarefa} volta={volta} /></section>
+      <section data-cr-painel="quadro" aria-label="Quadro de tarefas" hidden={escondido('quadro')}><QuadroTarefas cronograma={c} hoje={hoje} permiteNumeros={escopo.permite} porTarefa={porTarefa} volta={volta} /></section>
       <section data-cr-painel="envolvidos" aria-label="Envolvidos e recursos" hidden={escondido('envolvidos')}><EnvolvidosRecursos cronograma={c} itens={itens} podeEditar={podeEditar && !!repo?.gravarItemTarefa} revisao={revisao} volta={volta} sugestoes={sugestoesEv} /></section>
       <section data-cr-painel="dependencias" aria-label="Dependências entre etapas" hidden={escondido('dependencias')}><Dependencias cronograma={c} deps={deps} cascata={cascata!} hoje={hoje} /></section>
       <section data-cr-painel="dados" aria-label="Pendências de dado" hidden={escondido('dados')}>

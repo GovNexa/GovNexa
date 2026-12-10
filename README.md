@@ -12,6 +12,8 @@ Portal público e plataforma de gestão pública **GovNexa**. O piloto é a Pref
 
 Situação descrita em **17/11/2026**.
 
+O lote L1 adiciona áreas, chefias, responsáveis cadastrados e conferência de nomes com restrição dos números por pessoa.
+
 ## 1. O que é o GovNexa
 
 O GovNexa nasceu para substituir a planilha de obras prioritárias da prefeitura. O objetivo é acompanhar cada projeto do começo ao fim:

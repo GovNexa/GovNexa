@@ -3,10 +3,10 @@ import type { Acao, Perfil, Prefeitura, Usuario } from './tipos.ts';
 export type { Acao, Perfil, Prefeitura, Usuario } from './tipos.ts';
 
 const permissoes: Record<Perfil, readonly Acao[]> = {
- admin: ['ver', 'editar_projeto', 'aprovar_etapa', 'enviar_documento', 'gerenciar_usuarios', 'importar', 'gerenciar_secretarias_compradoras', 'dispensar_2fa'],
- gestor: ['ver', 'editar_projeto', 'aprovar_etapa', 'enviar_documento'],
- editor: ['ver', 'editar_projeto', 'enviar_documento'],
- leitura: ['ver'],
+ admin: ['ver', 'editar_projeto', 'aprovar_etapa', 'enviar_documento', 'gerenciar_usuarios', 'importar', 'gerenciar_secretarias_compradoras', 'dispensar_2fa', 'atualizar_propria_tarefa', 'gerir_tarefas', 'ver_painel_pessoas', 'gerir_modelos'],
+ gestor: ['ver', 'editar_projeto', 'aprovar_etapa', 'enviar_documento', 'atualizar_propria_tarefa', 'gerir_tarefas', 'ver_painel_pessoas'],
+ editor: ['ver', 'editar_projeto', 'enviar_documento', 'atualizar_propria_tarefa'],
+ leitura: ['ver', 'atualizar_propria_tarefa'],
 };
 export function pode(perfil: Perfil | null | undefined, acao: Acao): boolean {
  return !!perfil && Object.hasOwn(permissoes, perfil) && permissoes[perfil].includes(acao);

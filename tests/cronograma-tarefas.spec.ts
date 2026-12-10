@@ -122,7 +122,7 @@ test('abuso das rotas: origem alheia, formato, versão velha, corpo grande, cron
 });
 
 test('layout: sem rolagem horizontal em 1280 e 390 px e sem violação séria nos dois temas', async ({ page }) => {
-  const paginas = ['/plataforma/cronograma/C-exemplo-002/?aba=tarefas', '/plataforma/cronograma/novo/', '/plataforma/gestao-responsaveis/'];
+  const paginas = ['/plataforma/cronograma/C-exemplo-002/?aba=tarefas', '/plataforma/cronograma/novo/', '/plataforma/gestao-responsaveis/', '/plataforma/areas/', '/plataforma/gestao-responsaveis/conferencia/'];
   for (const largura of [1280, 390]) {
     await page.setViewportSize({ width: largura, height: 900 });
     for (const caminho of paginas) {
@@ -132,7 +132,7 @@ test('layout: sem rolagem horizontal em 1280 e 390 px e sem violação séria no
   }
   await page.setViewportSize({ width: 1280, height: 900 });
   for (const tema of ['light', 'dark']) {
-    for (const caminho of ['/plataforma/gestao-responsaveis/', '/plataforma/cronograma/C-exemplo-002/?aba=tarefas']) {
+    for (const caminho of ['/plataforma/gestao-responsaveis/', '/plataforma/cronograma/C-exemplo-002/?aba=tarefas', '/plataforma/areas/', '/plataforma/gestao-responsaveis/conferencia/']) {
       await page.goto(caminho);
       await page.evaluate((t) => { document.documentElement.dataset.theme = t; }, tema);
       const r = await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa', 'wcag21aa', 'wcag22aa']).analyze();

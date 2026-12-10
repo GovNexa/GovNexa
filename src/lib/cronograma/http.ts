@@ -1,5 +1,6 @@
 // Atendimento HTTP da gravação e da criação de cronograma (E13). Testável sem `cloudflare:workers`.
 // Ordem (igual a projeto/editar/[id].ts): origem, perfil, formato, limite de requisições e tamanho ANTES de ler o corpo.
+import { pessoaAtiva } from './equipe.ts';
 import { mesmaOrigem } from '../documentos/http.ts';
 import { dentroDoLimite, type Limitador } from '../seguranca/limite.ts';
 import { criarCronograma, gravarCronograma, LIMITE_CORPO_CRONOGRAMA, podeEditarCronograma, type ContextoCronograma } from './edicao.ts';
@@ -27,6 +28,10 @@ async function lerPedido(request: Request, c: ContextoCronograma, limitador: Lim
   if (!mesmaOrigem(request)) return { resposta: json(403, { ok: false, erro: 'Pedido recusado: origem diferente do site.' }) };
   const pode = podeEditarCronograma(c);
   if (!pode.ok) return { resposta: json(pode.status, { ok: false, erro: pode.erro }) };
+  if (c.central) {
+    const ator = await pessoaAtiva(c.central, c.usuario.prefeitura_id, c.usuario.id);
+    if (!ator || ator.perfil === 'leitura') return { resposta: json(403, { ok: false, erro: 'Sem permissão.' }) };
+  }
   if (!/^application\/json\s*(;|$)/i.test(request.headers.get('content-type') ?? '')) return { resposta: json(415, { ok: false, erro: 'Formato do pedido inválido.' }) };
   if (!(await dentroDoLimite(limitador, c.repositorio.prefeituraId, c.usuario.email))) return { resposta: json(429, { ok: false, erro: 'Muitas ações em pouco tempo. Tente de novo em um minuto.' }) };
   const cabecalhoTamanho = request.headers.get('content-length');

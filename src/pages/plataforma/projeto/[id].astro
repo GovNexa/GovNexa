@@ -1,4 +1,7 @@
 ---
+import { env } from 'cloudflare:workers';
+import { escopoPessoas, lerEquipe } from '../../../lib/cronograma/equipe.ts';
+import { protegerAutores } from '../../../lib/log/autores-tarefas.ts';
 // Ficha única do projeto (E6): a mesma tela abre pela Carteira (página inteira, X volta à lista com os filtros) e pelo endereço direto.
 // Leituras: o projeto (repositório da prefeitura da sessão), o Histórico e os documentos. Cronograma e origem vêm do contexto já carregado.
 import Platform from '../../../layouts/Platform.astro';
@@ -61,7 +64,10 @@ const fotos = repo.fotos ? await repo.fotos.listar(projeto.id, LIMITE_GRADE_FOTO
 const totalFotos = repo.fotos ? await repo.fotos.contarAtivas(projeto.id) : 0;
 const acessoFotos = permissaoFotos(Astro.locals.usuario, !!repo.fotos);
 const LIMITE_HISTORICO = 50;
-const historico = (await repo.historico(projeto.id) as RegistroLog[]).slice().reverse();
+const equipe = await lerEquipe(env, Astro.locals.usuario);
+const escopo = escopoPessoas(Astro.locals.usuario, equipe, !repo.podeGravar);
+const cronogramasEscopo = escopo.porPessoa && !escopo.admin ? (await repo.listarCronogramas()).filter((c) => c.projeto_id === projeto.id) : [];
+const historico = protegerAutores(await repo.historico(projeto.id) as RegistroLog[], cronogramasEscopo, escopo).reverse();
 const visiveis = historico.slice(0, LIMITE_HISTORICO);
 const idEnc = encodeURIComponent(projeto.id);
 const contratacoes = repo.contratacoes ? await repo.contratacoes.listarDoProjeto(projeto.id) : [];
@@ -158,7 +164,7 @@ const podeCriarCronograma = usuarioPode(Astro.locals.usuario, 'editar_projeto') 
           <li>
             <span class="pj-quando">{dataHoraBr(h.em)}</span>
             <span class="pj-oque">{resumoRegistro(h).startsWith(rotuloAcao(h.tipo)) ? resumoRegistro(h) : <><strong>{rotuloAcao(h.tipo)}</strong> · {resumoRegistro(h)}</>}{h.motivo ? ` · Motivo: ${h.motivo}` : ''}</span>
-            <span class="pj-quem muted">{rotuloOrigem(h.origem)} · por {h.autor}</span>
+            <span class="pj-quem muted">{rotuloOrigem(h.origem)}{h.autor && ` · por ${h.autor}`}</span>
           </li>
         ))}
       </ol>
