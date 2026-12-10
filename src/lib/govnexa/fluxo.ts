@@ -192,7 +192,7 @@ export const NOS: NoFluxo[] = [
     valida: ['Prazo da prefeitura (meta) × prazo da lei (teto): passar do teto é alerta urgente', 'Calendário de dias úteis com feriados nacionais e municipais'], quem: 'Sistema',
     situacao: 'disponivel', fase: 'Fase 4 (edital na praça e homologação real aguardam fonte de dados)', telas: [T.alertasCentral, T.alertas, T.prazos] },
   { id: 'parado', raia: 'gestao', linha: 9, tipo: 'tarefa', titulo: 'Onde está parado',
-    oQue: 'Etapas vencidas por unidade e etapas travadas. O painel Responsáveis mostra prazos e dias parados por área, obra e pessoa, com detalhamento de tarefas e recursos conforme o perfil.',
+    oQue: 'Etapas vencidas por unidade e etapas travadas. O painel Responsáveis mostra prazos, dias parados, tempo na mão e alertas de duração por área, obra e pessoa, com detalhamento de tarefas e recursos conforme o perfil.',
     valida: ['Responsável e unidade de cada etapa', 'Sem punição: serve para redistribuir a carga', 'Minhas tarefas reúne prazos e permite registrar início, conclusão, comentários e comprovantes'], quem: 'Gestão de portfólio',
     situacao: 'disponivel', fase: 'Fase 2', telas: [T.parado, T.cronogramas, T.responsaveis, T.areas, T.conferencia, T.minhasTarefas] },
   { id: 'sala', raia: 'gestao', linha: 10, tipo: 'tarefa', titulo: 'Sala de guerra',

@@ -42,6 +42,10 @@ test('Responsáveis abre o detalhe da tarefa com obra e recursos nos dois tamanh
   await expect(linha.getByText('R$ 120,50', { exact: true })).toBeVisible();
   await expect(linha.getByText('R$ 64,30', { exact: true })).toBeVisible();
   await expect(linha.getByRole('link', { name: obra })).toHaveAttribute('href', /volta=/);
+  await expect(linha.getByText('Tempo na mão: Ainda não iniciada')).toBeVisible();
+  await expect(linha.getByText('Duração prevista: —')).toBeVisible();
+  await expect(page.locator('[data-rp-resumo]')).toContainText('1 tarefa em mãos de 1 pessoa; 0 com alerta.');
+  await expect(page.getByRole('link', { name: `Urgente em ${obra}, 0`, exact: true })).toBeVisible();
   await expect(detalhe.locator('[data-rp-total]')).toHaveText('Recursos das tarefas listadas: estimado R$ 120,50, utilizado R$ 64,30.');
   const csv = await request.get((await page.locator('[data-rp-csv]').getAttribute('href'))!);
   expect(csv.ok()).toBe(true);

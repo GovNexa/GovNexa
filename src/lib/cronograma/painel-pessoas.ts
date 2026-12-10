@@ -5,7 +5,9 @@ import { carregarCronogramas } from './carga.ts';
 import { dentroDoLimite, type Limitador } from '../seguranca/limite.ts';
 import { escopoPessoas, lerEquipe, type Equipe } from './equipe.ts';
 import { montarPainelChefia, type LinhaTarefaPainel } from './painel-chefia.ts';
+import { tarefasEmMaos } from './painel-responsaveis.ts';
 import { tempoNaMao } from './responsaveis.ts';
+import type { Cronograma } from './tipos.ts';
 
 async function lerTarefas(equipe: Equipe) {
   const { db, prefeitura } = equipe;
@@ -34,7 +36,14 @@ async function lerTarefas(equipe: Equipe) {
         AND e.tarefa_id = t.id AND e.tipo = 'comentario' ORDER BY e.em DESC, e.id DESC LIMIT 1)
     WHERE t.prefeitura_id = ? AND t.removida_em IS NULL
   `).bind(prefeitura).all();
-  return r.results as LinhaTarefaPainel[];
+  return r.results as Omit<LinhaTarefaPainel, 'maos'>[];
+}
+
+/** Junta a cada linha o tempo na mão e o alerta, calculados como no painel anterior (E13). */
+function comTempo(linhas: Omit<LinhaTarefaPainel, 'maos'>[], cronogramas: Cronograma[], hoje: string): LinhaTarefaPainel[] {
+  const chave = (cronograma: string, tarefa: string | null) => JSON.stringify([cronograma, tarefa]);
+  const maos = new Map(tarefasEmMaos(cronogramas, hoje, new Map()).map((i) => [chave(i.cronogramaId, i.tarefaId), i]));
+  return linhas.map((l) => ({ ...l, maos: maos.get(chave(l.cronograma_id, l.id)) ?? null }));
 }
 
 function tarefasExemplo(hoje: string): LinhaTarefaPainel[] {
@@ -47,6 +56,7 @@ function tarefasExemplo(hoje: string): LinhaTarefaPainel[] {
       responsavel_usuario_id: null, responsavel: tempo.responsavel, fim_previsto: t.fim_previsto, fim_real: t.fim_real,
       prazo_conclusao: null, ultimo_estado: null, ultima_troca: null, comentario_em: null, comentario: null,
       estimado: null, utilizado: null,
+      maos: tarefasEmMaos([{ ...c, fases: [{ ...f, etapas: [t] }] }], hoje, nomes)[0] ?? null,
     };
   })));
 }
@@ -56,7 +66,9 @@ export async function painelDoPedido(env: unknown, usuario: Usuario, repo: Repos
   const equipe = exemplo ? null : await lerEquipe(env, usuario);
   if (!exemplo && !equipe) return null;
   const escopo = escopoPessoas(equipe ? { ...usuario, ...equipe.ator } : usuario, equipe, exemplo);
-  const linhas = equipe ? await lerTarefas(equipe) : tarefasExemplo(hoje);
+  const linhas = equipe
+    ? comTempo(await lerTarefas(equipe), await repo.listarCronogramas(), hoje)
+    : tarefasExemplo(hoje);
   return { painel: montarPainelChefia(linhas, hoje, busca, equipe, escopo), escopo, equipe };
 }
 

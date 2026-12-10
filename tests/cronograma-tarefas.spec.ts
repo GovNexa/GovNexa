@@ -12,7 +12,7 @@ const PESSOA_B = `Pessoa Teste B ${token}`;
 const PESSOA_C = `Pessoa Teste C ${token}`;
 const MOTIVO_XSS = '<img src=x onerror=alert(1)>';
 const semRolagem = (page: Page) => page.evaluate(() => document.documentElement.scrollWidth <= document.documentElement.clientWidth);
-const HEADER_CSV = 'Grupo;Área;Obra;Pessoa;Tarefa;Situação;Prazo;Fim real;Último comentário;Abertas;Atrasadas;Concluídas no prazo;Concluídas fora do prazo;Concluídas sem registro;Dias parados;Valor estimado;Valor utilizado';
+const HEADER_CSV = 'Grupo;Área;Obra;Pessoa;Tarefa;Situação;Prazo;Fim real;Último comentário;Fase;Cronograma;Com a pessoa desde;Dias com a pessoa (agora);Dias com a pessoa (total na tarefa);Duração prevista (dias);Situação do tempo;Abertas;Atrasadas;Concluídas no prazo;Concluídas fora do prazo;Concluídas sem registro;Dias parados;Em andamento;A iniciar;Dias em mãos;Atenção;Urgente;Valor estimado;Valor utilizado';
 
 async function enviarFormulario(page: Page, campos: Record<string, string>) {
   const dlg = page.locator('[data-cr-dialogo]');

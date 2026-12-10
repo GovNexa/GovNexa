@@ -113,7 +113,8 @@ test('L3 calcula prazos e dias pelo histórico e aplica o mesmo escopo à tela e
 
   const doAdmin = await painel(admin, 'metrica=atrasadas');
   assert.equal(doAdmin.areas[0].totais.noPrazo, 1);
-  assert.deepEqual(doAdmin.areas[1].totais, { abertas: 1, atrasadas: 1, noPrazo: 0, foraDoPrazo: 0, semRegistro: 0, dias: 3 });
+  assert.deepEqual(doAdmin.areas[1].totais, { abertas: 1, atrasadas: 1, noPrazo: 0, foraDoPrazo: 0, semRegistro: 0, dias: 3,
+    emAndamento: 0, aIniciar: 1, maos: 0, atencao: 0, urgente: 0 });
   assert.equal(doAdmin.lista[0].comentario, texto);
   assert.equal(doAdmin.lista[0].estimado, 1240);
   assert.equal(doAdmin.lista[0].utilizado, 804);
@@ -213,6 +214,39 @@ test('L3 abuso: gestor sem chefia ou com duas áreas, outra prefeitura, filtros 
   const eventos = f.sqlite.prepare("SELECT descricao FROM evento_sistema WHERE tipo = 'csv_pessoas_gerado'").all();
   assert.equal(eventos.length, 1);
   assert.doesNotMatch(String(eventos[0].descricao), /fulana/);
+});
+
+test('L3 mantém tempo na mão, Atenção e Urgente (E13) no mesmo escopo, na tela e no CSV', async (t) => {
+  const f = await montar(t);
+  const painel = async (u: Usuario, filtros = '') => {
+    const r = await painelDoPedido(f.env, u, f.repo, '2026-12-20', new URLSearchParams(filtros));
+    assert.ok(r);
+    return r.painel;
+  };
+  // A atribuição foi gravada em 10/12; o relógio começa no início real, e o painel é lido em 20/12.
+  const iniciar = f.sqlite.prepare('UPDATE etapa_cronograma SET inicio_real = ?, duracao_prevista = ? WHERE prefeitura_id = ? AND id = ?');
+  iniciar.run('2026-12-14', 5, pref, f.a); // 6 dias para 5 previstos: Atenção
+  iniciar.run('2026-12-10', 4, pref, f.b); // 10 dias para 4 previstos: Urgente
+
+  const doAdmin = await painel(admin);
+  assert.deepEqual(doAdmin.resumo, { abertas: 2, alertas: 2, pessoas: 2 });
+  const [areaA, areaB] = doAdmin.areas;
+  assert.deepEqual([areaA.totais.emAndamento, areaA.totais.maos, areaA.totais.atencao, areaA.totais.urgente], [1, 6, 1, 0]);
+  assert.deepEqual([areaB.totais.maos, areaB.totais.urgente, areaB.maisAntiga?.dias], [10, 1, 10]);
+  assert.deepEqual(doAdmin.pessoas.map((p) => [p.nome, p.areas.join()]), [['editor-teste', 'Área B'], ['leitura-teste', 'Área A']]);
+  assert.deepEqual((await painel(admin, 'metrica=urgente')).lista.map((i) => i.id), [f.b]);
+  assert.deepEqual((await painel(admin, 'metrica=atencao')).lista.map((i) => i.id), [f.a]);
+  assert.match(csvPainelChefia(doAdmin), /"14\/12\/2026";"6";"6";"5";"Atenção"/);
+  assert.match(csvPainelChefia(doAdmin), /"10\/12\/2026";"10";"10";"4";"Urgente"/);
+
+  // Leitura: totais com alerta por área, mas tempo e situação só da própria tarefa.
+  const daLeitura = await painel(leitura, 'alerta=1');
+  assert.deepEqual(daLeitura.areas.map((a) => a.totais.atencao + a.totais.urgente), [1, 1]);
+  assert.deepEqual(daLeitura.pessoas.map((p) => p.nome), ['Minhas tarefas']);
+  assert.doesNotMatch(csvPainelChefia(daLeitura), /editor-teste|"10";"10";"4"/);
+  const alheias = await painel(leitura, 'metrica=urgente');
+  assert.deepEqual(alheias.lista.map((i) => [i.id, i.pessoa]), [[f.b, null]]);
+  assert.doesNotMatch(csvPainelChefia(alheias), /editor-teste|"10";"10";"4"/);
 });
 
 test('L2 protege posse, prefeitura, revisão, datas e histórico das ações', async (t) => {

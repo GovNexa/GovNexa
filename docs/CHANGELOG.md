@@ -4,8 +4,9 @@
 - **Responsáveis** mostra indicadores em ordem alfabética por pessoa, área da equipe e obra. Cada número abre a lista de tarefas com a obra e os valores estimado e utilizado dos recursos ativos.
 - A conclusão usa o prazo registrado no evento. Sem evento ou prazo gravado, entra em «Concluídas sem registro». Dias parados somam apenas tarefas abertas com mudança de estado ou troca registrada, pela data de Brasília. Comentários ficam à parte e não reiniciam a contagem.
 - O administrador vê toda a prefeitura. O gestor vê as áreas que chefia ou as próprias tarefas quando não tem chefia. Editor e Leitura veem totais e os próprios números. Listas agregadas omitem nomes e comentários de terceiros para esses perfis. Responsáveis inativos aparecem sob um rótulo comum. A área da tarefa aberta segue o vínculo vigente, e a concluída usa a área gravada.
-- O CSV segue os mesmos filtros e registra a geração no Histórico com limite. O filtro «Só atrasadas» usa o prazo atual das tarefas abertas. Sem D1, o painel usa os dados fictícios de exemplo.
+- O CSV segue os mesmos filtros e registra a geração no Histórico com limite. Sem D1, o painel usa os dados fictícios de exemplo.
 - O gestor com chefia continua vendo as próprias tarefas de outras áreas. A lista aberta mostra a soma dos recursos das tarefas listadas, e o Histórico do CSV não grava nome em texto livre.
+- Continuam no painel, ao lado dos indicadores novos, o tempo na mão com a duração prevista, os alertas Atenção (passou da duração) e Urgente (passou do dobro), o filtro «Só com alerta», os totais Em andamento, A iniciar, Dias em mãos e a tarefa mais antiga, também no CSV. Tempo e situação de cada tarefa só aparecem para quem pode ver a pessoa; as áreas saem em ordem alfabética.
 
 ## Tarefas por pessoa, lote L2 (10/12/2026)
 - **Minhas tarefas** reúne atrasos, prazos desta semana e os próximos 30 dias em horário de Brasília. A semana vai de segunda a domingo e inclui as tarefas concluídas na própria semana. Reaberturas mais antigas seguem pelo editor do cronograma.
