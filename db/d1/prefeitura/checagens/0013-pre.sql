@@ -11,3 +11,10 @@ FROM etapa_cronograma t
 LEFT JOIN cronograma c ON c.prefeitura_id = t.prefeitura_id AND c.id = t.cronograma_id
 WHERE c.projeto_id IS NULL
 ORDER BY 1, 2, 3;
+
+SELECT p.id AS prefeitura_id, count(c.id) AS total
+FROM prefeitura p
+LEFT JOIN cronograma c
+  ON c.prefeitura_id = p.id AND c.projeto_id IS NOT NULL AND c.editado_na_tela = 0
+GROUP BY p.id
+ORDER BY p.id;
