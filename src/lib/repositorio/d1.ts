@@ -2,11 +2,14 @@
 import { aplicarEvento, criarProjeto, FAIXA_CADASTRO, SEM_ALTERACAO } from '../carteira/movimentacao.ts';
 import type { Evento, RegistroHistorico } from '../carteira/movimentacao.ts';
 import type { Projeto } from '../carteira/tipos.ts';
-import { CAMPOS_TAREFA, planejar, type EstadoCronograma, type TarefaAtual } from '../cronograma/planejar.ts';
+import { avisarTarefaNova } from '../cronograma/avisos.ts';
+import { CAMPOS_TAREFA, normalizarOrdem, planejar, validarTarefa, type EstadoCronograma, type TarefaAtual } from '../cronograma/planejar.ts';
 import type { Cronograma, EtapaCronograma, FaseCronograma, TrocaResponsavel } from '../cronograma/tipos.ts';
 import { planejarItem } from '../cronograma/recursos-regras.ts';
 import type { DadosEnvolvido, DadosRecurso, Envolvido, ItensCronograma, Recurso } from '../cronograma/recursos.ts';
 import { statusNaData } from '../cronograma/visoes.ts';
+import { datasDoModelo, MAX_TAREFAS_MODELO } from '../cronograma/modelos-regras.ts';
+import { hojeEmBrasilia } from '../datas.ts';
 import type { RegistroLog } from '../log/tipos.ts';
 import { criarRepositorioDocumentos } from '../documentos/repositorio.ts';
 import { criarRepositorioContratacoes } from '../contratacoes/repositorio.ts';
@@ -165,7 +168,7 @@ export function criarRepositorioD1(db: BancoD1, prefeituraId: number): Repositor
     const args = somenteId === null ? [prefeituraId] : [prefeituraId, somenteId];
     const c = await db.prepare(`SELECT id, aba, titulo, endereco, sei, projeto_id, casamento, pendencias, revisao, editado_na_tela, origem_registro, atualizado_em FROM cronograma WHERE prefeitura_id = ?${filtro} ORDER BY id`).bind(...args).all();
     const e = await db.prepare(
-      `SELECT id, cronograma_id, ordem, fase, nome, unidade, responsavel, situacao_planilha, duracao_prevista,
+      `SELECT id, cronograma_id, ordem, fase, nome, unidade, responsavel, responsavel_usuario_id, area_id, ligacao_id, situacao_planilha, duracao_prevista,
         inicio_previsto, fim_previsto, inicio_real, fim_real, status, ciclo, pendencias, origem
        FROM etapa_cronograma WHERE prefeitura_id = ? AND removida_em IS NULL${filtroC} ORDER BY cronograma_id, ordem`,
     ).bind(...args).all();
@@ -349,7 +352,7 @@ export function criarRepositorioD1(db: BancoD1, prefeituraId: number): Repositor
       if (!cab) return { ok: false, codigo: 'inexistente', erro: 'Cronograma não encontrado.' };
       if (Number(cab.revisao) !== revisao) return { ok: false, codigo: 'conflito', erro: CONFLITO };
       const { results: linhas } = await db.prepare(
-        `SELECT id, ordem, fase, nome, unidade, responsavel, duracao_prevista, inicio_previsto, fim_previsto, inicio_real, fim_real
+        `SELECT id, ordem, fase, nome, unidade, responsavel, responsavel_usuario_id, area_id, ligacao_id, duracao_prevista, inicio_previsto, fim_previsto, inicio_real, fim_real
            FROM etapa_cronograma WHERE prefeitura_id = ? AND cronograma_id = ? AND removida_em IS NULL ORDER BY ordem`,
       ).bind(prefeituraId, id).all();
       const { results: agregadas } = await db.prepare(
@@ -360,12 +363,15 @@ export function criarRepositorioD1(db: BancoD1, prefeituraId: number): Repositor
         id, titulo: cab.titulo ?? '', projeto_id: cab.projeto_id ?? null, revisao,
         tarefas: linhas.map((r): TarefaAtual => ({
           id: String(r.id), ordem: Number(r.ordem), fase: r.fase ?? '', nome: String(r.nome), unidade: r.unidade ?? null, responsavel: r.responsavel ?? null,
+          responsavel_usuario_id: r.responsavel_usuario_id, area_id: r.area_id, ligacao_id: r.ligacao_id,
           duracao_prevista: r.duracao_prevista == null ? null : Number(r.duracao_prevista), inicio_previsto: r.inicio_previsto ?? null,
           fim_previsto: r.fim_previsto ?? null, inicio_real: r.inicio_real ?? null, fim_real: r.fim_real ?? null,
           ultima_troca: trocas.get(String(r.id))?.ultima ?? null, tem_trocas: (trocas.get(String(r.id))?.n ?? 0) > 0,
         })),
       };
-      const decisao = planejar(estado, op, { autor: ctx.autor, agora: ctx.agora, hoje: ctx.hoje, novoId: () => crypto.randomUUID() });
+      const usuario = op.acao === 'incluir_tarefa' || op.acao === 'trocar_responsavel' ? op.para_usuario_id ?? null : null;
+      if (usuario && !estado.projeto_id) return { ok: false, codigo: 'invalido', erro: 'Associe o cronograma a uma obra para escolher um usuário.' };
+      const decisao = planejar(estado, op, { autor: ctx.autor, podeReabrir: ctx.podeReabrir, agora: ctx.agora, hoje: ctx.hoje, novoId: () => crypto.randomUUID() });
       if (!decisao.ok) return decisao.codigo === 'sem_mudanca' ? { ok: true, mudou: false, revisao } : { ok: false, codigo: decisao.codigo, erro: decisao.erro };
       const { plano } = decisao;
       const ond = [prefeituraId, id] as const;
@@ -379,12 +385,13 @@ export function criarRepositorioD1(db: BancoD1, prefeituraId: number): Repositor
       }
       // Posições em dois tempos (negativas e depois finais) para não esbarrar no índice único das posições ativas.
       if (plano.ordens.length) lote.push(db.prepare('UPDATE etapa_cronograma SET ordem = -ordem WHERE prefeitura_id = ? AND cronograma_id = ? AND removida_em IS NULL AND ordem > 0').bind(...ond));
+      const areaDaPessoa = `(SELECT a.id FROM membro_area m JOIN area_equipe a ON a.prefeitura_id = m.prefeitura_id AND a.id = m.area_id AND a.ativa = 1 WHERE m.prefeitura_id = ? AND m.usuario_id = ? AND m.ate IS NULL)`;
       if (plano.inserir) {
         const n = plano.inserir;
         lote.push(db.prepare(
-          `INSERT INTO etapa_cronograma (prefeitura_id, id, cronograma_id, ordem, fase, nome, unidade, responsavel, situacao_planilha, duracao_prevista, inicio_previsto, fim_previsto, inicio_real, fim_real, status, ciclo, pendencias, origem, origem_registro, criada_por, criada_em, atualizada_por, atualizada_em)
-           VALUES (?, ?, ?, ?, ?, ?, ?, ?, NULL, ?, ?, ?, ?, ?, ?, NULL, '[]', NULL, 'tela', ?, ?, ?, ?)`,
-        ).bind(prefeituraId, n.id, id, n.ordem, n.fase, n.nome, n.unidade, n.responsavel, n.duracao_prevista, n.inicio_previsto, n.fim_previsto, n.inicio_real, n.fim_real,
+          `INSERT INTO etapa_cronograma (prefeitura_id, id, cronograma_id, ordem, fase, nome, unidade, responsavel, responsavel_usuario_id, area_id, situacao_planilha, duracao_prevista, inicio_previsto, fim_previsto, inicio_real, fim_real, status, ciclo, pendencias, origem, origem_registro, criada_por, criada_em, atualizada_por, atualizada_em)
+           VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ${areaDaPessoa}, NULL, ?, ?, ?, ?, ?, ?, NULL, '[]', NULL, 'tela', ?, ?, ?, ?)`,
+        ).bind(prefeituraId, n.id, id, n.ordem, n.fase, n.nome, n.unidade, n.responsavel, usuario, prefeituraId, usuario, n.duracao_prevista, n.inicio_previsto, n.fim_previsto, n.inicio_real, n.fim_real,
           statusNaData(n, ctx.hoje), ctx.autor, ctx.agora, ctx.autor, ctx.agora));
       }
       for (const o of plano.ordens) {
@@ -401,18 +408,33 @@ export function criarRepositorioD1(db: BancoD1, prefeituraId: number): Repositor
       if (plano.troca) {
         const t = plano.troca;
         if (!plano.inserir) {
-          lote.push(db.prepare('UPDATE etapa_cronograma SET responsavel = ?, unidade = ?, atualizada_por = ?, atualizada_em = ? WHERE prefeitura_id = ? AND cronograma_id = ? AND id = ? AND removida_em IS NULL')
-            .bind(t.para_responsavel, t.para_unidade, ctx.autor, ctx.agora, ...ond, t.tarefa_id));
+          lote.push(db.prepare(`UPDATE etapa_cronograma SET responsavel = ?, unidade = ?, responsavel_usuario_id = ?, area_id = ${areaDaPessoa}, ligacao_id = NULL, atualizada_por = ?, atualizada_em = ? WHERE prefeitura_id = ? AND cronograma_id = ? AND id = ? AND removida_em IS NULL`)
+            .bind(t.para_responsavel, t.para_unidade, usuario, prefeituraId, usuario, ctx.autor, ctx.agora, ...ond, t.tarefa_id));
         }
         lote.push(db.prepare(
-          'INSERT INTO troca_responsavel (prefeitura_id, id, cronograma_id, tarefa_id, tipo, de_responsavel, de_unidade, para_responsavel, para_unidade, desde, motivo, registrado_por, registrado_em) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)',
-        ).bind(prefeituraId, t.id, id, t.tarefa_id, t.tipo, t.de_responsavel, t.de_unidade, t.para_responsavel, t.para_unidade, t.desde, t.motivo, t.registrado_por, t.registrado_em));
+          'INSERT INTO troca_responsavel (prefeitura_id, id, cronograma_id, tarefa_id, tipo, de_responsavel, de_unidade, para_responsavel, para_unidade, desde, motivo, registrado_por, registrado_em, de_usuario_id, para_usuario_id) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)',
+        ).bind(prefeituraId, t.id, id, t.tarefa_id, t.tipo, t.de_responsavel, t.de_unidade, t.para_responsavel, t.para_unidade, t.desde, t.motivo, t.registrado_por, t.registrado_em, estado.tarefas.find((x) => x.id === t.tarefa_id)?.responsavel_usuario_id ?? null, usuario));
       }
       lote.push(db.prepare('UPDATE cronograma SET revisao = NULL WHERE prefeitura_id = ? AND id = ? AND EXISTS (SELECT 1 FROM etapa_cronograma WHERE prefeitura_id = ? AND cronograma_id = ? AND removida_em IS NULL AND ordem < 0)')
         .bind(prefeituraId, id, prefeituraId, id));
+      if (estado.projeto_id && ctx.autorUsuario) {
+        const antes = estado.tarefas.find((t) => t.id === plano.atualizar?.id);
+        const depois = plano.inserir ?? (antes && { ...antes, ...plano.atualizar?.campos });
+        if (depois) {
+          const eventos = [];
+          if (depois.inicio_real && !antes?.inicio_real) eventos.push(['iniciada', null]);
+          if (depois.fim_real && !antes?.fim_real) eventos.push(['concluida', null]);
+          if (antes?.fim_real && !depois.fim_real) eventos.push(['reaberta', plano.evento.motivo]);
+          for (const [tipo, motivo] of eventos) {
+            lote.push(db.prepare(`INSERT INTO tarefa_evento (prefeitura_id, id, cronograma_id, tarefa_id, tipo, texto, fim_previsto_no_momento, autor_usuario_id, em)
+              VALUES (?, ?, ?, ?, ?, ?, date(?), ?, ?)`)
+              .bind(prefeituraId, crypto.randomUUID(), id, depois.id, tipo, motivo, depois.fim_previsto, ctx.autorUsuario, ctx.agora));
+          }
+        }
+      }
       const ev = plano.evento;
-      lote.push(db.prepare("INSERT INTO evento_projeto (id, prefeitura_id, projeto_id, tipo, origem, autor, em, motivo, descricao) SELECT ?, ?, ?, ?, 'cronograma', ?, ?, ?, ? WHERE EXISTS (SELECT 1 FROM projeto WHERE prefeitura_id = ? AND id = ?)")
-        .bind(crypto.randomUUID(), prefeituraId, estado.projeto_id, ev.tipo, ctx.autor, ctx.agora, ev.motivo, ev.descricao, prefeituraId, estado.projeto_id));
+      lote.push(db.prepare("INSERT INTO evento_projeto (id, prefeitura_id, projeto_id, tipo, origem, autor, em, campos, motivo, descricao) SELECT ?, ?, ?, ?, 'cronograma', ?, ?, ?, ?, ? WHERE EXISTS (SELECT 1 FROM projeto WHERE prefeitura_id = ? AND id = ?)")
+        .bind(crypto.randomUUID(), prefeituraId, estado.projeto_id, ev.tipo, ctx.autor, ctx.agora, decisao.tarefa_id ? JSON.stringify({ tarefa_id: decisao.tarefa_id }) : null, ev.motivo, ev.descricao, prefeituraId, estado.projeto_id));
       lote.push(db.prepare("INSERT INTO evento_sistema (id, prefeitura_id, tipo, origem, autor, em, descricao, detalhes) SELECT ?, ?, ?, 'cronograma', ?, ?, ?, ? WHERE NOT EXISTS (SELECT 1 FROM projeto WHERE prefeitura_id = ? AND id = ?)")
         .bind(crypto.randomUUID(), prefeituraId, ev.tipo, ctx.autor, ctx.agora, ev.descricao, JSON.stringify({ cronograma_id: id, ...(ev.motivo ? { motivo: ev.motivo } : {}) }), prefeituraId, estado.projeto_id));
       try {
@@ -421,26 +443,88 @@ export function criarRepositorioD1(db: BancoD1, prefeituraId: number): Repositor
         if (/NOT NULL constraint failed: cronograma\.revisao/.test(String(erro)) || /UNIQUE constraint failed: etapa_cronograma/.test(String(erro)) || /Tarefa não pertence ao cronograma/.test(String(erro))) {
           return { ok: false, codigo: 'conflito', erro: CONFLITO };
         }
+        if (/Limite de eventos da tarefa/.test(String(erro))) return { ok: false, codigo: 'invalido', erro: 'Limite de eventos da tarefa.' };
         throw erro;
       }
+      // L5: tarefa nova ou troca para outra pessoa gera o aviso simulado (depois de gravar; a falha dele não desfaz nada).
+      const paraOutra = !!usuario && (!!plano.inserir || (!!plano.troca && estado.tarefas.find((t) => t.id === decisao.tarefa_id)?.responsavel_usuario_id !== usuario));
+      if (paraOutra && decisao.tarefa_id) await avisarTarefaNova(db, prefeituraId, usuario!, decisao.tarefa_id, ctx.agora);
       return { ok: true, mudou: true, revisao: revisao + 1, ...(decisao.tarefa_id ? { tarefa_id: decisao.tarefa_id } : {}) };
     },
-    async criarCronograma({ projeto_id, titulo }, ctx): Promise<ResultadoCriacaoCronograma> {
+    async listarModelosCronograma() {
+      const { results } = await db.prepare(
+        `SELECT m.id, m.tipo_obra, m.nome, count(t.ordem) AS tarefas FROM modelo_cronograma m
+           JOIN modelo_tarefa t ON t.prefeitura_id = m.prefeitura_id AND t.modelo_id = m.id
+          WHERE m.prefeitura_id = ? AND m.ativo = 1 GROUP BY m.id ORDER BY m.nome, m.id`,
+      ).bind(prefeituraId).all();
+      return results.map((r) => ({ id: String(r.id), tipo_obra: String(r.tipo_obra), nome: String(r.nome), tarefas: Number(r.tarefas) }));
+    },
+    async criarCronograma({ projeto_id, titulo, modelo }, ctx): Promise<ResultadoCriacaoCronograma> {
       const id = 'C-' + crypto.randomUUID();
-      const [r] = await db.batch([
+      const hoje = ctx.hoje ?? hojeEmBrasilia(new Date(ctx.agora));
+      const tarefas: Record<string, unknown>[] = [];
+      let nomeModelo = '';
+      if (modelo) {
+        // Entrega 2: o modelo é lido aqui, pela prefeitura da sessão; nenhuma tarefa vem do pedido.
+        const projeto = await db.prepare('SELECT tipo FROM projeto WHERE prefeitura_id = ? AND id = ?').bind(prefeituraId, projeto_id).first<{ tipo: string | null }>();
+        if (!projeto) return { ok: false, codigo: 'inexistente', erro: 'Projeto não encontrado.' };
+        const m = await db.prepare('SELECT nome, tipo_obra FROM modelo_cronograma WHERE prefeitura_id = ? AND id = ? AND ativo = 1').bind(prefeituraId, modelo.id).first<{ nome: string; tipo_obra: string }>();
+        if (!m) return { ok: false, codigo: 'inexistente', erro: 'Modelo não encontrado.' };
+        if (m.tipo_obra !== projeto.tipo) return { ok: false, codigo: 'invalido', erro: 'O modelo não é do tipo desta obra.' };
+        const { results } = await db.prepare('SELECT fase, nome, duracao_prevista, area_id FROM modelo_tarefa WHERE prefeitura_id = ? AND modelo_id = ? ORDER BY ordem LIMIT ?')
+          .bind(prefeituraId, modelo.id, MAX_TAREFAS_MODELO + 1).all();
+        if (!results.length || results.length > MAX_TAREFAS_MODELO) return { ok: false, codigo: 'invalido', erro: `O modelo precisa ter de 1 a ${MAX_TAREFAS_MODELO} tarefas.` };
+        const lidas = results.map((r) => ({
+          fase: String(r.fase ?? '').trim(), nome: String(r.nome).trim(), area_id: r.area_id ?? null,
+          duracao_prevista: r.duracao_prevista == null ? null : Number(r.duracao_prevista),
+        }));
+        const agrupadas = normalizarOrdem(lidas.map((t, i) => ({ id: String(i), fase: t.fase }))).map((o) => lidas[Number(o.id)]);
+        for (const [i, t] of datasDoModelo(agrupadas, modelo.inicio).entries()) {
+          const dados = { ...t, inicio_real: null, fim_real: null };
+          const erro = validarTarefa(dados, hoje) ?? ((t.fim_previsto ?? '') > '2100-12-31' ? 'O fim previsto passa de 31/12/2100.' : null);
+          if (erro) return { ok: false, codigo: 'invalido', erro: `Tarefa ${i + 1} do modelo: ${erro}` };
+          tarefas.push({ ...t, id: 'T-' + crypto.randomUUID(), ordem: i + 1, status: statusNaData(dados, hoje) });
+        }
+        nomeModelo = m.nome;
+      }
+      const lote: StatementD1[] = [
         db.prepare(
           `INSERT INTO cronograma (prefeitura_id, id, aba, titulo, endereco, sei, projeto_id, casamento, pendencias, revisao, editado_na_tela, origem_registro, criado_por, criado_em, atualizado_em)
            SELECT ?, ?, NULL, ?, NULL, '[]', ?, 'tela', '[]', 0, 1, 'tela', ?, ?, ?
             WHERE EXISTS (SELECT 1 FROM projeto WHERE prefeitura_id = ? AND id = ?)
-              AND NOT EXISTS (SELECT 1 FROM cronograma WHERE prefeitura_id = ? AND projeto_id = ?)`,
-        ).bind(prefeituraId, id, titulo, projeto_id, ctx.autor, ctx.agora, ctx.agora, prefeituraId, projeto_id, prefeituraId, projeto_id),
+              AND NOT EXISTS (SELECT 1 FROM cronograma WHERE prefeitura_id = ? AND projeto_id = ?)
+              AND (? IS NULL OR EXISTS (SELECT 1 FROM modelo_cronograma m JOIN projeto p ON p.prefeitura_id = m.prefeitura_id AND p.tipo = m.tipo_obra
+                    WHERE m.prefeitura_id = ? AND m.id = ? AND m.ativo = 1 AND p.id = ?))`,
+        ).bind(prefeituraId, id, titulo, projeto_id, ctx.autor, ctx.agora, ctx.agora, prefeituraId, projeto_id, prefeituraId, projeto_id,
+          modelo?.id ?? null, prefeituraId, modelo?.id ?? null, projeto_id),
         db.prepare("INSERT INTO evento_projeto (id, prefeitura_id, projeto_id, tipo, origem, autor, em, descricao) SELECT ?, ?, ?, 'cronograma_criado', 'cronograma', ?, ?, ? WHERE EXISTS (SELECT 1 FROM cronograma WHERE prefeitura_id = ? AND id = ?)")
-          .bind(crypto.randomUUID(), prefeituraId, projeto_id, ctx.autor, ctx.agora, `Cronograma criado na tela: «${titulo}».`, prefeituraId, id),
-      ]);
+          .bind(crypto.randomUUID(), prefeituraId, projeto_id, ctx.autor, ctx.agora,
+            modelo ? `Cronograma criado na tela: «${titulo}», pelo modelo «${nomeModelo}» (${tarefas.length} tarefas).` : `Cronograma criado na tela: «${titulo}».`, prefeituraId, id),
+      ];
+      if (tarefas.length) {
+        // Um comando para todas as tarefas (json_each): o lote continua pequeno e dentro dos limites do D1.
+        lote.push(
+          db.prepare(
+            `INSERT INTO etapa_cronograma (prefeitura_id, id, cronograma_id, ordem, fase, nome, unidade, area_id, duracao_prevista, inicio_previsto, fim_previsto, status, pendencias, origem_registro, criada_por, criada_em, atualizada_por, atualizada_em)
+             SELECT ?, json_extract(j.value, '$.id'), ?, json_extract(j.value, '$.ordem'), json_extract(j.value, '$.fase'), json_extract(j.value, '$.nome'), trim(substr(a.nome, 1, 80)), a.id,
+                    json_extract(j.value, '$.duracao_prevista'), json_extract(j.value, '$.inicio_previsto'), json_extract(j.value, '$.fim_previsto'), json_extract(j.value, '$.status'), '[]', 'tela', ?, ?, ?, ?
+               FROM json_each(?) j
+               LEFT JOIN area_equipe a ON a.prefeitura_id = ? AND a.id = json_extract(j.value, '$.area_id') AND a.ativa = 1
+              WHERE EXISTS (SELECT 1 FROM cronograma WHERE prefeitura_id = ? AND id = ?)`,
+          ).bind(prefeituraId, id, ctx.autor, ctx.agora, ctx.autor, ctx.agora, JSON.stringify(tarefas), prefeituraId, prefeituraId, id),
+          db.prepare(
+            `INSERT INTO troca_responsavel (prefeitura_id, id, cronograma_id, tarefa_id, tipo, para_unidade, desde, registrado_por, registrado_em)
+             SELECT prefeitura_id, lower(hex(randomblob(16))), cronograma_id, id, 'inicial', unidade, ?, ?, ?
+               FROM etapa_cronograma WHERE prefeitura_id = ? AND cronograma_id = ? AND unidade IS NOT NULL`,
+          ).bind(hoje, ctx.autor, ctx.agora, prefeituraId, id),
+        );
+      }
+      const [r] = await db.batch(lote);
       if ((r?.meta?.changes ?? 0) === 1) return { ok: true, id };
       const existe = await db.prepare('SELECT 1 AS x FROM projeto WHERE prefeitura_id = ? AND id = ?').bind(prefeituraId, projeto_id).first();
       if (!existe) return { ok: false, codigo: 'inexistente', erro: 'Projeto não encontrado.' };
       const outro = await db.prepare('SELECT id FROM cronograma WHERE prefeitura_id = ? AND projeto_id = ? ORDER BY id LIMIT 1').bind(prefeituraId, projeto_id).first<{ id: string }>();
+      if (!outro && modelo) return { ok: false, codigo: 'invalido', erro: 'O modelo ou a obra mudou. Recarregue a página e tente de novo.' };
       return { ok: false, codigo: 'conflito', erro: 'Este projeto já tem cronograma.', ...(outro ? { existente: outro.id } : {}) };
     },
     async listarItensCronograma(cronogramaId): Promise<ItensCronograma> {

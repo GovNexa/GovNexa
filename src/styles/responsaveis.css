@@ -22,8 +22,9 @@
 .cr-dialogo form{display:grid;gap:.7rem}
 .cr-dialogo [data-cr-modo]{display:grid;gap:.7rem}
 .cr-dialogo [data-cr-modo][hidden]{display:none}
-.cr-dialogo label{display:grid;gap:.2rem;font-weight:600}
-.cr-dialogo input,.cr-dialogo textarea{width:100%;box-sizing:border-box}
+.cr-dialogo label{display:grid;grid-template-columns:minmax(0,1fr);gap:.2rem;font-weight:600}
+.cr-dialogo label[hidden]{display:none}
+.cr-dialogo input,.cr-dialogo textarea,.cr-dialogo select{width:100%;box-sizing:border-box}
 .cr-ajuda{margin:0;color:var(--muted);font-size:.9em;max-width:none}
 .cr-erro{margin:0;padding:.5rem .7rem;border:1px solid var(--cart-vermelho);border-left:5px solid var(--cart-vermelho);border-radius:6px;max-width:none}
 .cr-erro:empty{display:none}

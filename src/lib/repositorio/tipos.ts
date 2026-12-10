@@ -34,13 +34,13 @@ export type ResultadoMovimento =
 
 export type ResultadoGravacaoCronograma =
   | { ok: true; mudou: boolean; revisao: number; tarefa_id?: string }
-  | { ok: false; codigo: 'inexistente' | 'conflito' | 'invalido'; erro: string };
+  | { ok: false; codigo: 'inexistente' | 'conflito' | 'invalido' | 'proibido'; erro: string };
 export type ResultadoGravacaoItem =
   | { ok: true; mudou: boolean; revisao: number; item_id?: string }
   | { ok: false; codigo: 'inexistente' | 'conflito' | 'invalido'; erro: string };
 export type ResultadoCriacaoCronograma =
   | { ok: true; id: string }
-  | { ok: false; codigo: 'inexistente' | 'conflito'; erro: string; existente?: string };
+  | { ok: false; codigo: 'inexistente' | 'conflito' | 'invalido'; erro: string; existente?: string };
 
 export interface RepositorioProjetos {
   podeGravar: boolean;
@@ -68,9 +68,11 @@ export interface RepositorioProjetos {
   /** Cronograma com a versão (E13; só no D1). Leitura direta, sem cache. */
   obterCronograma?(id: string): Promise<{ cronograma: Cronograma; revisao: number } | null>;
   /** Grava uma mudança do cronograma (tarefa, responsável, ordem) e o evento no mesmo lote; vale só se a versão for a lida (E13; só no D1). */
-  gravarCronograma?(id: string, revisao: number, op: OperacaoCronograma, ctx: { autor: string; agora: string; hoje: string }): Promise<ResultadoGravacaoCronograma>;
+  gravarCronograma?(id: string, revisao: number, op: OperacaoCronograma, ctx: { autor: string; autorUsuario?: string; podeReabrir?: boolean; agora: string; hoje: string }): Promise<ResultadoGravacaoCronograma>;
   /** Cria o cronograma de um projeto da carteira, direto na tela (E13; só no D1). */
-  criarCronograma?(dados: { projeto_id: string; titulo: string }, ctx: { autor: string; agora: string }): Promise<ResultadoCriacaoCronograma>;
+  criarCronograma?(dados: { projeto_id: string; titulo: string; modelo?: { id: string; inicio: string } }, ctx: { autor: string; agora: string; hoje?: string }): Promise<ResultadoCriacaoCronograma>;
+  /** Modelos ativos da prefeitura, para o "Novo cronograma" (entrega 2; só no D1). */
+  listarModelosCronograma?(): Promise<{ id: string; tipo_obra: string; nome: string; tarefas: number }[]>;
   /** Envolvidos e recursos ativos das tarefas ativas do cronograma (E20; só no D1). */
   listarItensCronograma?(cronogramaId: string): Promise<ItensCronograma>;
   /** Inclui, altera ou remove um envolvido/recurso de tarefa e grava o evento no mesmo lote; vale só se a versão do cronograma for a lida (E20; só no D1). */

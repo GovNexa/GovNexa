@@ -16,7 +16,7 @@ export const MODULOS: { id: ModuloId; nome: string; descricao: string; ativo: bo
 /** Telas de cada visão, na ordem do menu (slug '' = /plataforma/). Toda tela do catálogo fica em exatamente um lugar. */
 export const ITENS_DA_VISAO: Record<Exclude<ModuloId, 'licitacoes'>, readonly string[]> = {
   gerencial: ['', 'projetos-carteira', 'gestao', 'gestao-licitacoes', 'projetos-kanban', 'projetos-gantt'],
-  governanca: ['gestao-equipe', 'projetos', 'projetos-cronogramas', 'gestao-responsaveis', 'projetos-parado', 'gestao-inconsistencias', 'projetos-pendencias', 'projetos-reuniao', 'projetos-sala', 'projetos-log', 'gestao-alertas', 'projetos-sei'],
+  governanca: ['gestao-equipe', 'projetos', 'projetos-cronogramas', 'minhas-tarefas', 'gestao-responsaveis', 'projetos-parado', 'gestao-inconsistencias', 'projetos-pendencias', 'projetos-reuniao', 'projetos-sala', 'projetos-log', 'gestao-alertas', 'projetos-sei'],
   convenios: ['convenios', 'captacao', 'captacao-acompanhamento', 'captacao-alertas', 'captacao-oportunidades', 'captacao-projetos', 'captacao-comparativo', 'captacao-qualidade'],
   conta: ['usuarios', 'projetos-fluxo', 'gestao-whatsapp', 'relatorios', 'perfil', 'configuracoes'],
 };
@@ -78,6 +78,7 @@ export const NOVOS_MODULOS = [
   },
   tela('gestao-equipe', 'Painel da equipe', 'Gestão', 'govnexa-equipe'),
   tela('gestao-inconsistencias', 'Inconsistências de dados', 'Gestão', 'govnexa-inconsistencias'),
+  tela('minhas-tarefas', 'Minhas tarefas', 'Gestão', 'govnexa-minhas-tarefas'),
   tela('gestao-responsaveis', 'Responsáveis', 'Gestão', 'govnexa-responsaveis'),
   tela('gestao-licitacoes', 'Gestão das licitações', 'Gestão', 'govnexa-licitacoes'),
   tela('gestao-whatsapp', 'WhatsApp', 'Gestão', 'govnexa-whatsapp'),

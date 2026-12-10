@@ -128,7 +128,7 @@ export function detalheProjeto(
   secoes.push({
     titulo: 'Histórico',
     itens: recentes.length
-      ? recentes.map((h) => `${dataHoraBr(h.em)} · ${rotuloAcao(h.tipo)} · ${resumoRegistro(h)} · por ${h.autor}`)
+      ? recentes.map((h) => `${dataHoraBr(h.em)} · ${rotuloAcao(h.tipo)} · ${resumoRegistro(h)}${h.origem === 'cronograma' ? '' : ` · por ${h.autor}`}`)
       : ['Nenhuma alteração registrada ainda'],
   });
   links.push({ rotulo: 'Localização', url: hrefFicha(p.id, null, 'localizacao') });

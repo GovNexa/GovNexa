@@ -1,0 +1,154 @@
+---
+import { env } from 'cloudflare:workers';
+import Platform from '../../../layouts/Platform.astro';
+import Voltar from '../../../components/navegacao/Voltar.astro';
+import { hojeEmBrasilia, dataBr, dataHoraBr } from '../../../lib/datas.ts';
+import { lerEquipe } from '../../../lib/cronograma/equipe.ts';
+import { minhasTarefas } from '../../../lib/cronograma/minhas-tarefas.ts';
+import { deslocarDia } from '../../../lib/cronograma/tarefa-acoes.ts';
+import { urlCronograma } from '../../../lib/cronograma/navegacao.ts';
+import { EXTENSOES_ACEITAS } from '../../../lib/documentos/regras.ts';
+import { aquiDe, comVolta, voltaSegura } from '../../../lib/navegacao/volta.ts';
+import { hrefFicha } from '../../../lib/carteira/ficha.ts';
+import { usuarioPode } from '../../../lib/usuarios/index.ts';
+import '../../../styles/equipe-tarefas.css';
+
+export const prerender = false;
+Astro.response.headers.set('Cache-Control', 'private, no-store');
+const usuario = Astro.locals.usuario;
+const permitido = usuarioPode(usuario, 'ver');
+const exemplo = permitido && !Astro.locals.repositorio?.podeGravar;
+const equipe = permitido && !exemplo ? await lerEquipe(env, usuario) : null;
+if (!equipe && !exemplo) Astro.response.status = 403;
+const hoje = hojeEmBrasilia();
+const minimo = deslocarDia(hoje, -30);
+const filtro = Astro.url.searchParams.get('pessoa');
+const { grupos, pessoas, porPessoa } = await minhasTarefas(equipe, usuario, hoje, filtro);
+const gestor = equipe?.ator.perfil === 'gestor' || equipe?.ator.perfil === 'admin';
+const volta = voltaSegura(Astro.url.searchParams.get('volta'), Astro.url.origin);
+const aqui = aquiDe(Astro.url);
+---
+<Platform title="Minhas tarefas" slug="minhas-tarefas">
+  <Voltar slot="contexto" volta={volta} padrao={{ href: '/plataforma/projetos-cronogramas/', texto: 'Voltar para Cronogramas' }} />
+  <div class="equipe-tarefas minhas-tarefas">
+    <header>
+      <h1>Minhas tarefas</h1>
+      <p>Acompanhe as tarefas e os prazos das obras.</p>
+    </header>
+    {!equipe && !exemplo && <p>Sem permissão.</p>}
+    {exemplo && <p>O modo de exemplo não tem tarefas atribuídas a usuários.</p>}
+    {porPessoa && <form method="get">
+      {volta && <input type="hidden" name="volta" value={volta} />}
+      <label>Pessoa
+        <select name="pessoa">
+          <option value="" selected={!filtro}>Todas as pessoas visíveis</option>
+          {pessoas.map((p) => <option value={p.id} selected={p.id === filtro}>{p.nome}</option>)}
+        </select>
+      </label>
+      <button type="submit">Filtrar</button>
+    </form>}
+    {porPessoa && filtro && !pessoas.some((p) => p.id === filtro) && <p>Pessoa fora da sua lista.</p>}
+    {(equipe || exemplo) && grupos.map(({ titulo, tarefas }) => (
+      <section class="card">
+        <h2>{titulo}</h2>
+        {!tarefas.length && <p>Nenhuma tarefa neste período.</p>}
+        {tarefas.map((t) => (
+          <article>
+            <h3>{t.nome}</h3>
+            <p><a href={hrefFicha(t.projeto_id, aqui)}>{t.obra}</a> · {t.fase || 'Sem fase'}</p>
+            {porPessoa && <p>{t.responsavel_usuario_id ? equipe?.pessoas.get(t.responsavel_usuario_id)?.nome ?? 'Responsável inativo' : 'Sem responsável'}</p>}
+            <p>
+              {t.fim_previsto && <>Prazo <time datetime={t.fim_previsto}>{dataBr(t.fim_previsto)}</time> · </>}
+              {t.fim_real ? <>Concluída em <time datetime={t.fim_real}>{dataBr(t.fim_real)}</time></>
+                : t.inicio_real ? <>Iniciada em <time datetime={t.inicio_real}>{dataBr(t.inicio_real)}</time></> : 'A iniciar'}
+            </p>
+            <a href={comVolta(urlCronograma(t.cronograma_id, { aba: 'tarefas', tarefa: t.id }), aqui)}>Ver no cronograma</a>
+            <details>
+              <summary>Ações, comentários e comprovantes</summary>
+              {!t.fim_real && <form data-astro-reload method="post" action="/plataforma/tarefa/acao/" data-tarefa="acao" data-id={t.id} data-revisao={t.revisao}>
+                <label>Data <input name="data" type="date" min={minimo} max={hoje} value={hoje} required /></label>
+                {!t.inicio_real && <button type="submit" name="acao" value="iniciar">Iniciar</button>}
+                <button type="submit" name="acao" value="concluir">Concluir</button>
+                <span role="status"></span>
+              </form>}
+              {t.fim_real && gestor && <form data-astro-reload method="post" action="/plataforma/tarefa/acao/" data-tarefa="acao" data-id={t.id} data-revisao={t.revisao}>
+                <label>Motivo da reabertura <textarea name="motivo" maxlength="2000" required></textarea></label>
+                <button type="submit" name="acao" value="reabrir">Reabrir</button>
+                <span role="status"></span>
+              </form>}
+              {t.comentarios.length > 0 && <ul>
+                {t.comentarios.map((c) => <li><time datetime={c.em}>{dataHoraBr(c.em)}</time><p class="comentario">{c.texto}</p></li>)}
+              </ul>}
+              <form data-astro-reload method="post" action="/plataforma/tarefa/acao/" data-tarefa="acao" data-id={t.id}>
+                <label>Comentário <textarea name="comentario" maxlength="2000" required></textarea></label>
+                <button type="submit" name="acao" value="comentar">Comentar</button>
+                <span role="status"></span>
+              </form>
+              {t.anexos.length > 0 && <ul>
+                {t.anexos.map((a) => <li>
+                  <a href={`/plataforma/tarefa/anexo/${encodeURIComponent(a.id)}/`}>{a.nome_original}</a>
+                  {a.removivel && <form data-astro-reload method="post" action="/plataforma/tarefa/anexo/" enctype="multipart/form-data" data-tarefa="anexo" data-id={a.id}>
+                    <button type="submit" name="acao" value="remover">Remover comprovante</button>
+                    <span role="status"></span>
+                  </form>}
+                </li>)}
+              </ul>}
+              <form data-astro-reload method="post" action="/plataforma/tarefa/anexo/" enctype="multipart/form-data" data-tarefa="anexo" data-id={t.id}>
+                <label>Comprovante (até 25 MB) <input name="arquivo" type="file" accept={EXTENSOES_ACEITAS.map((ext) => `.${ext}`).join(',')} required /></label>
+                <button type="submit" name="acao" value="enviar">Anexar</button>
+                <span role="status"></span>
+              </form>
+            </details>
+          </article>
+        ))}
+      </section>
+    ))}
+  </div>
+</Platform>
+<script>
+  document.addEventListener('submit', async (event) => {
+    const form = event.target;
+    if (!(form instanceof HTMLFormElement) || !form.dataset.tarefa) return;
+    event.preventDefault();
+    const botao = event.submitter;
+    if (!(botao instanceof HTMLButtonElement)) return;
+    const status = form.querySelector('[role="status"]');
+    if (!status) return;
+    const tipo = form.dataset.tarefa;
+    const id = form.dataset.id;
+    const acao = botao.value;
+    const campos = new FormData(form);
+    let pedido: RequestInit;
+    if (tipo === 'acao') {
+      pedido = { headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({
+        ...Object.fromEntries(campos), acao, tarefa_id: id, revisao: Number(form.dataset.revisao),
+      }) };
+    } else {
+      campos.set('dados', JSON.stringify(acao === 'remover' ? { acao, id } : { acao, tarefa_id: id }));
+      pedido = { body: campos };
+    }
+    const botoes = [...form.querySelectorAll('button')];
+    botoes.forEach((b) => b.disabled = true);
+    status.textContent = 'Enviando…';
+    try {
+      const r = await fetch(`/plataforma/tarefa/${tipo}/`, { ...pedido, method: 'POST' });
+      const resultado = await r.json();
+      if (r.ok && resultado.ok) {
+        window.location.reload();
+        return;
+      }
+      status.textContent = typeof resultado.erro === 'string' ? resultado.erro : 'Não foi possível salvar.';
+    } catch {
+      status.textContent = 'Não foi possível salvar. Tente de novo.';
+    }
+    botoes.forEach((b) => b.disabled = false);
+  });
+</script>
+<style>
+  .minhas-tarefas article { min-width: 0; border-block-start: 1px solid currentColor; padding-block: .75rem; }
+  .minhas-tarefas details { margin-block-start: .5rem; }
+  .minhas-tarefas details form { margin-block: .75rem; }
+  .minhas-tarefas p { margin-block: .25rem; }
+  .minhas-tarefas textarea { min-height: 4em; max-width: 100%; width: min(22rem, 100%); }
+  .comentario { white-space: pre-wrap; }
+</style>

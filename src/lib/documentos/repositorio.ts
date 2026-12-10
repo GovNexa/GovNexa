@@ -1,5 +1,6 @@
 // Documentos de projeto no D1 da prefeitura. Toda consulta filtra prefeitura_id; nada é apagado (remoção só lógica).
 import type { BancoD1 } from '../repositorio/d1.ts';
+import { CONTAGEM_ENVIOS, ERRO_LIMITE_ENVIOS, LIMITE_ENVIOS_POR_HORA, parametrosEnvios } from './limite-envios.ts';
 
 export interface Documento {
   id: string; projeto_id: string; nome_original: string; tipo_mime: string; tamanho_bytes: number;
@@ -16,9 +17,9 @@ export interface RepositorioDocumentos {
   obter(id: string): Promise<DocumentoComChave | null>;
   /** Documento ativo do mesmo projeto com o mesmo conteúdo (evita enviar o mesmo arquivo duas vezes). */
   duplicado(projetoId: string, sha256: string): Promise<Documento | null>;
-  registrar(d: NovoDocumento): Promise<void>;
+  registrar(d: NovoDocumento, cota?: { usuario: string; desde: string }): Promise<void>;
   /** Quantos envios essa pessoa fez desde o instante informado (limite por hora). */
-  enviosDesde(autor: string, desdeIso: string): Promise<number>;
+  enviosDesde(autor: string, desdeIso: string, usuario?: string): Promise<number>;
   /** Marca como removido; false se já estava removido ou não existe. */
   remover(id: string, autor: string): Promise<boolean>;
   /** Tipos ATIVOS da prefeitura, na ordem de exibição. */
@@ -47,14 +48,19 @@ export function criarRepositorioDocumentos(db: BancoD1, prefeituraId: number): R
     duplicado: (projetoId, sha256) =>
       db.prepare(`SELECT ${COLUNAS} FROM documento WHERE prefeitura_id = ? AND projeto_id = ? AND sha256 = ? AND removido_em IS NULL`)
         .bind(prefeituraId, projetoId, sha256).first<Documento>(),
-    async registrar(d) {
-      await db.batch([db.prepare(
-        'INSERT INTO documento (id, prefeitura_id, projeto_id, nome_original, chave_r2, tipo_mime, tamanho_bytes, sha256, enviado_por, tipo_codigo) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)',
-      ).bind(d.id, prefeituraId, d.projeto_id, d.nome_original, d.chave_r2, d.tipo_mime, d.tamanho_bytes, d.sha256, d.enviado_por, d.tipo_codigo ?? null)]);
+    async registrar(d, cota) {
+      const valores = [d.id, prefeituraId, d.projeto_id, d.nome_original, d.chave_r2, d.tipo_mime, d.tamanho_bytes, d.sha256, d.enviado_por, d.tipo_codigo ?? null];
+      const [r] = await db.batch([db.prepare(`
+        INSERT INTO documento (id, prefeitura_id, projeto_id, nome_original, chave_r2, tipo_mime, tamanho_bytes, sha256, enviado_por, tipo_codigo)
+        SELECT ?, ?, ?, ?, ?, ?, ?, ?, ?, ? ${cota ? `WHERE ${CONTAGEM_ENVIOS} < ?` : ''}
+      `).bind(...valores, ...(cota ? [...parametrosEnvios(prefeituraId, d.enviado_por, cota.usuario, cota.desde), LIMITE_ENVIOS_POR_HORA] : []))]);
+      if (cota && r?.meta?.changes !== 1) throw new Error(ERRO_LIMITE_ENVIOS);
     },
-    async enviosDesde(autor, desdeIso) {
-      const r = await db.prepare('SELECT count(*) AS n FROM documento WHERE prefeitura_id = ? AND enviado_por = ? AND enviado_em >= ?')
-        .bind(prefeituraId, autor, desdeIso).first<{ n: number }>();
+    async enviosDesde(autor, desdeIso, usuario) {
+      const q = usuario
+        ? db.prepare(`SELECT ${CONTAGEM_ENVIOS} AS n`).bind(...parametrosEnvios(prefeituraId, autor, usuario, desdeIso))
+        : db.prepare('SELECT count(*) AS n FROM documento WHERE prefeitura_id = ? AND enviado_por = ? AND enviado_em >= ?').bind(prefeituraId, autor, desdeIso);
+      const r = await q.first<{ n: number }>();
       return Number(r?.n ?? 0);
     },
     async remover(id, autor) {
