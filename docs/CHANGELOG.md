@@ -6,6 +6,7 @@
 - **Não mudou:** banco (sem migração nova), login e configuração de publicação.
 
 ## Tarefas por pessoa, lote L2 (10/12/2026)
+- Revisão de segurança: comprovante repetido responde 409; tarefa sem prazo aparece em "Próximas"; teto de 300 comprovantes ativos por pessoa.
 - **Minhas tarefas** reúne atrasos, prazos desta semana e os próximos 30 dias em horário de Brasília. A semana vai de segunda a domingo e inclui as tarefas concluídas na própria semana. Reaberturas mais antigas seguem pelo editor do cronograma.
 - Iniciar, concluir e reabrir conferem posse e revisão no lote. A conclusão sem início grava as duas datas e registra um evento de conclusão. Comentários ficam no detalhe da tarefa, e o Histórico guarda a indicação e o identificador do registro.
 - Comprovantes compartilham com documentos o limite de 30 envios por hora. Adotado o teto de 30 comprovantes ativos por pessoa em toda a prefeitura. O Histórico registra envio e remoção com o identificador, e o arquivo removido fica indisponível para download.

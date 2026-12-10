@@ -24,7 +24,7 @@ test('Minhas tarefas filtra, registra comentários e comprovantes e cabe em clar
   await expect(page.locator('.minhas-tarefas article')).toHaveCount(0);
   await page.locator('select[name=pessoa]').selectOption('dev-local');
   await Promise.all([page.waitForURL('**/minhas-tarefas/?pessoa=dev-local'), page.getByRole('button', { name: 'Filtrar' }).click()]);
-  for (const grupo of ['Atrasadas', 'Desta semana', 'Próximas (até 30 dias)']) {
+  for (const grupo of ['Atrasadas', 'Desta semana', 'Próximas (até 30 dias) e sem prazo']) {
     await expect(page.getByRole('heading', { name: grupo, exact: true })).toBeVisible();
   }
 
