@@ -13,6 +13,9 @@ export interface TrocaResponsavel {
 
 export interface EtapaCronograma {
   id?: string; // código estável da tarefa (ausente só no JSON de exemplo)
+  responsavel_usuario_id?: string | null;
+  area_id?: string | null;
+  ligacao_id?: string | null;
   trocas?: TrocaResponsavel[]; // histórico de responsável, em ordem de desde, registrado_em, id
   ordem: number; // posição dentro do cronograma (1, 2, 3...)
   nome: string;

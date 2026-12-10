@@ -1,5 +1,5 @@
 ---
-import type { Cronograma, StatusEtapa } from '../../lib/cronograma/tipos.ts';
+import type { Cronograma, EtapaCronograma, StatusEtapa } from '../../lib/cronograma/tipos.ts';
 import '../../styles/responsaveis.css';
 import { tempoNaMao, textoTempoNaMao } from '../../lib/cronograma/responsaveis.ts';
 import { ROTULO_STATUS, statusNaData } from '../../lib/cronograma/visoes.ts';
@@ -11,10 +11,11 @@ import { textoResumoTarefa, type ResumoTarefaItens } from '../../lib/cronograma/
 interface Props {
   cronograma: Cronograma;
   hoje: string;
+  permiteNumeros: (tarefa: EtapaCronograma) => boolean;
   porTarefa?: Map<string, ResumoTarefaItens>;
   volta?: string | null;
 }
-const { cronograma: c, hoje, porTarefa, volta } = Astro.props;
+const { cronograma: c, hoje, porTarefa, volta, permiteNumeros } = Astro.props;
 const ordem: StatusEtapa[] = ['a_fazer', 'inicio_atrasado', 'em_andamento', 'atrasada', 'concluida'];
 const etapas = c.fases.flatMap((f) => f.etapas).map((e) => ({ e, st: statusNaData(e, hoje) }));
 ---
@@ -34,8 +35,8 @@ const etapas = c.fases.flatMap((f) => f.etapas).map((e) => ({ e, st: statusNaDat
               <span>{e.unidade ?? 'Sem unidade'}</span>
               <span>{e.responsavel ?? 'Sem responsável'}</span>
               {e.id && itens && <a href={urlEnvolvidos(c.id, volta ?? null, e.id)} data-cr-card-itens>{itens}</a>}
-              <span>{textoTempoNaMao(tm)}</span>
-              {tm.alerta && <span class={`cr-selo-alerta cr-selo-${tm.alerta}`} title={tm.alerta === 'urgente' ? `Passou do dobro da duração prevista (${e.duracao_prevista} dias)` : `Passou da duração prevista (${e.duracao_prevista} dias)`}>{tm.alerta === 'urgente' ? 'Urgente' : 'Atenção'}</span>}
+              {permiteNumeros(e) && <span>{textoTempoNaMao(tm)}</span>}
+              {permiteNumeros(e) && tm.alerta && <span class={`cr-selo-alerta cr-selo-${tm.alerta}`} title={tm.alerta === 'urgente' ? `Passou do dobro da duração prevista (${e.duracao_prevista} dias)` : `Passou da duração prevista (${e.duracao_prevista} dias)`}>{tm.alerta === 'urgente' ? 'Urgente' : 'Atenção'}</span>}
               <span>Previsto: {br(e.inicio_previsto)} a {br(e.fim_previsto)}</span>
               {e.inicio_real && <span>Real: {br(e.inicio_real)} a {e.fim_real ? br(e.fim_real) : 'em curso'}</span>}
             </li>

@@ -10,7 +10,7 @@ export const PARAMETROS_PASSAGEIROS = ['salvo', 'rf', 'r'] as const;
 const CONTROLE = /[\u0000-\u001f\u007f]/;
 const ID_PROJETO_TELA = /^P-[A-Za-z0-9_-]{1,40}$/;
 /** Rotas que não são telas (gravação, arquivo, CSV, agenda): nunca são destino de volta. */
-const NAO_E_TELA = /^\/plataforma\/(?:documentos-projeto\/(?:arquivo|classificar|enviar|remover)\/|fotos-projeto\/|projeto\/(?:criar|editar|localizacao|mover)\/|localizacao\/buscar\/|usuarios\/acao\/|gestao-inconsistencias\/csv\/|gestao-licitacoes\/(?:gravar|csv|pncp|secretarias\/gravar)\/|agenda\.ics)/;
+const NAO_E_TELA = /^\/plataforma\/(?:documentos-projeto\/(?:arquivo|classificar|enviar|remover)\/|tarefa\/|fotos-projeto\/|projeto\/(?:criar|editar|localizacao|mover)\/|localizacao\/buscar\/|usuarios\/acao\/|gestao-inconsistencias\/csv\/|gestao-licitacoes\/(?:gravar|csv|pncp|secretarias\/gravar)\/|agenda\.ics)/;
 
 /** Caminho interno seguro (pathname + search + hash) ou null. `niveis` limita a volta dentro da volta. */
 export function voltaSegura(candidato: string | null | undefined, origem: string, niveis: number = NIVEIS_VOLTA): string | null {
@@ -76,6 +76,7 @@ const NOMES_TELA: Record<string, string> = {
   '/plataforma/projetos-cronogramas/': 'Cronogramas',
   '/plataforma/projetos-parado/': 'Onde está parado',
   '/plataforma/gestao-inconsistencias/': 'Inconsistências de dados',
+  '/plataforma/minhas-tarefas/': 'Minhas tarefas',
   '/plataforma/gestao-responsaveis/': 'Responsáveis',
   '/plataforma/projetos-pendencias/': 'Pendências de etapa',
   '/plataforma/projetos-reuniao/': 'Reunião semanal',

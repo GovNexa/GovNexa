@@ -24,7 +24,7 @@ export function tarefasEmMaos(cs: Cronograma[], hoje: string, nomes: Map<string,
         const t = tempoNaMao(e, hoje);
         itens.push({
           cronogramaId: c.id, cronograma: c.titulo, projetoId: c.projeto_id, projeto: c.projeto_id ? nomes.get(c.projeto_id) ?? null : null,
-          tarefaId: e.id ?? null, tarefa: e.nome, fase: f.nome, responsavel: texto(t.responsavel), unidade: texto(t.unidade),
+          tarefaId: e.id ?? null, tarefa: e.nome, fase: f.nome, responsavel: texto(e.responsavel_usuario_id ? e.responsavel : t.responsavel), unidade: texto(e.area_id || e.responsavel_usuario_id ? e.unidade : t.unidade),
           iniciada: t.iniciada, desde: t.desde, diasAtual: t.diasAtual, diasPessoa: t.diasPessoa, diasArea: t.diasArea,
           duracao: e.duracao_prevista, alerta: t.alerta,
         });
@@ -87,7 +87,8 @@ function agrupar(itens: TarefaEmMaos[], por: 'pessoa' | 'area'): LinhaResponsave
     };
   });
   return linhas.sort((a, b) =>
-    (a.chave === SEM ? 1 : 0) - (b.chave === SEM ? 1 : 0) || b.urgente - a.urgente || b.atencao - a.atencao || b.dias - a.dias || a.nome.localeCompare(b.nome, 'pt-BR'));
+    por === 'pessoa' ? a.nome.localeCompare(b.nome, 'pt-BR') :
+      (a.chave === SEM ? 1 : 0) - (b.chave === SEM ? 1 : 0) || b.urgente - a.urgente || b.atencao - a.atencao || b.dias - a.dias || a.nome.localeCompare(b.nome, 'pt-BR'));
 }
 
 export const porPessoa = (itens: TarefaEmMaos[]): LinhaResponsavel[] => agrupar(itens, 'pessoa');
@@ -110,9 +111,9 @@ export function situacaoDoItem(i: TarefaEmMaos): string {
   return i.duracao && i.duracao > 0 ? 'No prazo' : 'Sem duração prevista';
 }
 
-/** Ordem da lista "Tarefas em mãos": mais dias com a pessoa primeiro, depois a tarefa. */
+/** Ordem alfabética por pessoa e tarefa. */
 export const ordenarLista = (itens: TarefaEmMaos[]): TarefaEmMaos[] =>
-  [...itens].sort((a, b) => b.diasPessoa - a.diasPessoa || a.tarefa.localeCompare(b.tarefa, 'pt-BR'));
+  [...itens].sort((a, b) => (a.responsavel ?? ROTULO_SEM_PESSOA).localeCompare(b.responsavel ?? ROTULO_SEM_PESSOA, 'pt-BR') || a.tarefa.localeCompare(b.tarefa, 'pt-BR'));
 
 const CABECALHO_CSV = ['Pessoa', 'Área', 'Tarefa', 'Fase', 'Cronograma', 'Projeto', 'Com a pessoa desde', 'Dias com a pessoa (agora)', 'Dias com a pessoa (total na tarefa)', 'Duração prevista (dias)', 'Situação'];
 
@@ -127,6 +128,12 @@ export function paraCsvResponsaveis(itens: TarefaEmMaos[]): string {
   }
   return `${linhas.join('\r\n')}\r\n`;
 }
+export function paraCsvAreas(areas: LinhaResponsavel[]): string {
+  const linhas = [['Área', 'Em andamento', 'A iniciar', 'Dias na área', 'Atenção', 'Urgente'],
+    ...areas.map((a) => [a.nome, a.emAndamento, a.aIniciar, a.dias, a.atencao, a.urgente])];
+  return linhas.map((l) => l.map(celula).join(';')).join('\r\n') + '\r\n';
+}
+
 export const nomeArquivoCsvResponsaveis = (hoje: string): string => `responsaveis-govnexa-${hoje}.csv`;
 
 /** Os dados do painel já filtrados (as três listas), usados pela página e pelo CSV. */

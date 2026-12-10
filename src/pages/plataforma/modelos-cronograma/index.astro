@@ -1,0 +1,118 @@
+---
+// Modelos de cronograma por tipo de obra (entrega 2): só o administrador.
+import { env } from 'cloudflare:workers';
+import Platform from '../../../layouts/Platform.astro';
+import Voltar from '../../../components/navegacao/Voltar.astro';
+import { lerEquipe, type Equipe } from '../../../lib/cronograma/equipe.ts';
+import { lerFormularioEquipe } from '../../../lib/cronograma/equipe-http.ts';
+import { gravarModelo, lerModelos } from '../../../lib/cronograma/modelos.ts';
+import { LIMITE_CORPO_MODELO, tarefasEmTexto, TIPOS_OBRA } from '../../../lib/cronograma/modelos-regras.ts';
+import { limitadorDoAmbiente } from '../../../lib/seguranca/limite.ts';
+import { usuarioPode } from '../../../lib/usuarios/index.ts';
+import { voltaSegura } from '../../../lib/navegacao/volta.ts';
+import '../../../styles/equipe-tarefas.css';
+
+export const prerender = false;
+Astro.response.headers.set('Cache-Control', 'private, no-store');
+const usuario = Astro.locals.usuario;
+const permitido = usuarioPode(usuario, 'gerir_modelos');
+let equipe: Equipe | null = null;
+let erro = '';
+let enviado: URLSearchParams | null = null;
+if (Astro.request.method === 'POST') {
+  const pedido = await lerFormularioEquipe(Astro.request, usuario, async () => {
+    if (!permitido) return false;
+    equipe = await lerEquipe(env, usuario);
+    return equipe === null ? !Astro.locals.repositorio?.podeGravar : equipe.ator.perfil === 'admin';
+  }, limitadorDoAmbiente(env), LIMITE_CORPO_MODELO);
+  if ('erro' in pedido) {
+    Astro.response.status = pedido.status;
+    erro = pedido.erro;
+  } else if (!equipe) {
+    Astro.response.status = 503;
+    erro = 'Gravação indisponível neste ambiente.';
+  } else {
+    const r = await gravarModelo(equipe, pedido.campos);
+    if (r.status === 200) return Astro.redirect(Astro.url.pathname, 303);
+    Astro.response.status = r.status;
+    erro = r.erro;
+    enviado = pedido.campos;
+  }
+}
+equipe = permitido ? await lerEquipe(env, usuario) : null;
+const pode = permitido && (equipe ? equipe.ator.perfil === 'admin' : !Astro.locals.repositorio?.podeGravar);
+if (!pode && !erro) Astro.response.status = 403;
+const modelos = pode && equipe ? await lerModelos(equipe) : [];
+const areas = equipe?.areas ?? [];
+const ativos = modelos.filter((m) => m.ativo === 1);
+const desativados = modelos.filter((m) => m.ativo !== 1);
+const valor = (m: string, campo: string, padrao: string) => (enviado && (enviado.get('modelo') ?? '') === m ? enviado.get(campo) ?? padrao : padrao);
+const novoAberto = !!enviado && !enviado.get('modelo');
+---
+<Platform title="Modelos de cronograma" slug="projetos-cronogramas">
+  <Voltar slot="contexto" volta={voltaSegura(Astro.url.searchParams.get('volta'), Astro.url.origin)} padrao={{ href: '/plataforma/projetos-cronogramas/', texto: 'Cronogramas' }} />
+  <div class="equipe-tarefas">
+    <h1>Modelos de cronograma</h1>
+    {erro && <p role="alert">{erro}</p>}
+    {!pode ? <p>Sem permissão.</p> : !equipe ? <p>Os modelos estão disponíveis quando o banco da prefeitura está conectado.</p> : (
+      <>
+        <p>Cada modelo vale para um tipo de obra. Escreva uma tarefa por linha: <strong>Fase; Nome; Dias; Área</strong> (a área é opcional). Também é possível colar quatro colunas de uma planilha. As tarefas acontecem em sequência, em dias corridos.</p>
+        <details class="card" open={novoAberto}>
+          <summary>Novo modelo</summary>
+          <form method="post" data-astro-reload data-modelo-novo>
+            <label>Tipo de obra
+              <select name="tipo_obra" required>
+                <option value="">Selecione</option>
+                {TIPOS_OBRA.map((t) => <option value={t} selected={valor('', 'tipo_obra', '') === t}>{t}</option>)}
+              </select>
+            </label>
+            <label>Nome do modelo <input name="nome" maxlength="120" required value={valor('', 'nome', '')} /></label>
+            <label class="modelo-campos">Tarefas <textarea name="tarefas" rows="8" required placeholder="Projeto; Levantamento no local; 5">{valor('', 'tarefas', '')}</textarea></label>
+            <button name="acao" value="salvar" type="submit" class="primary">Criar modelo</button>
+          </form>
+        </details>
+        {ativos.length === 0 && <p>Nenhum modelo ativo.</p>}
+        {ativos.map((m) => (
+          <section class="card" data-modelo={m.id}>
+            <h2>{m.nome}</h2>
+            <p>{m.tipo_obra} · {m.tarefas.length} {m.tarefas.length === 1 ? 'tarefa' : 'tarefas'}</p>
+            <details open={enviado?.get('modelo') === m.id}>
+              <summary>Editar</summary>
+              <form method="post" data-astro-reload>
+                <input type="hidden" name="modelo" value={m.id} />
+                <label>Tipo de obra
+                  <select name="tipo_obra" required>
+                    {TIPOS_OBRA.map((t) => <option value={t} selected={valor(m.id, 'tipo_obra', m.tipo_obra) === t}>{t}</option>)}
+                  </select>
+                </label>
+                <label>Nome do modelo <input name="nome" maxlength="120" required value={valor(m.id, 'nome', m.nome)} /></label>
+                <label class="modelo-campos">Tarefas <textarea name="tarefas" rows="8" required>{valor(m.id, 'tarefas', tarefasEmTexto(m.tarefas, areas))}</textarea></label>
+                <button name="acao" value="salvar" type="submit">Salvar modelo</button>
+              </form>
+            </details>
+            <form method="post" data-astro-reload>
+              <input type="hidden" name="modelo" value={m.id} />
+              <button name="acao" value="desativar" type="submit">Desativar modelo</button>
+            </form>
+          </section>
+        ))}
+        {desativados.length > 0 && (
+          <details class="card">
+            <summary>Modelos desativados</summary>
+            <ul>
+              {desativados.map((m) => (
+                <li>
+                  <form method="post" data-astro-reload>
+                    <span>{m.nome} ({m.tipo_obra})</span>
+                    <input type="hidden" name="modelo" value={m.id} />
+                    <button name="acao" value="ativar" type="submit">Reativar</button>
+                  </form>
+                </li>
+              ))}
+            </ul>
+          </details>
+        )}
+      </>
+    )}
+  </div>
+</Platform>

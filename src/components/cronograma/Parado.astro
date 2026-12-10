@@ -1,4 +1,6 @@
 ---
+import { env } from 'cloudflare:workers';
+import { cronogramasNoEscopo, escopoPessoas, lerEquipe, ordemNome } from '../../lib/cronograma/equipe.ts';
 import { hojeEmBrasilia } from '../../lib/datas.ts';
 import '../../styles/carteira.css';
 import { carregarCronogramas } from '../../lib/cronograma/carga.ts';
@@ -7,7 +9,12 @@ import { travadasPorUnidade } from '../../lib/cronograma/dependencias.ts';
 
 const hoje = hojeEmBrasilia();
 const cronogramas = carregarCronogramas().cronogramas;
-const { porUnidade, porResponsavel } = ondeEstaParado(cronogramas, hoje);
+const equipe = await lerEquipe(env, Astro.locals.usuario);
+const escopo = escopoPessoas(Astro.locals.usuario, equipe, !Astro.locals.repositorio?.podeGravar);
+const { porUnidade } = ondeEstaParado(cronogramas, hoje);
+const porResponsavel = escopo.porPessoa
+  ? ondeEstaParado(cronogramasNoEscopo(equipe ? await Astro.locals.repositorio.listarCronogramas() : cronogramas, escopo.permite, equipe), hoje).porResponsavel.sort((a, b) => ordemNome(a.responsavel, b.responsavel))
+  : [];
 const travadas = travadasPorUnidade(cronogramas, itensParados(cronogramas, hoje));
 const dias = (n: number) => `${n} dia${n === 1 ? '' : 's'}`;
 ---
@@ -28,7 +35,7 @@ const dias = (n: number) => `${n} dia${n === 1 ? '' : 's'}`;
       </div>
     )}
   </section>
-  <section class="cr-parado-sec" aria-labelledby="pr-resp">
+  {escopo.porPessoa && <section class="cr-parado-sec" aria-labelledby="pr-resp">
     <h2 id="pr-resp">Por responsável</h2>
     {porResponsavel.length === 0 ? <p>Nenhuma etapa parada na data de hoje.</p> : (
       <div class="table-wrap">
@@ -43,5 +50,5 @@ const dias = (n: number) => `${n} dia${n === 1 ? '' : 's'}`;
         </table>
       </div>
     )}
-  </section>
+  </section>}
 </div>

@@ -110,6 +110,7 @@ test('(f) etapasAfetadas: etapas, transversal, Fluxo atualizado e arquivos sem m
   assert.deepEqual(r2.etapas, ['sala']);
   assert.equal(r2.fluxoAtualizado, true);
   assert.deepEqual(etapasAfetadas(['README.md']), { etapas: [], transversal: [], fluxoAtualizado: false, semMapa: [] });
+  assert.ok(etapasAfetadas(['db/d1/prefeitura/0013_tarefas_por_pessoa.sql']).etapas.includes('planejamento'));
 });
 
 test('(g) E14a: o nó PNCP, o subfluxo pncp e o mapa de impacto', () => {

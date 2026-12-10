@@ -1,0 +1,80 @@
+---
+// Avisos por e-mail simulados (entrega 5, fase A): só o administrador. Nada é enviado.
+import { env } from 'cloudflare:workers';
+import Platform from '../../../layouts/Platform.astro';
+import Voltar from '../../../components/navegacao/Voltar.astro';
+import { gerarResumo, lerAvisos, tetoPrefeituraAtingido, MAX_AVISOS_NA_TELA, DIAS_GUARDA } from '../../../lib/cronograma/avisos.ts';
+import { lerEquipe, type Equipe } from '../../../lib/cronograma/equipe.ts';
+import { lerFormularioEquipe } from '../../../lib/cronograma/equipe-http.ts';
+import { dataHoraBr } from '../../../lib/datas.ts';
+import { limitadorDoAmbiente } from '../../../lib/seguranca/limite.ts';
+import { usuarioPode } from '../../../lib/usuarios/index.ts';
+import { voltaSegura } from '../../../lib/navegacao/volta.ts';
+import '../../../styles/equipe-tarefas.css';
+
+export const prerender = false;
+Astro.response.headers.set('Cache-Control', 'private, no-store');
+const usuario = Astro.locals.usuario;
+const permitido = usuarioPode(usuario, 'gerenciar_usuarios');
+let equipe: Equipe | null = null;
+let erro = '';
+if (Astro.request.method === 'POST') {
+  const pedido = await lerFormularioEquipe(Astro.request, usuario, async () => {
+    if (!permitido) return false;
+    equipe = await lerEquipe(env, usuario);
+    return equipe === null ? !Astro.locals.repositorio?.podeGravar : equipe.ator.perfil === 'admin';
+  }, limitadorDoAmbiente(env));
+  if ('erro' in pedido) {
+    Astro.response.status = pedido.status;
+    erro = pedido.erro;
+  } else if (!equipe) {
+    Astro.response.status = 503;
+    erro = 'Gravação indisponível neste ambiente.';
+  } else if (pedido.campos.get('acao') !== 'resumo') {
+    Astro.response.status = 400;
+    erro = 'Pedido inválido.';
+  } else {
+    const criados = await gerarResumo(equipe);
+    return Astro.redirect(`${Astro.url.pathname}?criados=${criados}`, 303);
+  }
+}
+equipe = permitido ? await lerEquipe(env, usuario) : null;
+const pode = permitido && (equipe ? equipe.ator.perfil === 'admin' : !Astro.locals.repositorio?.podeGravar);
+if (!pode && !erro) Astro.response.status = 403;
+const avisos = pode && equipe ? await lerAvisos(equipe, (env as { ORIGEM_PUBLICA?: string }).ORIGEM_PUBLICA) : [];
+const noTeto = pode && equipe ? await tetoPrefeituraAtingido(equipe) : false;
+const criados = /^\d{1,4}$/.test(Astro.url.searchParams.get('criados') ?? '') ? Number(Astro.url.searchParams.get('criados')) : null;
+const TIPOS: Record<string, string> = { nova: 'Tarefa nova', macroetapa: 'Mudança de etapa', resumo: 'Resumo do dia', prazo: 'Prazo', atrasada: 'Atraso' };
+const ESTADOS: Record<string, string> = { simulado: 'Simulado', descartado: 'Descartado' };
+---
+<Platform title="Avisos por e-mail" slug="areas">
+  <Voltar slot="contexto" volta={voltaSegura(Astro.url.searchParams.get('volta'), Astro.url.origin)} padrao={{ href: '/plataforma/areas/', texto: 'Áreas da equipe' }} />
+  <div class="equipe-tarefas">
+    <h1>Avisos por e-mail (simulação)</h1>
+    {erro && <p role="alert">{erro}</p>}
+    {!pode ? <p>Sem permissão.</p> : !equipe ? <p>Os avisos estão disponíveis quando o banco da prefeitura está conectado.</p> : (
+      <>
+        <p><strong>Nenhum e-mail é enviado.</strong> Esta tela mostra o que seria enviado. Os avisos ficam guardados por até {DIAS_GUARDA} dias.</p>
+        <form method="post" data-astro-reload>
+          <button name="acao" value="resumo" type="submit" class="primary">Gerar resumo de hoje</button>
+        </form>
+        {criados !== null && <p role="status">{criados === 0 ? 'Nenhum resumo novo para hoje.' : `Resumos gerados: ${criados}.`}</p>}
+        {noTeto && <p role="alert">Teto diário da prefeitura atingido: novos avisos de hoje não são registrados.</p>}
+        {avisos.length === 0 && <p>Nenhum aviso.</p>}
+        {avisos.length === MAX_AVISOS_NA_TELA && <p>Mostrando os {MAX_AVISOS_NA_TELA} avisos mais recentes.</p>}
+        {avisos.map((a) => (
+          <section class="card" data-aviso={a.tipo}>
+            <h2>{a.mensagem?.assunto ?? TIPOS[a.tipo]}</h2>
+            <p>Para: {a.pessoa} · {TIPOS[a.tipo]}{a.antigo ? '' : ` · ${ESTADOS[a.estado] ?? a.estado}`} · {dataHoraBr(a.criado_em)}</p>
+            {a.antigo ? null : a.mensagem ? (
+              <>
+                <ul>{a.mensagem.linhas.map((l) => <li>{l}</li>)}</ul>
+                <p>Link: {a.mensagem.link}</p>
+              </>
+            ) : <p>Não seria enviado: a pessoa está inativa ou a tarefa já não está aberta com ela.</p>}
+          </section>
+        ))}
+      </>
+    )}
+  </div>
+</Platform>

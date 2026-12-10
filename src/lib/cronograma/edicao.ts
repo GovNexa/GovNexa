@@ -4,6 +4,8 @@ import { ID_FICHA } from '../carteira/ficha.ts';
 import { texto } from '../carteira/cadastro.ts';
 import type { RepositorioProjetos } from '../repositorio/tipos.ts';
 import { usuarioPode, type Usuario } from '../usuarios/index.ts';
+import type { BancoD1 } from '../repositorio/d1.ts';
+import { idEquipe, pessoaAtiva } from './equipe.ts';
 import { hojeEmBrasilia } from '../datas.ts';
 import { CAMPOS_TAREFA, type DadosTarefa, type OperacaoCronograma } from './planejar.ts';
 import { ACOES_ITEM, ehAcaoItem, type OperacaoItem } from './recursos.ts';
@@ -12,7 +14,7 @@ import { normalizarOperacaoItem } from './recursos-regras.ts';
 export const LIMITE_CORPO_CRONOGRAMA = 16_384;
 export const ID_CRONOGRAMA = /^C-[A-Za-z0-9_-]{1,80}$/;
 export const ID_TAREFA = /^(T-[0-9a-f-]{36}|C-[A-Za-z0-9_-]{1,80}#\d{1,4})$/;
-export interface ContextoCronograma { usuario: Usuario; repositorio: RepositorioProjetos }
+export interface ContextoCronograma { usuario: Usuario; repositorio: RepositorioProjetos; central?: BancoD1 }
 export type ResultadoServico<T> = ({ ok: true } & T) | { ok: false; status: number; erro: string; erros?: string[]; existente?: string };
 
 const ehObjeto = (v: unknown): v is Record<string, unknown> => !!v && typeof v === 'object' && !Array.isArray(v);
@@ -65,6 +67,12 @@ export function normalizarPedido(bruto: unknown): { ok: true; revisao: number; o
     const opItem = normalizarOperacaoItem(acao, bruto, idTarefa, erros);
     return erros.length ? { ok: false, erros } : { ok: true, revisao, op: opItem };
   }
+  const usuarioId = (v: unknown) => {
+    if (v === undefined || v === null || v === '') return null;
+    if (idEquipe(v)) return v;
+    erros.push('Usuário inválido.');
+    return null;
+  };
   let op: OperacaoCronograma | null = null;
 
   if (acao === 'incluir_tarefa') {
@@ -79,7 +87,7 @@ export function normalizarPedido(bruto: unknown): { ok: true; revisao: number; o
       inicio_real: data(t.inicio_real, 'Início real'), fim_real: data(t.fim_real, 'Fim real'),
       responsavel: texto(t.responsavel, 120), unidade: texto(t.unidade, 80),
     };
-    op = { acao, tarefa };
+    op = { acao, tarefa, para_usuario_id: usuarioId(bruto.para_usuario_id ?? t.para_usuario_id) };
   } else if (acao === 'editar_tarefa') {
     const tarefa_id = idTarefa(bruto.tarefa_id);
     const enviados = ehObjeto(bruto.campos) ? bruto.campos : {};
@@ -95,14 +103,15 @@ export function normalizarPedido(bruto: unknown): { ok: true; revisao: number; o
       } else if (c === 'duracao_prevista') campos[c] = dur(v);
       else campos[c] = data(v, ROTULO_CAMPO[c]);
     }
-    op = { acao, tarefa_id, campos };
+    const motivo = texto(bruto.motivo, 500, true);
+    op = { acao, tarefa_id, campos, ...(motivo ? { motivo } : {}) };
   } else if (acao === 'trocar_responsavel') {
     const tarefa_id = idTarefa(bruto.tarefa_id);
     const desdeBruto = dataIso(bruto.desde);
     if (!desdeBruto) erros.push('Data da troca: data inválida.');
     op = {
       acao, tarefa_id, para_responsavel: texto(bruto.para_responsavel, 120), para_unidade: texto(bruto.para_unidade, 80),
-      desde: desdeBruto ?? '', motivo: texto(bruto.motivo, 500, true),
+      para_usuario_id: usuarioId(bruto.para_usuario_id), desde: desdeBruto ?? '', motivo: texto(bruto.motivo, 500, true),
     };
   } else if (acao === 'reordenar') {
     const ids = bruto.ids;
@@ -132,8 +141,23 @@ export async function gravarCronograma(
     if (ri.codigo === 'conflito') return { ok: false, status: 409, erro: 'O cronograma foi alterado por outra pessoa. Recarregue a página e tente de novo.' };
     return { ok: false, status: 400, erro: ri.erro, erros: [ri.erro] };
   }
-  const r = await c.repositorio.gravarCronograma!(cronogramaId, n.revisao, n.op as OperacaoCronograma, { autor: c.usuario.email, agora, hoje });
+  const op = n.op as OperacaoCronograma;
+  const prefeitura = c.usuario.prefeitura_id;
+  if (prefeitura !== c.repositorio.prefeituraId) return { ok: false, status: 403, erro: 'Sem permissão.' };
+  const ator = c.central ? await pessoaAtiva(c.central, prefeitura, c.usuario.id) : null;
+  if (c.central && (!ator || ator.perfil === 'leitura')) return { ok: false, status: 403, erro: 'Sem permissão.' };
+  if ((op.acao === 'incluir_tarefa' || op.acao === 'trocar_responsavel') && op.para_usuario_id) {
+    const pessoa = c.central && await pessoaAtiva(c.central, prefeitura, op.para_usuario_id);
+    if (!pessoa) return { ok: false, status: 400, erro: 'Escolha um usuário ativo da prefeitura.' };
+    if (op.acao === 'incluir_tarefa') op.tarefa.responsavel = texto(pessoa.nome, 120) ?? pessoa.id;
+    else op.para_responsavel = texto(pessoa.nome, 120) ?? pessoa.id;
+  }
+  const r = await c.repositorio.gravarCronograma!(cronogramaId, n.revisao, op, {
+    autor: c.usuario.email, autorUsuario: c.usuario.id, agora, hoje,
+    podeReabrir: ator?.perfil === 'admin' || ator?.perfil === 'gestor',
+  });
   if (r.ok) return { ok: true, mudou: r.mudou, revisao: r.revisao, ...(r.tarefa_id ? { tarefa_id: r.tarefa_id } : {}) };
+  if (r.codigo === 'proibido') return { ok: false, status: 403, erro: r.erro };
   if (r.codigo === 'inexistente') return { ok: false, status: 404, erro: r.erro };
   if (r.codigo === 'conflito') return { ok: false, status: 409, erro: 'O cronograma foi alterado por outra pessoa. Recarregue a página e tente de novo.' };
   return { ok: false, status: 400, erro: r.erro, erros: [r.erro] };
@@ -151,8 +175,18 @@ export async function criarCronograma(c: ContextoCronograma, bruto: unknown, rel
     if (!projeto) return { ok: false, status: 404, erro: 'Projeto não encontrado.' };
     titulo = texto(projeto.nome, 200) ?? projetoId;
   }
-  const r = await c.repositorio.criarCronograma!({ projeto_id: projetoId, titulo }, { autor: c.usuario.email, agora: relogio?.agora ?? new Date().toISOString() });
+  // Entrega 2: do modelo só vêm o código e a data de início; as tarefas são lidas no servidor.
+  let modelo: { id: string; inicio: string } | undefined;
+  if (bruto.modelo_id !== undefined && bruto.modelo_id !== null && bruto.modelo_id !== '') {
+    const inicio = dataIso(bruto.data_inicio);
+    const erro = !idEquipe(bruto.modelo_id) ? 'Modelo inválido.'
+      : !inicio || inicio < '2000-01-01' || inicio > '2100-12-31' ? 'Informe a data de início do modelo.' : null;
+    if (erro) return { ok: false, status: 400, erro, erros: [erro] };
+    modelo = { id: bruto.modelo_id as string, inicio: inicio! };
+  }
+  const r = await c.repositorio.criarCronograma!({ projeto_id: projetoId, titulo, ...(modelo ? { modelo } : {}) }, { autor: c.usuario.email, agora: relogio?.agora ?? new Date().toISOString() });
   if (r.ok) return { ok: true, id: r.id };
+  if (r.codigo === 'invalido') return { ok: false, status: 400, erro: r.erro, erros: [r.erro] };
   if (r.codigo === 'inexistente') return { ok: false, status: 404, erro: r.erro };
   return { ok: false, status: 409, erro: r.erro, ...(r.existente ? { existente: r.existente } : {}) };
 }
