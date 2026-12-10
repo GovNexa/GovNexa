@@ -13,14 +13,14 @@ export const nomeXlsx = (nomeCsv: string): string => nomeCsv.replace(/\.csv$/, '
 const ESTILO = { normal: 0, cabecalho: 1, dinheiro: 2, textoComSinal: 3 } as const;
 const LIMITE_CELULA = 32767;
 // Fora do XML 1.0: caracteres de controle (menos tabulação e quebras de linha), substitutos soltos, U+FFFE e U+FFFF.
-const INVALIDOS = /[^\t\n\r -퟿-�\u{10000}-\u{10FFFF}]/gu;
+const INVALIDOS = /[^\t\n\r\u0020-\uD7FF\uE000-\uFFFD\u{10000}-\u{10FFFF}]/gu;
 
 export function escaparXml(v: string): string {
   return v.replace(INVALIDOS, '').replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;').replaceAll('"', '&quot;').replaceAll('\r', '&#13;');
 }
 
 function textoDaCelula(v: string): string {
-  let s = v.replace(INVALIDOS, '').slice(0, LIMITE_CELULA);
+  let s = v.replace(INVALIDOS, '').slice(0, LIMITE_CELULA).replace(INVALIDOS, ''); // o corte pode partir um emoji ao meio
   // O Excel lê "_xHHHH_" como caractere codificado; o sublinhado é codificado para o texto aparecer como foi escrito.
   s = s.replace(/_(?=x[0-9A-Fa-f]{4}_)/g, '_x005F_');
   return escaparXml(s);

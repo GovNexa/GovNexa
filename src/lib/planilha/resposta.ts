@@ -7,7 +7,7 @@ export type Formato = 'csv' | 'xlsx';
 export function respostaExportacao(formato: Formato, tabela: Tabela, nomeCsv: string, aba: string, cabecalhos: Record<string, string>): Response {
   const csv = formato === 'csv';
   // No CSV, a marca inicial (BOM) faz o Excel abrir o arquivo em UTF-8; o código-fonte continua sem BOM.
-  return new Response(csv ? `﻿${paraCsvTabela(tabela)}` : gerarXlsx(tabela, aba), {
+  return new Response(csv ? `\uFEFF${paraCsvTabela(tabela)}` : gerarXlsx(tabela, aba), {
     headers: {
       ...cabecalhos,
       ...(csv ? {} : { 'X-Content-Type-Options': 'nosniff' }),
