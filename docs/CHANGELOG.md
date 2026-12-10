@@ -6,6 +6,17 @@
 - Mesma permissão e mesmo isolamento por prefeitura do Painel; nenhum dado por pessoa.
 - **Não mudou:** banco (sem migração), gravações, login e configuração.
 
+## Publicação do pacote tarefas por pessoa (10/12/2026)
+- 10/12/2026: pacote tarefas por pessoa (#86-#91) publicado em produção, com a migração 0013 aplicada; avisos por e-mail seguem simulados.
+
+## Lista de obras do mapa sem rolagem horizontal (10/12/2026)
+- Em telas de até 1100px, a lista "Ver as obras em lista" do mapa (`/plataforma/gestao/`) mostra um cartão por obra, com o nome de cada campo; antes sobrava 37px em 390px e a página estourava 77px em 768px (`MapaObras.astro` e `mapa.css`).
+- **Não mudou:** o desktop, os dados e os filtros.
+
+## Qualidade dos dados sem rolagem horizontal (10/12/2026)
+- A mensagem de erro de uma coleta traz um endereço de internet sem espaços, que alargava a tabela de `/plataforma/captacao-qualidade/` em 1280px. Células com trecho contínuo de 30 caracteres ou mais passam a poder quebrar (`DataTable.astro` e `visual.css`); o texto continua inteiro.
+- **Não mudou:** dados, coletores, outras células e o teste.
+
 ## Tarefas por pessoa, lote L3 (10/12/2026)
 - **Responsáveis** mostra indicadores em ordem alfabética por pessoa, área da equipe e obra. Cada número abre a lista de tarefas com a obra e os valores estimado e utilizado dos recursos ativos.
 - A conclusão usa o prazo registrado no evento. Sem evento ou prazo gravado, entra em «Concluídas sem registro». Dias parados somam apenas tarefas abertas com mudança de estado ou troca registrada, pela data de Brasília. Comentários ficam à parte e não reiniciam a contagem.
