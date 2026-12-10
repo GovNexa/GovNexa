@@ -140,6 +140,8 @@ test('govnexa: histórico de alterações',async({page})=>{
  // exportar CSV baixa o que está filtrado
  const [baixado]=await Promise.all([page.waitForEvent('download'),page.getByRole('button',{name:'Exportar CSV'}).click()]);
  expect(baixado.suggestedFilename()).toMatch(/^historico-govnexa-\d{4}-\d{2}-\d{2}\.csv$/);
+ const [excel]=await Promise.all([page.waitForEvent('download'),page.getByRole('button',{name:'Exportar Excel'}).click()]);
+ expect(excel.suggestedFilename()).toMatch(/^historico-govnexa-\d{4}-\d{2}-\d{2}\.xlsx$/);
  // pré-filtro pela URL: só o projeto pedido
  await page.goto('/plataforma/projetos-log/?projeto=P-900');
  await expect(page.locator('[data-lg-projeto]')).toHaveValue('P-900');

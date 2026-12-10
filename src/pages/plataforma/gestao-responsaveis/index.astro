@@ -68,6 +68,7 @@ const secoes = painel ? [
       <div class="inc-acoes rp-sem-impressao">
         <button type="button" class="inc-botao" data-rp-imprimir>Imprimir</button>
         <a class="inc-botao" href={urlPainelChefia(painel.filtros, true)} download data-rp-csv>Baixar CSV</a>
+        <a class="inc-botao" href={urlPainelChefia(painel.filtros, 'xlsx')} download data-rp-xlsx>Baixar Excel</a>
       </div>
       {painel.pessoaInvalida && <p role="status" data-rp-aviso-pessoa>Nenhuma tarefa para a pessoa selecionada.</p>}
       {painel.filtroInvalido && <p role="status" data-rp-aviso-area>Nenhuma tarefa para a área ou obra informada.</p>}

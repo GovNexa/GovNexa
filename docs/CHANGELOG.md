@@ -1,5 +1,12 @@
 # Changelog
 
+## Exportação em Excel (10/12/2026)
+- Botão "Baixar Excel" (.xlsx) ao lado do CSV em: relatório de inconsistências, Gestão das licitações, Responsáveis e Envolvidos e recursos do cronograma; "Exportar Excel" no Histórico de alterações. O CSV continua igual.
+- Mesmos dados, filtros, permissões e isolamento por prefeitura do CSV (uma só tabela e uma só rota de dados para os dois formatos). Gerador próprio em `src/lib/planilha/` (ZIP sem compressão + XML), sem dependência nova.
+- Texto é gravado sempre como texto (nunca fórmula); valores em reais, quantidades e dias vão como número; datas seguem como texto em DD/MM/AAAA.
+- Com o pacote tarefas por pessoa: o Excel de **Responsáveis** e o de **Envolvidos e recursos** usam a mesma tabela e o mesmo escopo do CSV atual (Editor e Leitura sem nomes nem números de terceiros). Quando o CSV tem limite de uso e registro no Histórico, o Excel também tem (o texto do registro diz "Excel por pessoa gerado").
+- **Não mudou:** login, middleware, banco, publicação e o conteúdo dos CSV. Ainda não publicado.
+
 ## Tarefas por pessoa, lote L3 (10/12/2026)
 - **Responsáveis** mostra indicadores em ordem alfabética por pessoa, área da equipe e obra. Cada número abre a lista de tarefas com a obra e os valores estimado e utilizado dos recursos ativos.
 - A conclusão usa o prazo registrado no evento. Sem evento ou prazo gravado, entra em «Concluídas sem registro». Dias parados somam apenas tarefas abertas com mudança de estado ou troca registrada, pela data de Brasília. Comentários ficam à parte e não reiniciam a contagem.

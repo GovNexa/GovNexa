@@ -213,7 +213,7 @@ export const NOS: NoFluxo[] = [
     valida: ['Registro imutável'], quem: 'Todos (consulta)',
     situacao: 'disponivel', fase: 'Etapa 1.5', telas: [T.log] },
   { id: 'equipe', raia: 'gestao', linha: 15, tipo: 'tarefa', titulo: 'Painel da equipe e inconsistências',
-    oQue: 'A equipe acompanha o que saiu da tela do prefeito (prazos vencidos, onde está parado, decisões pendentes, alertas e convênios) e corrige os dados pelo relatório de inconsistências, por órgão ou geral, com impressão e CSV.',
+    oQue: 'A equipe acompanha o que saiu da tela do prefeito (prazos vencidos, onde está parado, decisões pendentes, alertas e convênios) e corrige os dados pelo relatório de inconsistências, por órgão ou geral, com impressão, CSV e Excel.',
     valida: ['Campo essencial faltando (órgão, área, valor, macroetapa, datas previstas)', 'Datas fora de ordem e macroetapa vencida', 'SEI inválido e obra fora do mapa', 'Só administrador, gestor e editor veem'], quem: 'Equipe de gestão de portfólio',
     situacao: 'disponivel', fase: 'E10', telas: [T.equipe, T.inconsistencias] },
 ];

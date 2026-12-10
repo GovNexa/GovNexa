@@ -72,16 +72,16 @@ export async function painelDoPedido(env: unknown, usuario: Usuario, repo: Repos
   return { painel: montarPainelChefia(linhas, hoje, busca, equipe, escopo), escopo, equipe };
 }
 
-/** Registra a geração do CSV, respeitando o limite por pessoa. false = limite estourado (a rota responde 429 e não grava). */
+/** Registra a geração do CSV ou do Excel, respeitando o limite por pessoa. false = limite estourado (a rota responde 429 e não grava). */
 export async function registrarCsv(
-  equipe: Equipe | null, filtros: object, limitador: Limitador, email: string,
+  equipe: Equipe | null, filtros: object, limitador: Limitador, email: string, formato: 'csv' | 'xlsx' = 'csv',
 ): Promise<boolean> {
   if (!equipe) return true;
   if (!(await dentroDoLimite(limitador, equipe.prefeitura, email))) return false;
   const { db, prefeitura, ator } = equipe;
   // Nome em texto livre nunca vai para o Histórico, que todos veem.
   const semNomes = JSON.stringify(filtros, (_, v) => typeof v === 'string' && v.startsWith('texto:') ? 'nome sem cadastro' : v);
-  const descricao = `CSV por pessoa gerado por ${ator.id}. Filtros ${semNomes}`;
+  const descricao = `${formato === 'xlsx' ? 'Excel' : 'CSV'} por pessoa gerado por ${ator.id}. Filtros ${semNomes}`;
   await db.batch([db.prepare(`INSERT INTO evento_sistema (prefeitura_id, id, tipo, origem, autor, em, descricao)
     VALUES (?, ?, 'csv_pessoas_gerado', 'cronograma', ?, ?, ?)`)
     .bind(prefeitura, crypto.randomUUID(), ator.id, new Date().toISOString(), descricao)]);

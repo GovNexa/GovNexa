@@ -77,8 +77,9 @@ export function quantidadeTexto(c: number | null): string {
 
 export function decimalCsv(c: number | bigint | null): string {
   if (c === null) return '';
-  const t = BigInt(c);
-  return `${(t / 100n).toString()},${(t % 100n).toString().padStart(2, '0')}`;
+  const v = BigInt(c);
+  const t = v < 0n ? -v : v;
+  return `${v < 0n ? '-' : ''}${(t / 100n).toString()},${(t % 100n).toString().padStart(2, '0')}`;
 }
 
 export function quemEnvolvido(e: { nome: string | null; area: string | null }): string {

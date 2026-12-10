@@ -1,9 +1,10 @@
 import { dataBr, dataHoraBr, hojeEmBrasilia } from '../datas.ts';
-import { celula } from '../log/visoes.ts';
+import { paraCsvTabela } from '../log/visoes.ts';
+import type { Tabela } from '../planilha/xlsx.ts';
 import { areaAtual, ordemNome, type Equipe } from './equipe.ts';
 import { ROTA_RESPONSAVEIS } from './navegacao.ts';
 import { ROTULO_SEM_AREA, ROTULO_SEM_PESSOA, SEM, situacaoDoItem, type TarefaEmMaos } from './painel-responsaveis.ts';
-import { decimalCsv } from './recursos.ts';
+import { dinheiro } from './recursos-csv.ts';
 import { chaveNome } from './responsaveis.ts';
 
 export const METRICAS = {
@@ -183,16 +184,17 @@ export function montarPainelChefia(
   };
 }
 
-export function urlPainelChefia(f: Partial<FiltrosPainel>, csv = false): string {
+export function urlPainelChefia(f: Partial<FiltrosPainel>, saida: boolean | 'xlsx' = false): string {
   const q = new URLSearchParams();
   for (const k of ['area', 'obra', 'pessoa', 'metrica'] as const) if (f[k]) q.set(k, f[k]);
   if (f.propria) q.set('propria', '1');
   if (f.soAlerta) q.set('alerta', '1');
-  return ROTA_RESPONSAVEIS + (csv ? 'csv/' : '') + (q.size ? `?${q}` : '');
+  return ROTA_RESPONSAVEIS + (saida === 'xlsx' ? 'xlsx/' : saida ? 'csv/' : '') + (q.size ? `?${q}` : '');
 }
 
-export function csvPainelChefia(p: ReturnType<typeof montarPainelChefia>): string {
-  const linhas: (string | number)[][] = [
+/** Linhas da exportação: a mesma tabela alimenta o CSV e o Excel, com o mesmo escopo do painel. */
+export function tabelaPainelChefia(p: ReturnType<typeof montarPainelChefia>): Tabela {
+  const linhas: Tabela = [
     ['Grupo', 'Área', 'Obra', 'Pessoa', 'Tarefa', 'Situação', 'Prazo', 'Fim real', 'Último comentário',
       'Fase', 'Cronograma', 'Com a pessoa desde', 'Dias com a pessoa (agora)', 'Dias com a pessoa (total na tarefa)', 'Duração prevista (dias)', 'Situação do tempo',
       ...metricas.map((m) => METRICAS[m]), 'Valor estimado', 'Valor utilizado'],
@@ -211,7 +213,8 @@ export function csvPainelChefia(p: ReturnType<typeof montarPainelChefia>): strin
       t.comentarioEm ? dataHoraBr(t.comentarioEm) : '',
       t.maos?.fase ?? '', t.cronograma, m?.desde ? dataBr(m.desde) : '', m?.iniciada ? m.diasAtual : '', m?.iniciada ? m.diasPessoa : '',
       m?.duracao ?? '', situacaoTempo(t),
-      ...metricas.map((metrica) => (metrica === 'dias' && t.pessoa ? t.dias ?? '' : '')), decimalCsv(t.estimado), decimalCsv(t.utilizado)]);
+      ...metricas.map((metrica) => (metrica === 'dias' && t.pessoa ? t.dias ?? '' : '')), dinheiro(t.estimado), dinheiro(t.utilizado)]);
   }
-  return linhas.map((l) => l.map(celula).join(';')).join('\r\n') + '\r\n';
+  return linhas;
 }
+export const csvPainelChefia = (p: ReturnType<typeof montarPainelChefia>): string => paraCsvTabela(tabelaPainelChefia(p));

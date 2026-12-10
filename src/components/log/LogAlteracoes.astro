@@ -58,6 +58,7 @@ const autores = [...new Set(lista.map((r) => r.autor).filter(Boolean))].sort((a,
     <div class="lg-botoes">
       <button type="button" class="secondary" data-lg-limpar>Limpar</button>
       <button type="button" class="secondary" data-lg-csv>Exportar CSV</button>
+      <button type="button" class="secondary" data-lg-xlsx>Exportar Excel</button>
     </div>
   </form>
   <p class="cart-resumo" role="status" aria-live="polite" data-lg-contador>Carregando registros…</p>
@@ -90,7 +91,8 @@ import { avisar, CHAVE_LOG_SIMULACAO } from '../../lib/carteira/simulacao.ts';
 import type { RegistroLog } from '../../lib/log/tipos.ts';
 import { ID_FICHA, linkFicha } from '../../lib/carteira/ficha.ts';
 import { aquiDe, voltaSegura } from '../../lib/navegacao/volta.ts';
-import { dadosExcecao, dataHoraBr, ehExcecao, filtrarLog, maisRecentes, paraCsv, resumoRegistro, rotuloAcao, rotuloCampo, rotuloOrigem, valorLegivel } from '../../lib/log/visoes.ts';
+import { dadosExcecao, dataHoraBr, ehExcecao, filtrarLog, maisRecentes, paraCsv, tabelaLog, resumoRegistro, rotuloAcao, rotuloCampo, rotuloOrigem, valorLegivel } from '../../lib/log/visoes.ts';
+  import { gerarXlsx, TIPO_XLSX } from '../../lib/planilha/xlsx.ts';
 
 const POR_PAGINA = 25;
 
@@ -288,11 +290,11 @@ document.addEventListener('astro:page-load', () => {
     campoExcecoes.checked = false;
     refiltrar();
   });
-  q<HTMLButtonElement>('[data-lg-csv]').addEventListener('click', () => {
+  const exportar = (extensao: 'csv' | 'xlsx', conteudo: () => Blob) => {
     const d = new Date();
     const dois = (n: number) => String(n).padStart(2, '0');
-    const nome = `historico-govnexa-${d.getFullYear()}-${dois(d.getMonth() + 1)}-${dois(d.getDate())}.csv`;
-    const url = URL.createObjectURL(new Blob(['﻿', paraCsv(filtrados)], { type: 'text/csv;charset=utf-8' }));
+    const nome = `historico-govnexa-${d.getFullYear()}-${dois(d.getMonth() + 1)}-${dois(d.getDate())}.${extensao}`;
+    const url = URL.createObjectURL(conteudo());
     const a = document.createElement('a');
     a.href = url;
     a.download = nome;
@@ -301,7 +303,9 @@ document.addEventListener('astro:page-load', () => {
     a.remove();
     setTimeout(() => URL.revokeObjectURL(url), 1000);
     avisar(`Arquivo ${nome} gerado com ${filtrados.length} registros.`);
-  });
+  };
+  q<HTMLButtonElement>('[data-lg-csv]').addEventListener('click', () => exportar('csv', () => new Blob(['\uFEFF', paraCsv(filtrados)], { type: 'text/csv;charset=utf-8' })));
+  q<HTMLButtonElement>('[data-lg-xlsx]').addEventListener('click', () => exportar('xlsx', () => new Blob([gerarXlsx(tabelaLog(filtrados), 'Histórico')], { type: TIPO_XLSX })));
 
   desenhar();
 });
