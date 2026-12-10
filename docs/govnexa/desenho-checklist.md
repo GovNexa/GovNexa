@@ -358,3 +358,5 @@ Só quando há versão anterior (salvar versão de um modelo):
 - se `meta.changes` do (a) for 0, devolver 409 com o texto de `modelos.ts:12`.
 
 Modelo novo não muda. Caso de teste do repositório: salvar versão de modelo desativado por outra pessoa devolve 409 e nada fica ativo.
+
+Esclarecimento (regra 6 x seção 5): no lote de salvamento, primeiro traduza o erro pela tabela da seção 5 (mensagens específicas, inclusive o limite de 2000 versões). Só os erros de concorrência (violação de único, versão ou modelo anterior mudado) usam o texto de `modelos.ts:12`. A mesma precedência vale para os outros lotes. Erro não previsto não vira 409: segue o tratamento de erro padrão das rotas.
