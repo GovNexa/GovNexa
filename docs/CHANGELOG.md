@@ -1,5 +1,10 @@
 # Changelog
 
+## Tarefas por pessoa, lote L4: modelos de cronograma (10/12/2026)
+- Tela **Modelos de cronograma** (só administrador): modelos por tipo de obra, com uma tarefa por linha (Fase; Nome; Dias; Área). Editar cria uma versão nova e desativa a anterior, porque a migração 0013 não permite apagar linhas.
+- **Novo cronograma** aceita um modelo do tipo da obra e a data de início. Até 200 tarefas são gravadas no mesmo lote do cronograma, em sequência e em dias corridos, com a área padrão. O modelo é lido no servidor, pela prefeitura da sessão. Sem modelo, nada muda.
+- **Não mudou:** banco (sem migração nova), login e configuração de publicação.
+
 ## Tarefas por pessoa, lote L2 (10/12/2026)
 - **Minhas tarefas** reúne atrasos, prazos desta semana e os próximos 30 dias em horário de Brasília. A semana vai de segunda a domingo e inclui as tarefas concluídas na própria semana. Reaberturas mais antigas seguem pelo editor do cronograma.
 - Iniciar, concluir e reabrir conferem posse e revisão no lote. A conclusão sem início grava as duas datas e registra um evento de conclusão. Comentários ficam no detalhe da tarefa, e o Histórico guarda a indicação e o identificador do registro.

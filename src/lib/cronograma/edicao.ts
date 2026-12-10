@@ -175,8 +175,18 @@ export async function criarCronograma(c: ContextoCronograma, bruto: unknown, rel
     if (!projeto) return { ok: false, status: 404, erro: 'Projeto não encontrado.' };
     titulo = texto(projeto.nome, 200) ?? projetoId;
   }
-  const r = await c.repositorio.criarCronograma!({ projeto_id: projetoId, titulo }, { autor: c.usuario.email, agora: relogio?.agora ?? new Date().toISOString() });
+  // Entrega 2: do modelo só vêm o código e a data de início; as tarefas são lidas no servidor.
+  let modelo: { id: string; inicio: string } | undefined;
+  if (bruto.modelo_id !== undefined && bruto.modelo_id !== null && bruto.modelo_id !== '') {
+    const inicio = dataIso(bruto.data_inicio);
+    const erro = !idEquipe(bruto.modelo_id) ? 'Modelo inválido.'
+      : !inicio || inicio < '2000-01-01' || inicio > '2100-12-31' ? 'Informe a data de início do modelo.' : null;
+    if (erro) return { ok: false, status: 400, erro, erros: [erro] };
+    modelo = { id: bruto.modelo_id as string, inicio: inicio! };
+  }
+  const r = await c.repositorio.criarCronograma!({ projeto_id: projetoId, titulo, ...(modelo ? { modelo } : {}) }, { autor: c.usuario.email, agora: relogio?.agora ?? new Date().toISOString() });
   if (r.ok) return { ok: true, id: r.id };
+  if (r.codigo === 'invalido') return { ok: false, status: 400, erro: r.erro, erros: [r.erro] };
   if (r.codigo === 'inexistente') return { ok: false, status: 404, erro: r.erro };
   return { ok: false, status: 409, erro: r.erro, ...(r.existente ? { existente: r.existente } : {}) };
 }

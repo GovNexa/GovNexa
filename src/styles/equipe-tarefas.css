@@ -55,3 +55,14 @@
 
 .equipe-tarefas summary { list-style: disclosure-closed inside; }
 .equipe-tarefas details[open] > summary { list-style-type: disclosure-open; }
+
+.equipe-tarefas textarea {
+  width: 100%;
+  max-width: 100%;
+  box-sizing: border-box;
+  font: inherit;
+}
+
+.equipe-tarefas .modelo-campos {
+  flex: 1 1 100%;
+}
