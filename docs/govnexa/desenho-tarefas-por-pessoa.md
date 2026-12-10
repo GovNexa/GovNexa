@@ -17,7 +17,7 @@ Estado: **desenho para aprovação**, com as correções da revisão independent
 Regras gerais:
 - A migração **só acrescenta**.
 - `prefeitura_id` entra em toda chave. Tabelas novas usam chave estrangeira composta.
-- Nas colunas acrescentadas a tabelas existentes (`etapa_cronograma`, `troca_responsavel`) **não há `REFERENCES`** (o SQLite não aceita composta em `ADD COLUMN`). A validação é por gatilho `BEFORE INSERT` / `BEFORE UPDATE OF area_id` que confere área ativa da mesma prefeitura. Gatilho novo em `etapa_cronograma` usa sempre `UPDATE OF <coluna>`, para não interferir nos gatilhos da 0009 e da 0012.
+- Nas colunas acrescentadas a tabelas existentes (`etapa_cronograma`, `troca_responsavel`) **não há `REFERENCES`** (o SQLite não aceita composta em `ADD COLUMN`). Gatilhos `BEFORE INSERT` e `BEFORE UPDATE OF area_id` conferem `area_equipe` ativa da mesma prefeitura; `BEFORE INSERT` e `BEFORE UPDATE OF ligacao_id` conferem `ligacao_nome` da mesma prefeitura e vigente. `responsavel_usuario_id`, `de_usuario_id` e `para_usuario_id` são conferidos pelo código (o usuário está no central); o banco só barra texto vazio ou maior que 64 caracteres. Gatilho novo em `etapa_cronograma` usa sempre `UPDATE OF <coluna>`, para não interferir nos gatilhos da 0009 e da 0012.
 - Remoção é lógica e o histórico não pode ser alterado, como na 0012.
 - O **banco central não muda**.
 - O usuário entra como `usuario_id` (texto), sem chave estrangeira entre bancos. A cada gravação o código confere no central que ele existe, está `ativo=1` e tem `prefeitura_id` igual ao da sessão. **As tabelas novas guardam só `usuario_id`; nenhuma coluna nova guarda e-mail.** As colunas antigas de autoria (`registrado_por`, `criado_por`, `enviado_por`, `evento_sistema.autor`) continuam com e-mail, fora deste pacote.
@@ -26,9 +26,9 @@ Mudanças:
 - `etapa_cronograma` + `responsavel_usuario_id`, `area_id`, `ligacao_id`. A área é gravada na atribuição, para o histórico não mudar se a pessoa trocar de área. O texto antigo `responsavel`/`unidade` **continua lá e visível**. Índice parcial `(prefeitura_id, responsavel_usuario_id) WHERE removida_em IS NULL AND fim_real IS NULL`.
 - `troca_responsavel` + `de_usuario_id`, `para_usuario_id`. O nome continua sendo gravado em `para_responsavel`, como foto do momento.
 - `area_equipe (prefeitura_id, id, nome, ativa)`: unidade organizacional, **sem relação** com `catalogo(tipo='area')` e `projeto.area`, que são a área temática da obra.
-- `membro_area (prefeitura_id, usuario_id, area_id, desde, definido_por)`, chave `(prefeitura_id, usuario_id)`: uma área por pessoa. `chefia_area (prefeitura_id, area_id, usuario_id, desde, ate)`, chave `(prefeitura_id, area_id, usuario_id)`: um gestor pode chefiar várias.
+- `membro_area (prefeitura_id, id, usuario_id, area_id, desde, definido_por, ate, encerrado_por)` e `chefia_area (prefeitura_id, id, area_id, usuario_id, desde, definido_por, ate, encerrado_por)`, chave `(prefeitura_id, id)` e chave estrangeira composta para `area_equipe`. Índices únicos parciais com `WHERE ate IS NULL`: uma área vigente por pessoa em `membro_area`; `(prefeitura_id, area_id, usuario_id)` em `chefia_area` (um gestor pode chefiar várias). Vigente = `ate IS NULL`. Só `ate` e `encerrado_por` passam de nulo para preenchido; sem `DELETE`.
 - Visibilidade: tarefa aberta segue a área **atual** do responsável; sem responsável, segue `etapa_cronograma.area_id`; concluída segue o `area_id` gravado. Pessoa sem área só aparece para o admin, em "sem área".
-- `ligacao_nome (prefeitura_id, chave_nome, tipo 'pessoa'|'area', alvo_id, ligado_por, ligado_em, desfeito_em)`. A chave usa a mesma normalização de `chaveNome` (responsaveis.ts:15).
+- `ligacao_nome (prefeitura_id, id, chave_nome, tipo 'pessoa'|'area', alvo_id, ligado_por, ligado_em, desfeito_em, desfeito_por)`, chave `(prefeitura_id, id)`; único parcial `(prefeitura_id, tipo, chave_nome) WHERE desfeito_em IS NULL`. Só `desfeito_em`/`desfeito_por` passam de nulo para preenchido; sem `DELETE`. A chave usa a mesma normalização de `chaveNome` (responsaveis.ts:15).
 - `tarefa_evento`: `prefeitura_id`, `cronograma_id`, `tarefa_id`, `tipo` (iniciada, concluida, reaberta, comentario, ligada, desligada), `texto` até 2000, `fim_previsto_no_momento`, `autor_usuario_id`, `em`. Chave estrangeira composta, gatilho de "tarefa ativa do cronograma", sem `UPDATE`/`DELETE` (como na 0012). Tetos por tarefa: 500 eventos, dos quais 200 comentários.
 - `tarefa_anexo`: colunas de `documento` + `tarefa_id`, `cronograma_id`. Chave R2 `tarefas-anexo/{prefeitura}/{uuid}`, fora do formato `prefeitura/projeto/id`. Remoção lógica. Gatilho: 30 anexos ativos por tarefa.
 - `modelo_cronograma (id, tipo_obra, nome, ativo)` e `modelo_tarefa (modelo_id, ordem, fase, nome, duracao_prevista, area_id, macroetapa)`.
@@ -59,7 +59,7 @@ Usuário desativado não entra no sistema, não recebe aviso e não pode ser esc
 
 **Chefia efetiva** = `perfil='gestor'` E `ativo=1` E `prefeitura_id` igual ao da sessão E linha vigente em `chefia_area`, calculada **a cada pedido** (nunca em cache nem na sessão). Gestor sem chefia vê só as próprias tarefas. Usuário movido para outra prefeitura conta como inativo.
 
-**Posse da tarefa dentro do UPDATE.** O cache de 30 s do middleware (src/middleware.ts:14-24) nunca decide permissão: `UPDATE etapa_cronograma ... WHERE prefeitura_id=? AND id=? AND removida_em IS NULL AND responsavel_usuario_id=?` com o id da sessão (gestor: tarefa da área que chefia; admin: sem a condição). `changes()=0` responde 404/409. "Minhas tarefas" envia a revisão de cada cronograma.
+**Posse da tarefa dentro do UPDATE.** O cache de 30 s do middleware (src/middleware.ts:14-24) nunca decide permissão: `UPDATE etapa_cronograma ... WHERE prefeitura_id=? AND id=? AND removida_em IS NULL AND responsavel_usuario_id=?` com o id da sessão (gestor e admin: sem a condição de posse, conforme a matriz). `changes()=0` responde 404/409. "Minhas tarefas" envia a revisão de cada cronograma.
 
 **O editor do cronograma não contorna a regra** (hoje `inicio_real`/`fim_real` são editáveis, planejar.ts:9):
 - `trocar_responsavel` e `incluir_tarefa` aceitam `para_usuario_id` conferido no central. Troca só por texto **zera** `responsavel_usuario_id` e `area_id` no mesmo lote.
@@ -76,6 +76,8 @@ Usuário desativado não entra no sistema, não recebe aviso e não pode ser esc
    - A conferência mostra as tarefas de cada nome e permite ligar por tarefa ou todas. Ao confirmar, preenche `responsavel_usuario_id` e `ligacao_id` nas tarefas abertas sem ligação, registra `ligada` e mantém o texto.
    - A ligação **não** se aplica sozinha a tarefas futuras nem a cargas de planilha.
    - Gestor vê só nomes e contagens das tarefas da área que chefia; admin vê tudo.
+   - Nomes de tarefas sem área (texto antigo) aparecem só para o admin, que liga primeiro a `unidade` à área; depois o gestor daquela área passa a vê-las.
+   - Ao preencher o usuário, grava também a `area_id` vigente da pessoa, e só em tarefas de cronograma com `projeto_id`.
    - Desfazer zera o usuário só nas tarefas abertas daquela ligação e ainda não reatribuídas, grava `desligada` e soma a revisão.
 2. **Modelos por tipo de obra.**
    - O admin mantém os modelos.
