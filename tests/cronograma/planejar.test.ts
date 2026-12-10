@@ -61,7 +61,7 @@ test('editar: sem mudança, inexistente, descrição com antes e depois, conclu�
   assert.deepEqual(concl.plano.ordens, []);
   assert.equal(concl.plano.evento.descricao, 'Cronograma «Obra Teste»: tarefa «Projeto Teste» alterada · Duração prevista (dias): — → 9; Fim real: — → 10/11/2026 (tarefa concluída)');
   const fechada = estado([tarefa('a', 1, 'F1', { inicio_real: '2026-11-01', fim_real: '2026-11-10' })]);
-  const reab = planejar(fechada, { acao: 'editar_tarefa', tarefa_id: 'a', campos: { fim_real: null } }, ctx());
+  const reab = planejar(fechada, { acao: 'editar_tarefa', tarefa_id: 'a', campos: { fim_real: null }, motivo: 'Corrigir fechamento' }, { ...ctx(), podeReabrir: true });
   assert.ok(reab.ok);
   assert.match(reab.plano.evento.descricao, /\(tarefa reaberta\)$/);
 });

@@ -36,6 +36,7 @@ export function rotuloVoltaCronograma(volta: string | null): string {
   if (volta.startsWith('/plataforma/projetos-cronogramas/')) return '← Voltar para Cronogramas';
   if (volta.startsWith('/plataforma/gestao-responsaveis/')) return '← Voltar para Responsáveis';
   if (volta.startsWith('/plataforma/cronograma/')) return '← Voltar para o cronograma';
+  if (volta.startsWith('/plataforma/minhas-tarefas/')) return '← Voltar para Minhas tarefas';
   if (volta.startsWith('/plataforma/projetos-parado/')) return '← Voltar para Onde está parado';
   return '← Voltar';
 }

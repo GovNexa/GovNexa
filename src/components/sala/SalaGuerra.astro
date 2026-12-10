@@ -4,6 +4,8 @@ import { carregarCarteira } from '../../lib/carteira/carga.ts';
 import { carregarCronogramas } from '../../lib/cronograma/carga.ts';
 import { carregarSalas } from '../../lib/sala/carga.ts';
 import { ROTULO_CADENCIA, ROTULO_ESCALONAMENTO, ROTULO_TIPO_SALA, type Sala } from '../../lib/sala/tipos.ts';
+import { env } from 'cloudflare:workers';
+import { escopoPessoas, lerEquipe } from '../../lib/cronograma/equipe.ts';
 import { candidatosSala, dataBr, indicadoresSala, porqueSugerido, textoPrazo } from '../../lib/sala/visoes.ts';
 import { AVISO_SIMULACAO_SALA } from '../../lib/sala/simulacao.ts';
 import { aquiDe, comVolta } from '../../lib/navegacao/volta.ts';
@@ -20,6 +22,8 @@ const candidatos = candidatosSala(carteira, cronogramas, hoje, salas);
 const prazoPadrao = new Date(Date.parse(`${hoje}T00:00:00Z`) + 30 * 86400000).toISOString().slice(0, 10);
 const abertas = ativas.map((s) => ({ id: s.id, titulo: s.titulo, projetos: s.projetos.join(' ') }));
 const contagem = (s: Sala, tipo: string) => s.raid.filter((i) => i.tipo === tipo && (i.situacao === 'aberto' || i.situacao === 'em_andamento')).length;
+const equipe = await lerEquipe(env, Astro.locals.usuario);
+const podeVerPessoas = escopoPessoas(Astro.locals.usuario, equipe, !Astro.locals.repositorio?.podeGravar).admin;
 ---
 <div data-cart data-sala-guerra>
   <p class="cart-aviso" role="note">{AVISO_SIMULACAO_SALA}</p>
@@ -35,7 +39,7 @@ const contagem = (s: Sala, tipo: string) => s.raid.filter((i) => i.tipo === tipo
               <p><span class={`sl-selo sl-selo-${s.tipo}`}>{ROTULO_TIPO_SALA[s.tipo]}</span></p>
               <h3>{s.titulo}</h3>
               <p class="sl-projetos">{s.projetos.map((id) => nomes.get(id) ?? id).join(', ')}</p>
-              <p><strong>Dono:</strong> {s.dono}</p>
+              {podeVerPessoas && <p><strong>Dono:</strong> {s.dono}</p>}
               <p><strong>Prazo:</strong> {dataBr(s.prazo)} ({textoPrazo(ind.diasParaPrazo)})</p>
               <p>{ROTULO_CADENCIA[s.cadencia]} · {ROTULO_ESCALONAMENTO[s.escalonamento]}</p>
               <p class="sl-situacao"><strong>Situação:</strong> {ind.situacao.texto}</p>

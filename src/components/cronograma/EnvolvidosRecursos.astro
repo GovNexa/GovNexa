@@ -9,7 +9,7 @@ import {
   plural, quantidadeTexto, quemEnvolvido, reaisDeCentavos, resumoItens, resumoPorTarefa, ROTULO_TIPO_RECURSO, TIPOS_RECURSO, valorEditavel,
   type ItensCronograma,
 } from '../../lib/cronograma/recursos.ts';
-import type { Cronograma } from '../../lib/cronograma/tipos.ts';
+import type { Cronograma, EtapaCronograma } from '../../lib/cronograma/tipos.ts';
 
 interface Props {
   cronograma: Cronograma;
@@ -18,8 +18,9 @@ interface Props {
   revisao: number | null;
   volta: string | null;
   sugestoes: { pessoas: string[]; unidades: string[] };
+  permiteNumeros: (e: EtapaCronograma) => boolean;
 }
-const { cronograma: c, itens, podeEditar, revisao, sugestoes } = Astro.props;
+const { cronograma: c, itens, podeEditar, revisao, sugestoes, permiteNumeros } = Astro.props;
 const resumo = itens ? resumoItens(itens) : null;
 const porTarefa = itens ? resumoPorTarefa(itens) : new Map();
 const dia = (v: string | null) => (v ? dataBr(v) : '');
@@ -84,7 +85,7 @@ const valorOuTraco = (n: number, v: bigint) => (n > 0 ? reaisDeCentavos(v) : '�
                 <tr id={ancoraEnvolvidos(id)} data-ev-tarefa={id} data-ev-tem={temItens ? 'sim' : 'nao'} data-ev-dados={JSON.stringify({ id, nome: e.nome })}>
                   <td data-rotulo="Tarefa">
                     <strong>{e.nome}</strong>
-                    <span class="cr-sub">Responsável: {e.responsavel ?? e.unidade ?? 'sem responsável'}</span>
+                    <span class="cr-sub">Responsável: {permiteNumeros(e) ? e.responsavel ?? e.unidade ?? 'sem responsável' : ''}</span>
                   </td>
                   <td data-rotulo="Envolvidos">
                     {envs.length === 0 ? '—' : (

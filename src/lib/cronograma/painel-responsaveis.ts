@@ -1,7 +1,6 @@
 // Painel "Responsáveis" (E13, áudio 31): com quem está cada tarefa aberta dos cronogramas e há quantos dias. Funções puras.
 import { dataBr } from '../datas.ts';
-import { paraCsvTabela } from '../log/visoes.ts';
-import type { Tabela } from '../planilha/xlsx.ts';
+import { celula } from '../log/visoes.ts';
 import { chaveNome, tempoNaMao, type AlertaTempo } from './responsaveis.ts';
 import { ROTA_RESPONSAVEIS } from './navegacao.ts';
 import type { Cronograma } from './tipos.ts';
@@ -25,7 +24,7 @@ export function tarefasEmMaos(cs: Cronograma[], hoje: string, nomes: Map<string,
         const t = tempoNaMao(e, hoje);
         itens.push({
           cronogramaId: c.id, cronograma: c.titulo, projetoId: c.projeto_id, projeto: c.projeto_id ? nomes.get(c.projeto_id) ?? null : null,
-          tarefaId: e.id ?? null, tarefa: e.nome, fase: f.nome, responsavel: texto(t.responsavel), unidade: texto(t.unidade),
+          tarefaId: e.id ?? null, tarefa: e.nome, fase: f.nome, responsavel: texto(e.responsavel_usuario_id ? e.responsavel : t.responsavel), unidade: texto(e.area_id || e.responsavel_usuario_id ? e.unidade : t.unidade),
           iniciada: t.iniciada, desde: t.desde, diasAtual: t.diasAtual, diasPessoa: t.diasPessoa, diasArea: t.diasArea,
           duracao: e.duracao_prevista, alerta: t.alerta,
         });
@@ -88,7 +87,8 @@ function agrupar(itens: TarefaEmMaos[], por: 'pessoa' | 'area'): LinhaResponsave
     };
   });
   return linhas.sort((a, b) =>
-    (a.chave === SEM ? 1 : 0) - (b.chave === SEM ? 1 : 0) || b.urgente - a.urgente || b.atencao - a.atencao || b.dias - a.dias || a.nome.localeCompare(b.nome, 'pt-BR'));
+    por === 'pessoa' ? a.nome.localeCompare(b.nome, 'pt-BR') :
+      (a.chave === SEM ? 1 : 0) - (b.chave === SEM ? 1 : 0) || b.urgente - a.urgente || b.atencao - a.atencao || b.dias - a.dias || a.nome.localeCompare(b.nome, 'pt-BR'));
 }
 
 export const porPessoa = (itens: TarefaEmMaos[]): LinhaResponsavel[] => agrupar(itens, 'pessoa');
@@ -103,7 +103,6 @@ export function urlPainel(f: Partial<FiltrosResponsaveis>, base: string = ROTA_R
   return s ? `${base}?${s}` : base;
 }
 export const urlCsvResponsaveis = (f: Partial<FiltrosResponsaveis>): string => urlPainel(f, ROTA_RESPONSAVEIS + 'csv/');
-export const urlXlsxResponsaveis = (f: Partial<FiltrosResponsaveis>): string => urlPainel(f, ROTA_RESPONSAVEIS + 'xlsx/');
 
 export function situacaoDoItem(i: TarefaEmMaos): string {
   if (!i.iniciada) return 'A iniciar';
@@ -112,25 +111,29 @@ export function situacaoDoItem(i: TarefaEmMaos): string {
   return i.duracao && i.duracao > 0 ? 'No prazo' : 'Sem duração prevista';
 }
 
-/** Ordem da lista "Tarefas em mãos": mais dias com a pessoa primeiro, depois a tarefa. */
+/** Ordem alfabética por pessoa e tarefa. */
 export const ordenarLista = (itens: TarefaEmMaos[]): TarefaEmMaos[] =>
-  [...itens].sort((a, b) => b.diasPessoa - a.diasPessoa || a.tarefa.localeCompare(b.tarefa, 'pt-BR'));
+  [...itens].sort((a, b) => (a.responsavel ?? ROTULO_SEM_PESSOA).localeCompare(b.responsavel ?? ROTULO_SEM_PESSOA, 'pt-BR') || a.tarefa.localeCompare(b.tarefa, 'pt-BR'));
 
 const CABECALHO_CSV = ['Pessoa', 'Área', 'Tarefa', 'Fase', 'Cronograma', 'Projeto', 'Com a pessoa desde', 'Dias com a pessoa (agora)', 'Dias com a pessoa (total na tarefa)', 'Duração prevista (dias)', 'Situação'];
 
-/** Linhas da lista "Tarefas em mãos": a mesma tabela alimenta o CSV e o Excel. */
-export function tabelaResponsaveis(itens: TarefaEmMaos[]): Tabela {
-  const linhas: Tabela = [CABECALHO_CSV];
+/** CSV com separador ';', toda célula protegida contra fórmula e linhas em CRLF. */
+export function paraCsvResponsaveis(itens: TarefaEmMaos[]): string {
+  const linhas = [CABECALHO_CSV.map(celula).join(';')];
   for (const i of ordenarLista(itens)) {
     linhas.push([
       i.responsavel ?? ROTULO_SEM_PESSOA, i.unidade ?? ROTULO_SEM_AREA, i.tarefa, i.fase, i.cronograma, i.projeto ?? '',
       i.desde ? dataBr(i.desde) : '', i.iniciada ? i.diasAtual : '', i.iniciada ? i.diasPessoa : '', i.duracao ?? '', situacaoDoItem(i),
-    ]);
+    ].map(celula).join(';'));
   }
-  return linhas;
+  return `${linhas.join('\r\n')}\r\n`;
 }
-/** CSV com separador ';', toda célula protegida contra fórmula e linhas em CRLF. */
-export const paraCsvResponsaveis = (itens: TarefaEmMaos[]): string => paraCsvTabela(tabelaResponsaveis(itens));
+export function paraCsvAreas(areas: LinhaResponsavel[]): string {
+  const linhas = [['Área', 'Em andamento', 'A iniciar', 'Dias na área', 'Atenção', 'Urgente'],
+    ...areas.map((a) => [a.nome, a.emAndamento, a.aIniciar, a.dias, a.atencao, a.urgente])];
+  return linhas.map((l) => l.map(celula).join(';')).join('\r\n') + '\r\n';
+}
+
 export const nomeArquivoCsvResponsaveis = (hoje: string): string => `responsaveis-govnexa-${hoje}.csv`;
 
 /** Os dados do painel já filtrados (as três listas), usados pela página e pelo CSV. */
