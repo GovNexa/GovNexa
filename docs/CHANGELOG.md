@@ -1,5 +1,11 @@
 # Changelog
 
+## Tempo por macroetapa no Painel do prefeito (10/12/2026)
+- Gestão · Painel: para cada macroetapa (00 a 05), a média das passagens concluídas, a média de quem está nela agora e quantas obras não têm registro de entrada; lista recolhida com o tempo de cada obra (etapa atual e passagens concluídas).
+- Calculado do Histórico já existente (de, para, quando). Sem registro aparece como "sem registro"; mudança sem evento (importação) não vira duração.
+- Mesma permissão e mesmo isolamento por prefeitura do Painel; nenhum dado por pessoa.
+- **Não mudou:** banco (sem migração), gravações, login e configuração.
+
 ## Publicação do pacote tarefas por pessoa (10/12/2026)
 - 10/12/2026: pacote tarefas por pessoa (#86-#91) publicado em produção, com a migração 0013 aplicada; avisos por e-mail seguem simulados.
 

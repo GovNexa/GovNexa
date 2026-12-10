@@ -7,6 +7,7 @@ import { carregarSalas } from '../../lib/sala/carga.ts';
 import { br, reais } from '../../lib/dados/formato.ts';
 import { montarPainel, reaisAbreviado, resumoCaptacao } from '../../lib/gestao/painel.ts';
 import MapaObras from '../mapa/MapaObras.astro';
+import TempoPorEtapa from './TempoPorEtapa.astro';
 import { carregarGeoBairros, obrasDoMapa, obrasSemLocal } from '../../lib/mapa/obras.ts';
 
 const carteira = carregarCarteira();
@@ -84,6 +85,8 @@ const mapaSemLocal = obrasSemLocal(carteira, geo, hoje, { areas });
       ))}
     </ul>
   </section>
+
+  <TempoPorEtapa />
 
   <div class="pn-blocos">
     <section class="pn-bloco" aria-labelledby="pn-contratacao">
