@@ -3,8 +3,8 @@
   "fonte": "Ministério da Saúde — Fundo Nacional de Saúde, Consulta Consolidada Fundo a Fundo",
   "url_origem": "https://consultafns.saude.gov.br/recursos/consulta-consolidada",
   "data_referencia": "exercício 2026",
-  "data_coleta": "2026-11-28T12:56:10.422Z",
-  "id_carga": "fns-2026-11-28"
+  "data_coleta": "2026-12-10T12:48:04.839Z",
+  "id_carga": "fns-2026-12-10"
  },
  "capitais": [
   {
@@ -12,8 +12,8 @@
    "nome": "Belo Horizonte",
    "uf": "MG",
    "populacao": 2415451,
-   "total_bruto": 2837205178.27,
-   "per_capita": 1174.61,
+   "total_bruto": 2925885026.36,
+   "per_capita": 1211.32,
    "grupos": [
     {
      "bloco": "Manutenção das Ações e Serviços Públicos de Saúde",
@@ -23,22 +23,22 @@
     {
      "bloco": "Manutenção das Ações e Serviços Públicos de Saúde",
      "grupo": "ATENÇÃO DE MÉDIA E ALTA COMPLEXIDADE AMBULATORIAL E HOSPITALAR",
-     "valor_bruto": 2330084186.27
+     "valor_bruto": 2403283031.81
     },
     {
      "bloco": "Manutenção das Ações e Serviços Públicos de Saúde",
      "grupo": "ATENÇÃO PRIMÁRIA",
-     "valor_bruto": 339866798.49
+     "valor_bruto": 346888970.49
     },
     {
      "bloco": "Manutenção das Ações e Serviços Públicos de Saúde",
      "grupo": "GESTÃO DO SUS",
-     "valor_bruto": 81708587.77
+     "valor_bruto": 89848406.88
     },
     {
      "bloco": "Manutenção das Ações e Serviços Públicos de Saúde",
      "grupo": "VIGILÂNCIA EM SAÚDE",
-     "valor_bruto": 61197812.74
+     "valor_bruto": 61516824.18
     },
     {
      "bloco": "Estruturação da Rede de Serviços Públicos de Saúde",
@@ -57,8 +57,8 @@
    "nome": "Porto Alegre",
    "uf": "RS",
    "populacao": 1388791,
-   "total_bruto": 1503223379.23,
-   "per_capita": 1082.4,
+   "total_bruto": 1521505368.72,
+   "per_capita": 1095.56,
    "grupos": [
     {
      "bloco": "Manutenção das Ações e Serviços Públicos de Saúde",
@@ -68,22 +68,22 @@
     {
      "bloco": "Manutenção das Ações e Serviços Públicos de Saúde",
      "grupo": "ATENÇÃO DE MÉDIA E ALTA COMPLEXIDADE AMBULATORIAL E HOSPITALAR",
-     "valor_bruto": 1290608898.31
+     "valor_bruto": 1306057384.33
     },
     {
      "bloco": "Manutenção das Ações e Serviços Públicos de Saúde",
      "grupo": "ATENÇÃO PRIMÁRIA",
-     "valor_bruto": 161604911.87
+     "valor_bruto": 163287509.87
     },
     {
      "bloco": "Manutenção das Ações e Serviços Públicos de Saúde",
      "grupo": "GESTÃO DO SUS",
-     "valor_bruto": 7074973.44
+     "valor_bruto": 7977650.4
     },
     {
      "bloco": "Manutenção das Ações e Serviços Públicos de Saúde",
      "grupo": "VIGILÂNCIA EM SAÚDE",
-     "valor_bruto": 11131928.99
+     "valor_bruto": 11380157.5
     },
     {
      "bloco": "Estruturação da Rede de Serviços Públicos de Saúde",
@@ -102,8 +102,8 @@
    "nome": "Curitiba",
    "uf": "PR",
    "populacao": 1832183,
-   "total_bruto": 1524920676.23,
-   "per_capita": 832.3,
+   "total_bruto": 1564717846.14,
+   "per_capita": 854.02,
    "grupos": [
     {
      "bloco": "Manutenção das Ações e Serviços Públicos de Saúde",
@@ -113,22 +113,22 @@
     {
      "bloco": "Manutenção das Ações e Serviços Públicos de Saúde",
      "grupo": "ATENÇÃO DE MÉDIA E ALTA COMPLEXIDADE AMBULATORIAL E HOSPITALAR",
-     "valor_bruto": 1307478955.01
+     "valor_bruto": 1341564260.2
     },
     {
      "bloco": "Manutenção das Ações e Serviços Públicos de Saúde",
      "grupo": "ATENÇÃO PRIMÁRIA",
-     "valor_bruto": 159749009.94
+     "valor_bruto": 161460785.94
     },
     {
      "bloco": "Manutenção das Ações e Serviços Públicos de Saúde",
      "grupo": "GESTÃO DO SUS",
-     "valor_bruto": 29339502.29
+     "valor_bruto": 33160775.95
     },
     {
      "bloco": "Manutenção das Ações e Serviços Públicos de Saúde",
      "grupo": "VIGILÂNCIA EM SAÚDE",
-     "valor_bruto": 12820518.49
+     "valor_bruto": 12999333.55
     },
     {
      "bloco": "Estruturação da Rede de Serviços Públicos de Saúde",
@@ -152,8 +152,8 @@
    "nome": "Cuiabá",
    "uf": "MT",
    "populacao": 698917,
-   "total_bruto": 573420897.54,
-   "per_capita": 820.44,
+   "total_bruto": 580170488.25,
+   "per_capita": 830.1,
    "grupos": [
     {
      "bloco": "Manutenção das Ações e Serviços Públicos de Saúde",
@@ -163,22 +163,22 @@
     {
      "bloco": "Manutenção das Ações e Serviços Públicos de Saúde",
      "grupo": "ATENÇÃO DE MÉDIA E ALTA COMPLEXIDADE AMBULATORIAL E HOSPITALAR",
-     "valor_bruto": 447440293.91
+     "valor_bruto": 450088296.49
     },
     {
      "bloco": "Manutenção das Ações e Serviços Públicos de Saúde",
      "grupo": "ATENÇÃO PRIMÁRIA",
-     "valor_bruto": 84427993.34
+     "valor_bruto": 86324563.34
     },
     {
      "bloco": "Manutenção das Ações e Serviços Públicos de Saúde",
      "grupo": "GESTÃO DO SUS",
-     "valor_bruto": 19541822.82
+     "valor_bruto": 21660713.78
     },
     {
      "bloco": "Manutenção das Ações e Serviços Públicos de Saúde",
      "grupo": "VIGILÂNCIA EM SAÚDE",
-     "valor_bruto": 16473347.17
+     "valor_bruto": 16559474.34
     }
    ]
   },
@@ -187,8 +187,8 @@
    "nome": "Teresina",
    "uf": "PI",
    "populacao": 908012,
-   "total_bruto": 724014191.12,
-   "per_capita": 797.36,
+   "total_bruto": 734576603.26,
+   "per_capita": 808.99,
    "grupos": [
     {
      "bloco": "Manutenção das Ações e Serviços Públicos de Saúde",
@@ -198,22 +198,22 @@
     {
      "bloco": "Manutenção das Ações e Serviços Públicos de Saúde",
      "grupo": "ATENÇÃO DE MÉDIA E ALTA COMPLEXIDADE AMBULATORIAL E HOSPITALAR",
-     "valor_bruto": 519864799.42
+     "valor_bruto": 524526882.54
     },
     {
      "bloco": "Manutenção das Ações e Serviços Públicos de Saúde",
      "grupo": "ATENÇÃO PRIMÁRIA",
-     "valor_bruto": 159129455.15
+     "valor_bruto": 163078211.15
     },
     {
      "bloco": "Manutenção das Ações e Serviços Públicos de Saúde",
      "grupo": "GESTÃO DO SUS",
-     "valor_bruto": 16052022.26
+     "valor_bruto": 17940350.26
     },
     {
      "bloco": "Manutenção das Ações e Serviços Públicos de Saúde",
      "grupo": "VIGILÂNCIA EM SAÚDE",
-     "valor_bruto": 18850297.49
+     "valor_bruto": 18913542.51
     },
     {
      "bloco": "Estruturação da Rede de Serviços Públicos de Saúde",
@@ -227,8 +227,8 @@
    "nome": "Natal",
    "uf": "RN",
    "populacao": 783196,
-   "total_bruto": 622928647.55,
-   "per_capita": 795.37,
+   "total_bruto": 631190363.19,
+   "per_capita": 805.92,
    "grupos": [
     {
      "bloco": "Manutenção das Ações e Serviços Públicos de Saúde",
@@ -238,22 +238,22 @@
     {
      "bloco": "Manutenção das Ações e Serviços Públicos de Saúde",
      "grupo": "ATENÇÃO DE MÉDIA E ALTA COMPLEXIDADE AMBULATORIAL E HOSPITALAR",
-     "valor_bruto": 488645425.38
+     "valor_bruto": 491272577.87
     },
     {
      "bloco": "Manutenção das Ações e Serviços Públicos de Saúde",
      "grupo": "ATENÇÃO PRIMÁRIA",
-     "valor_bruto": 73550608.98
+     "valor_bruto": 75641698.98
     },
     {
      "bloco": "Manutenção das Ações e Serviços Públicos de Saúde",
      "grupo": "GESTÃO DO SUS",
-     "valor_bruto": 32452994.91
+     "valor_bruto": 35908688.45
     },
     {
      "bloco": "Manutenção das Ações e Serviços Públicos de Saúde",
      "grupo": "VIGILÂNCIA EM SAÚDE",
-     "valor_bruto": 21581293.53
+     "valor_bruto": 21669073.14
     },
     {
      "bloco": "Estruturação da Rede de Serviços Públicos de Saúde",
@@ -267,8 +267,8 @@
    "nome": "Maceió",
    "uf": "AL",
    "populacao": 995134,
-   "total_bruto": 785294464.78,
-   "per_capita": 789.13,
+   "total_bruto": 796846758.78,
+   "per_capita": 800.74,
    "grupos": [
     {
      "bloco": "Manutenção das Ações e Serviços Públicos de Saúde",
@@ -278,22 +278,22 @@
     {
      "bloco": "Manutenção das Ações e Serviços Públicos de Saúde",
      "grupo": "ATENÇÃO DE MÉDIA E ALTA COMPLEXIDADE AMBULATORIAL E HOSPITALAR",
-     "valor_bruto": 596186447.69
+     "valor_bruto": 602674553.63
     },
     {
      "bloco": "Manutenção das Ações e Serviços Públicos de Saúde",
      "grupo": "ATENÇÃO PRIMÁRIA",
-     "valor_bruto": 106756554.39
+     "valor_bruto": 108166824.39
     },
     {
      "bloco": "Manutenção das Ações e Serviços Públicos de Saúde",
      "grupo": "GESTÃO DO SUS",
-     "valor_bruto": 30511971.51
+     "valor_bruto": 34101475.15
     },
     {
      "bloco": "Manutenção das Ações e Serviços Públicos de Saúde",
      "grupo": "VIGILÂNCIA EM SAÚDE",
-     "valor_bruto": 25027551.59
+     "valor_bruto": 25091966.01
     },
     {
      "bloco": "Estruturação da Rede de Serviços Públicos de Saúde",
@@ -312,8 +312,8 @@
    "nome": "Campo Grande",
    "uf": "MS",
    "populacao": 970843,
-   "total_bruto": 741728033.09,
-   "per_capita": 764,
+   "total_bruto": 761777061.98,
+   "per_capita": 784.66,
    "grupos": [
     {
      "bloco": "Manutenção das Ações e Serviços Públicos de Saúde",
@@ -323,22 +323,22 @@
     {
      "bloco": "Manutenção das Ações e Serviços Públicos de Saúde",
      "grupo": "ATENÇÃO DE MÉDIA E ALTA COMPLEXIDADE AMBULATORIAL E HOSPITALAR",
-     "valor_bruto": 493566890.48
+     "valor_bruto": 504403103.64
     },
     {
      "bloco": "Manutenção das Ações e Serviços Públicos de Saúde",
      "grupo": "ATENÇÃO PRIMÁRIA",
-     "valor_bruto": 163335617.14
+     "valor_bruto": 168039759.14
     },
     {
      "bloco": "Manutenção das Ações e Serviços Públicos de Saúde",
      "grupo": "GESTÃO DO SUS",
-     "valor_bruto": 44127778.76
+     "valor_bruto": 48541035.83
     },
     {
      "bloco": "Manutenção das Ações e Serviços Públicos de Saúde",
      "grupo": "VIGILÂNCIA EM SAÚDE",
-     "valor_bruto": 25380732.68
+     "valor_bruto": 25476149.34
     },
     {
      "bloco": "Estruturação da Rede de Serviços Públicos de Saúde",
@@ -357,8 +357,8 @@
    "nome": "Fortaleza",
    "uf": "CE",
    "populacao": 2582360,
-   "total_bruto": 1935917926.06,
-   "per_capita": 749.67,
+   "total_bruto": 1974704483.19,
+   "per_capita": 764.69,
    "grupos": [
     {
      "bloco": "Manutenção das Ações e Serviços Públicos de Saúde",
@@ -368,22 +368,22 @@
     {
      "bloco": "Manutenção das Ações e Serviços Públicos de Saúde",
      "grupo": "ATENÇÃO DE MÉDIA E ALTA COMPLEXIDADE AMBULATORIAL E HOSPITALAR",
-     "valor_bruto": 1443039994.26
+     "valor_bruto": 1467774965.28
     },
     {
      "bloco": "Manutenção das Ações e Serviços Públicos de Saúde",
      "grupo": "ATENÇÃO PRIMÁRIA",
-     "valor_bruto": 325988014.32
+     "valor_bruto": 332394206.32
     },
     {
      "bloco": "Manutenção das Ações e Serviços Públicos de Saúde",
      "grupo": "GESTÃO DO SUS",
-     "valor_bruto": 76089650.24
+     "valor_bruto": 83521066.74
     },
     {
      "bloco": "Manutenção das Ações e Serviços Públicos de Saúde",
      "grupo": "VIGILÂNCIA EM SAÚDE",
-     "valor_bruto": 61576187.24
+     "valor_bruto": 61790164.85
     },
     {
      "bloco": "Estruturação da Rede de Serviços Públicos de Saúde",
@@ -407,8 +407,8 @@
    "nome": "João Pessoa",
    "uf": "PB",
    "populacao": 906093,
-   "total_bruto": 630123848.29,
-   "per_capita": 695.43,
+   "total_bruto": 643576326.51,
+   "per_capita": 710.28,
    "grupos": [
     {
      "bloco": "Manutenção das Ações e Serviços Públicos de Saúde",
@@ -418,22 +418,22 @@
     {
      "bloco": "Manutenção das Ações e Serviços Públicos de Saúde",
      "grupo": "ATENÇÃO DE MÉDIA E ALTA COMPLEXIDADE AMBULATORIAL E HOSPITALAR",
-     "valor_bruto": 416807213.75
+     "valor_bruto": 421192879.5
     },
     {
      "bloco": "Manutenção das Ações e Serviços Públicos de Saúde",
      "grupo": "ATENÇÃO PRIMÁRIA",
-     "valor_bruto": 139665408.63
+     "valor_bruto": 144055076.63
     },
     {
      "bloco": "Manutenção das Ações e Serviços Públicos de Saúde",
      "grupo": "GESTÃO DO SUS",
-     "valor_bruto": 36067385.71
+     "valor_bruto": 40679848.48
     },
     {
      "bloco": "Manutenção das Ações e Serviços Públicos de Saúde",
      "grupo": "VIGILÂNCIA EM SAÚDE",
-     "valor_bruto": 17237919.5
+     "valor_bruto": 17302601.2
     },
     {
      "bloco": "Estruturação da Rede de Serviços Públicos de Saúde",
@@ -452,8 +452,8 @@
    "nome": "São Luís",
    "uf": "MA",
    "populacao": 1090229,
-   "total_bruto": 719173887.19,
-   "per_capita": 659.65,
+   "total_bruto": 732172506.28,
+   "per_capita": 671.58,
    "grupos": [
     {
      "bloco": "Manutenção das Ações e Serviços Públicos de Saúde",
@@ -463,22 +463,22 @@
     {
      "bloco": "Manutenção das Ações e Serviços Públicos de Saúde",
      "grupo": "ATENÇÃO DE MÉDIA E ALTA COMPLEXIDADE AMBULATORIAL E HOSPITALAR",
-     "valor_bruto": 537477626.45
+     "valor_bruto": 544077174.12
     },
     {
      "bloco": "Manutenção das Ações e Serviços Públicos de Saúde",
      "grupo": "ATENÇÃO PRIMÁRIA",
-     "valor_bruto": 97688681.13
+     "valor_bruto": 100139633.13
     },
     {
      "bloco": "Manutenção das Ações e Serviços Públicos de Saúde",
      "grupo": "GESTÃO DO SUS",
-     "valor_bruto": 42593683.96
+     "valor_bruto": 46392546.01
     },
     {
      "bloco": "Manutenção das Ações e Serviços Públicos de Saúde",
      "grupo": "VIGILÂNCIA EM SAÚDE",
-     "valor_bruto": 28958594.85
+     "valor_bruto": 29107852.22
     },
     {
      "bloco": "Estruturação da Rede de Serviços Públicos de Saúde",
@@ -492,8 +492,8 @@
    "nome": "Palmas",
    "uf": "TO",
    "populacao": 333154,
-   "total_bruto": 217912147.06,
-   "per_capita": 654.09,
+   "total_bruto": 219381617.41,
+   "per_capita": 658.5,
    "grupos": [
     {
      "bloco": "Manutenção das Ações e Serviços Públicos de Saúde",
@@ -503,22 +503,22 @@
     {
      "bloco": "Manutenção das Ações e Serviços Públicos de Saúde",
      "grupo": "ATENÇÃO DE MÉDIA E ALTA COMPLEXIDADE AMBULATORIAL E HOSPITALAR",
-     "valor_bruto": 121663050.23
+     "valor_bruto": 121667081.23
     },
     {
      "bloco": "Manutenção das Ações e Serviços Públicos de Saúde",
      "grupo": "ATENÇÃO PRIMÁRIA",
-     "valor_bruto": 70766540.95
+     "valor_bruto": 72173568.95
     },
     {
      "bloco": "Manutenção das Ações e Serviços Públicos de Saúde",
      "grupo": "GESTÃO DO SUS",
-     "valor_bruto": 574898.85
+     "valor_bruto": 590176.29
     },
     {
      "bloco": "Manutenção das Ações e Serviços Públicos de Saúde",
      "grupo": "VIGILÂNCIA EM SAÚDE",
-     "valor_bruto": 7888277.83
+     "valor_bruto": 7931411.74
     },
     {
      "bloco": "Estruturação da Rede de Serviços Públicos de Saúde",
@@ -537,8 +537,8 @@
    "nome": "Goiânia",
    "uf": "GO",
    "populacao": 1511709,
-   "total_bruto": 949543660.68,
-   "per_capita": 628.13,
+   "total_bruto": 975046956.06,
+   "per_capita": 645,
    "grupos": [
     {
      "bloco": "Manutenção das Ações e Serviços Públicos de Saúde",
@@ -548,27 +548,27 @@
     {
      "bloco": "Manutenção das Ações e Serviços Públicos de Saúde",
      "grupo": "ATENÇÃO DE MÉDIA E ALTA COMPLEXIDADE AMBULATORIAL E HOSPITALAR",
-     "valor_bruto": 747314066.51
+     "valor_bruto": 765573350.47
     },
     {
      "bloco": "Manutenção das Ações e Serviços Públicos de Saúde",
      "grupo": "ATENÇÃO PRIMÁRIA",
-     "valor_bruto": 117793679.47
+     "valor_bruto": 120724447.47
     },
     {
      "bloco": "Manutenção das Ações e Serviços Públicos de Saúde",
      "grupo": "GESTÃO DO SUS",
-     "valor_bruto": 28323988.55
+     "valor_bruto": 31153417.75
     },
     {
      "bloco": "Manutenção das Ações e Serviços Públicos de Saúde",
      "grupo": "VIGILÂNCIA EM SAÚDE",
-     "valor_bruto": 37905179.75
+     "valor_bruto": 38001996.97
     },
     {
      "bloco": "Estruturação da Rede de Serviços Públicos de Saúde",
      "grupo": "ATENÇÃO ESPECIALIZADA",
-     "valor_bruto": 1515818
+     "valor_bruto": 2902815
     },
     {
      "bloco": "Estruturação da Rede de Serviços Públicos de Saúde",
@@ -582,8 +582,8 @@
    "nome": "Belém",
    "uf": "PA",
    "populacao": 1396157,
-   "total_bruto": 792511411.71,
-   "per_capita": 567.64,
+   "total_bruto": 807508638.63,
+   "per_capita": 578.38,
    "grupos": [
     {
      "bloco": "Manutenção das Ações e Serviços Públicos de Saúde",
@@ -593,22 +593,22 @@
     {
      "bloco": "Manutenção das Ações e Serviços Públicos de Saúde",
      "grupo": "ATENÇÃO DE MÉDIA E ALTA COMPLEXIDADE AMBULATORIAL E HOSPITALAR",
-     "valor_bruto": 546042478.28
+     "valor_bruto": 551016665.11
     },
     {
      "bloco": "Manutenção das Ações e Serviços Públicos de Saúde",
      "grupo": "ATENÇÃO PRIMÁRIA",
-     "valor_bruto": 147937337.39
+     "valor_bruto": 152988373.39
     },
     {
      "bloco": "Manutenção das Ações e Serviços Públicos de Saúde",
      "grupo": "GESTÃO DO SUS",
-     "valor_bruto": 43603298.1
+     "valor_bruto": 48427170.69
     },
     {
      "bloco": "Manutenção das Ações e Serviços Públicos de Saúde",
      "grupo": "VIGILÂNCIA EM SAÚDE",
-     "valor_bruto": 37510509.64
+     "valor_bruto": 37658641.14
     },
     {
      "bloco": "Estruturação da Rede de Serviços Públicos de Saúde",
@@ -618,12 +618,52 @@
    ]
   },
   {
+   "codigo_ibge": 2800308,
+   "nome": "Aracaju",
+   "uf": "SE",
+   "populacao": 623328,
+   "total_bruto": 359901341.73,
+   "per_capita": 577.39,
+   "grupos": [
+    {
+     "bloco": "Manutenção das Ações e Serviços Públicos de Saúde",
+     "grupo": "ASSISTÊNCIA FARMACÊUTICA",
+     "valor_bruto": 4784492.9
+    },
+    {
+     "bloco": "Manutenção das Ações e Serviços Públicos de Saúde",
+     "grupo": "ATENÇÃO DE MÉDIA E ALTA COMPLEXIDADE AMBULATORIAL E HOSPITALAR",
+     "valor_bruto": 214974834.42
+    },
+    {
+     "bloco": "Manutenção das Ações e Serviços Públicos de Saúde",
+     "grupo": "ATENÇÃO PRIMÁRIA",
+     "valor_bruto": 112099782.81
+    },
+    {
+     "bloco": "Manutenção das Ações e Serviços Públicos de Saúde",
+     "grupo": "GESTÃO DO SUS",
+     "valor_bruto": 11903581.74
+    },
+    {
+     "bloco": "Manutenção das Ações e Serviços Públicos de Saúde",
+     "grupo": "VIGILÂNCIA EM SAÚDE",
+     "valor_bruto": 11408649.86
+    },
+    {
+     "bloco": "Estruturação da Rede de Serviços Públicos de Saúde",
+     "grupo": "ATENÇÃO PRIMÁRIA",
+     "valor_bruto": 4730000
+    }
+   ]
+  },
+  {
    "codigo_ibge": 1600303,
    "nome": "Macapá",
    "uf": "AP",
    "populacao": 491987,
-   "total_bruto": 278839607.42,
-   "per_capita": 566.76,
+   "total_bruto": 283463817.18,
+   "per_capita": 576.16,
    "grupos": [
     {
      "bloco": "Manutenção das Ações e Serviços Públicos de Saúde",
@@ -633,22 +673,22 @@
     {
      "bloco": "Manutenção das Ações e Serviços Públicos de Saúde",
      "grupo": "ATENÇÃO DE MÉDIA E ALTA COMPLEXIDADE AMBULATORIAL E HOSPITALAR",
-     "valor_bruto": 90270903.95
+     "valor_bruto": 90360903.95
     },
     {
      "bloco": "Manutenção das Ações e Serviços Públicos de Saúde",
      "grupo": "ATENÇÃO PRIMÁRIA",
-     "valor_bruto": 146919751.87
+     "valor_bruto": 148897371.87
     },
     {
      "bloco": "Manutenção das Ações e Serviços Públicos de Saúde",
      "grupo": "GESTÃO DO SUS",
-     "valor_bruto": 22323140.66
+     "valor_bruto": 24829047.93
     },
     {
      "bloco": "Manutenção das Ações e Serviços Públicos de Saúde",
      "grupo": "VIGILÂNCIA EM SAÚDE",
-     "valor_bruto": 11057597.94
+     "valor_bruto": 11108280.43
     },
     {
      "bloco": "Estruturação da Rede de Serviços Públicos de Saúde",
@@ -663,52 +703,12 @@
    ]
   },
   {
-   "codigo_ibge": 2800308,
-   "nome": "Aracaju",
-   "uf": "SE",
-   "populacao": 623328,
-   "total_bruto": 350973363.99,
-   "per_capita": 563.06,
-   "grupos": [
-    {
-     "bloco": "Manutenção das Ações e Serviços Públicos de Saúde",
-     "grupo": "ASSISTÊNCIA FARMACÊUTICA",
-     "valor_bruto": 4784492.9
-    },
-    {
-     "bloco": "Manutenção das Ações e Serviços Públicos de Saúde",
-     "grupo": "ATENÇÃO DE MÉDIA E ALTA COMPLEXIDADE AMBULATORIAL E HOSPITALAR",
-     "valor_bruto": 208813933.39
-    },
-    {
-     "bloco": "Manutenção das Ações e Serviços Públicos de Saúde",
-     "grupo": "ATENÇÃO PRIMÁRIA",
-     "valor_bruto": 109755816.81
-    },
-    {
-     "bloco": "Manutenção das Ações e Serviços Públicos de Saúde",
-     "grupo": "GESTÃO DO SUS",
-     "valor_bruto": 11535011.34
-    },
-    {
-     "bloco": "Manutenção das Ações e Serviços Públicos de Saúde",
-     "grupo": "VIGILÂNCIA EM SAÚDE",
-     "valor_bruto": 11354109.55
-    },
-    {
-     "bloco": "Estruturação da Rede de Serviços Públicos de Saúde",
-     "grupo": "ATENÇÃO PRIMÁRIA",
-     "valor_bruto": 4730000
-    }
-   ]
-  },
-  {
    "codigo_ibge": 1400100,
    "nome": "Boa Vista",
    "uf": "RR",
    "populacao": 500965,
-   "total_bruto": 278092419.81,
-   "per_capita": 555.11,
+   "total_bruto": 285908836.33,
+   "per_capita": 570.72,
    "grupos": [
     {
      "bloco": "Manutenção das Ações e Serviços Públicos de Saúde",
@@ -718,12 +718,12 @@
     {
      "bloco": "Manutenção das Ações e Serviços Públicos de Saúde",
      "grupo": "ATENÇÃO DE MÉDIA E ALTA COMPLEXIDADE AMBULATORIAL E HOSPITALAR",
-     "valor_bruto": 124824025.64
+     "valor_bruto": 130831997.66
     },
     {
      "bloco": "Manutenção das Ações e Serviços Públicos de Saúde",
      "grupo": "ATENÇÃO PRIMÁRIA",
-     "valor_bruto": 138363952.42
+     "valor_bruto": 140134084.42
     },
     {
      "bloco": "Manutenção das Ações e Serviços Públicos de Saúde",
@@ -733,7 +733,7 @@
     {
      "bloco": "Manutenção das Ações e Serviços Públicos de Saúde",
      "grupo": "VIGILÂNCIA EM SAÚDE",
-     "valor_bruto": 10323519.76
+     "valor_bruto": 10361832.26
     },
     {
      "bloco": "Estruturação da Rede de Serviços Públicos de Saúde",
@@ -747,8 +747,8 @@
    "nome": "Rio de Janeiro",
    "uf": "RJ",
    "populacao": 6731133,
-   "total_bruto": 3563489109.79,
-   "per_capita": 529.4,
+   "total_bruto": 3618602779.59,
+   "per_capita": 537.59,
    "grupos": [
     {
      "bloco": "Manutenção das Ações e Serviços Públicos de Saúde",
@@ -758,7 +758,7 @@
     {
      "bloco": "Manutenção das Ações e Serviços Públicos de Saúde",
      "grupo": "ATENÇÃO DE MÉDIA E ALTA COMPLEXIDADE AMBULATORIAL E HOSPITALAR",
-     "valor_bruto": 2506921517.65
+     "valor_bruto": 2529750611.98
     },
     {
      "bloco": "Manutenção das Ações e Serviços Públicos de Saúde",
@@ -768,17 +768,17 @@
     {
      "bloco": "Manutenção das Ações e Serviços Públicos de Saúde",
      "grupo": "ATENÇÃO PRIMÁRIA",
-     "valor_bruto": 806397724.41
+     "valor_bruto": 830774322.41
     },
     {
      "bloco": "Manutenção das Ações e Serviços Públicos de Saúde",
      "grupo": "GESTÃO DO SUS",
-     "valor_bruto": 71909704.95
+     "valor_bruto": 79493207.61
     },
     {
      "bloco": "Manutenção das Ações e Serviços Públicos de Saúde",
      "grupo": "VIGILÂNCIA EM SAÚDE",
-     "valor_bruto": 115004897.7
+     "valor_bruto": 115329372.51
     },
     {
      "bloco": "Estruturação da Rede de Serviços Públicos de Saúde",
@@ -797,8 +797,8 @@
    "nome": "Recife",
    "uf": "PE",
    "populacao": 1588983,
-   "total_bruto": 737956095.41,
-   "per_capita": 464.42,
+   "total_bruto": 749704424.78,
+   "per_capita": 471.81,
    "grupos": [
     {
      "bloco": "Manutenção das Ações e Serviços Públicos de Saúde",
@@ -808,22 +808,22 @@
     {
      "bloco": "Manutenção das Ações e Serviços Públicos de Saúde",
      "grupo": "ATENÇÃO DE MÉDIA E ALTA COMPLEXIDADE AMBULATORIAL E HOSPITALAR",
-     "valor_bruto": 456401631.7
+     "valor_bruto": 457974932.38
     },
     {
      "bloco": "Manutenção das Ações e Serviços Públicos de Saúde",
      "grupo": "ATENÇÃO PRIMÁRIA",
-     "valor_bruto": 199742195.86
+     "valor_bruto": 206735921.86
     },
     {
      "bloco": "Manutenção das Ações e Serviços Públicos de Saúde",
      "grupo": "GESTÃO DO SUS",
-     "valor_bruto": 32644574.84
+     "valor_bruto": 35631156.61
     },
     {
      "bloco": "Manutenção das Ações e Serviços Públicos de Saúde",
      "grupo": "VIGILÂNCIA EM SAÚDE",
-     "valor_bruto": 32668002.91
+     "valor_bruto": 32862723.83
     },
     {
      "bloco": "Estruturação da Rede de Serviços Públicos de Saúde",
@@ -842,8 +842,8 @@
    "nome": "Salvador",
    "uf": "BA",
    "populacao": 2559945,
-   "total_bruto": 1179946653.5,
-   "per_capita": 460.93,
+   "total_bruto": 1204703684.56,
+   "per_capita": 470.6,
    "grupos": [
     {
      "bloco": "Manutenção das Ações e Serviços Públicos de Saúde",
@@ -853,22 +853,22 @@
     {
      "bloco": "Manutenção das Ações e Serviços Públicos de Saúde",
      "grupo": "ATENÇÃO DE MÉDIA E ALTA COMPLEXIDADE AMBULATORIAL E HOSPITALAR",
-     "valor_bruto": 847177530.68
+     "valor_bruto": 865816953.08
     },
     {
      "bloco": "Manutenção das Ações e Serviços Públicos de Saúde",
      "grupo": "ATENÇÃO PRIMÁRIA",
-     "valor_bruto": 208219910.34
+     "valor_bruto": 211685608.34
     },
     {
      "bloco": "Manutenção das Ações e Serviços Públicos de Saúde",
      "grupo": "GESTÃO DO SUS",
-     "valor_bruto": 35870014.11
+     "valor_bruto": 38203711.84
     },
     {
      "bloco": "Manutenção das Ações e Serviços Públicos de Saúde",
      "grupo": "VIGILÂNCIA EM SAÚDE",
-     "valor_bruto": 68839118.47
+     "valor_bruto": 69157331.4
     },
     {
      "bloco": "Estruturação da Rede de Serviços Públicos de Saúde",
@@ -878,12 +878,52 @@
    ]
   },
   {
+   "codigo_ibge": 1200401,
+   "nome": "Rio Branco",
+   "uf": "AC",
+   "populacao": 390058,
+   "total_bruto": 158144554.81,
+   "per_capita": 405.44,
+   "grupos": [
+    {
+     "bloco": "Manutenção das Ações e Serviços Públicos de Saúde",
+     "grupo": "ASSISTÊNCIA FARMACÊUTICA",
+     "valor_bruto": 3144833.3
+    },
+    {
+     "bloco": "Manutenção das Ações e Serviços Públicos de Saúde",
+     "grupo": "ATENÇÃO DE MÉDIA E ALTA COMPLEXIDADE AMBULATORIAL E HOSPITALAR",
+     "valor_bruto": 12703117.12
+    },
+    {
+     "bloco": "Manutenção das Ações e Serviços Públicos de Saúde",
+     "grupo": "ATENÇÃO PRIMÁRIA",
+     "valor_bruto": 117376592.42
+    },
+    {
+     "bloco": "Manutenção das Ações e Serviços Públicos de Saúde",
+     "grupo": "GESTÃO DO SUS",
+     "valor_bruto": 2357251.55
+    },
+    {
+     "bloco": "Manutenção das Ações e Serviços Públicos de Saúde",
+     "grupo": "VIGILÂNCIA EM SAÚDE",
+     "valor_bruto": 17428135.42
+    },
+    {
+     "bloco": "Estruturação da Rede de Serviços Públicos de Saúde",
+     "grupo": "ATENÇÃO PRIMÁRIA",
+     "valor_bruto": 5134625
+    }
+   ]
+  },
+  {
    "codigo_ibge": 1100205,
    "nome": "Porto Velho",
    "uf": "RO",
    "populacao": 520379,
-   "total_bruto": 203313395.87,
-   "per_capita": 390.7,
+   "total_bruto": 206130800.77,
+   "per_capita": 396.12,
    "grupos": [
     {
      "bloco": "Manutenção das Ações e Serviços Públicos de Saúde",
@@ -893,22 +933,22 @@
     {
      "bloco": "Manutenção das Ações e Serviços Públicos de Saúde",
      "grupo": "ATENÇÃO DE MÉDIA E ALTA COMPLEXIDADE AMBULATORIAL E HOSPITALAR",
-     "valor_bruto": 119339801.8
+     "valor_bruto": 119519801.8
     },
     {
      "bloco": "Manutenção das Ações e Serviços Públicos de Saúde",
      "grupo": "ATENÇÃO PRIMÁRIA",
-     "valor_bruto": 57881934.98
+     "valor_bruto": 59256542.98
     },
     {
      "bloco": "Manutenção das Ações e Serviços Públicos de Saúde",
      "grupo": "GESTÃO DO SUS",
-     "valor_bruto": 9847803.28
+     "valor_bruto": 11078933.52
     },
     {
      "bloco": "Manutenção das Ações e Serviços Públicos de Saúde",
      "grupo": "VIGILÂNCIA EM SAÚDE",
-     "valor_bruto": 9294437.73
+     "valor_bruto": 9326104.39
     },
     {
      "bloco": "Estruturação da Rede de Serviços Públicos de Saúde",
@@ -923,52 +963,12 @@
    ]
   },
   {
-   "codigo_ibge": 1200401,
-   "nome": "Rio Branco",
-   "uf": "AC",
-   "populacao": 390058,
-   "total_bruto": 150729249.99,
-   "per_capita": 386.43,
-   "grupos": [
-    {
-     "bloco": "Manutenção das Ações e Serviços Públicos de Saúde",
-     "grupo": "ASSISTÊNCIA FARMACÊUTICA",
-     "valor_bruto": 3144833.3
-    },
-    {
-     "bloco": "Manutenção das Ações e Serviços Públicos de Saúde",
-     "grupo": "ATENÇÃO DE MÉDIA E ALTA COMPLEXIDADE AMBULATORIAL E HOSPITALAR",
-     "valor_bruto": 8838117.12
-    },
-    {
-     "bloco": "Manutenção das Ações e Serviços Públicos de Saúde",
-     "grupo": "ATENÇÃO PRIMÁRIA",
-     "valor_bruto": 114064314.42
-    },
-    {
-     "bloco": "Manutenção das Ações e Serviços Públicos de Saúde",
-     "grupo": "GESTÃO DO SUS",
-     "valor_bruto": 2138391.47
-    },
-    {
-     "bloco": "Manutenção das Ações e Serviços Públicos de Saúde",
-     "grupo": "VIGILÂNCIA EM SAÚDE",
-     "valor_bruto": 17408968.68
-    },
-    {
-     "bloco": "Estruturação da Rede de Serviços Públicos de Saúde",
-     "grupo": "ATENÇÃO PRIMÁRIA",
-     "valor_bruto": 5134625
-    }
-   ]
-  },
-  {
    "codigo_ibge": 3550308,
    "nome": "São Paulo",
    "uf": "SP",
    "populacao": 11911337,
-   "total_bruto": 3208224045.8,
-   "per_capita": 269.34,
+   "total_bruto": 3306029132.57,
+   "per_capita": 277.55,
    "grupos": [
     {
      "bloco": "Manutenção das Ações e Serviços Públicos de Saúde",
@@ -978,12 +978,12 @@
     {
      "bloco": "Manutenção das Ações e Serviços Públicos de Saúde",
      "grupo": "ATENÇÃO DE MÉDIA E ALTA COMPLEXIDADE AMBULATORIAL E HOSPITALAR",
-     "valor_bruto": 1881107402.37
+     "valor_bruto": 1946541941.46
     },
     {
      "bloco": "Manutenção das Ações e Serviços Públicos de Saúde",
      "grupo": "ATENÇÃO PRIMÁRIA",
-     "valor_bruto": 1084849019.8
+     "valor_bruto": 1115638293.8
     },
     {
      "bloco": "Manutenção das Ações e Serviços Públicos de Saúde",
@@ -993,12 +993,12 @@
     {
      "bloco": "Manutenção das Ações e Serviços Públicos de Saúde",
      "grupo": "VIGILÂNCIA EM SAÚDE",
-     "valor_bruto": 126631255.6
+     "valor_bruto": 127965143.28
     },
     {
      "bloco": "Estruturação da Rede de Serviços Públicos de Saúde",
      "grupo": "ATENÇÃO ESPECIALIZADA",
-     "valor_bruto": 5323057
+     "valor_bruto": 5570443
     },
     {
      "bloco": "Estruturação da Rede de Serviços Públicos de Saúde",
@@ -1008,47 +1008,12 @@
    ]
   },
   {
-   "codigo_ibge": 3205309,
-   "nome": "Vitória",
-   "uf": "ES",
-   "populacao": 343935,
-   "total_bruto": 85834087.44,
-   "per_capita": 249.56,
-   "grupos": [
-    {
-     "bloco": "Manutenção das Ações e Serviços Públicos de Saúde",
-     "grupo": "ASSISTÊNCIA FARMACÊUTICA",
-     "valor_bruto": 2645273.7
-    },
-    {
-     "bloco": "Manutenção das Ações e Serviços Públicos de Saúde",
-     "grupo": "ATENÇÃO DE MÉDIA E ALTA COMPLEXIDADE AMBULATORIAL E HOSPITALAR",
-     "valor_bruto": 26358427.22
-    },
-    {
-     "bloco": "Manutenção das Ações e Serviços Públicos de Saúde",
-     "grupo": "ATENÇÃO PRIMÁRIA",
-     "valor_bruto": 49719047.55
-    },
-    {
-     "bloco": "Manutenção das Ações e Serviços Públicos de Saúde",
-     "grupo": "GESTÃO DO SUS",
-     "valor_bruto": 984773.81
-    },
-    {
-     "bloco": "Manutenção das Ações e Serviços Públicos de Saúde",
-     "grupo": "VIGILÂNCIA EM SAÚDE",
-     "valor_bruto": 6126565.16
-    }
-   ]
-  },
-  {
    "codigo_ibge": 4205407,
    "nome": "Florianópolis",
    "uf": "SC",
    "populacao": 598370,
-   "total_bruto": 149261550.49,
-   "per_capita": 249.45,
+   "total_bruto": 151666318.82,
+   "per_capita": 253.47,
    "grupos": [
     {
      "bloco": "Manutenção das Ações e Serviços Públicos de Saúde",
@@ -1058,17 +1023,17 @@
     {
      "bloco": "Manutenção das Ações e Serviços Públicos de Saúde",
      "grupo": "ATENÇÃO DE MÉDIA E ALTA COMPLEXIDADE AMBULATORIAL E HOSPITALAR",
-     "valor_bruto": 64844752.65
+     "valor_bruto": 66278021.65
     },
     {
      "bloco": "Manutenção das Ações e Serviços Públicos de Saúde",
      "grupo": "ATENÇÃO PRIMÁRIA",
-     "valor_bruto": 73467379.56
+     "valor_bruto": 74368655.56
     },
     {
      "bloco": "Manutenção das Ações e Serviços Públicos de Saúde",
      "grupo": "VIGILÂNCIA EM SAÚDE",
-     "valor_bruto": 4969436.48
+     "valor_bruto": 5039659.81
     },
     {
      "bloco": "Estruturação da Rede de Serviços Públicos de Saúde",
@@ -1078,12 +1043,47 @@
    ]
   },
   {
+   "codigo_ibge": 3205309,
+   "nome": "Vitória",
+   "uf": "ES",
+   "populacao": 343935,
+   "total_bruto": 87047360.5,
+   "per_capita": 253.09,
+   "grupos": [
+    {
+     "bloco": "Manutenção das Ações e Serviços Públicos de Saúde",
+     "grupo": "ASSISTÊNCIA FARMACÊUTICA",
+     "valor_bruto": 2645273.7
+    },
+    {
+     "bloco": "Manutenção das Ações e Serviços Públicos de Saúde",
+     "grupo": "ATENÇÃO DE MÉDIA E ALTA COMPLEXIDADE AMBULATORIAL E HOSPITALAR",
+     "valor_bruto": 26362987.22
+    },
+    {
+     "bloco": "Manutenção das Ações e Serviços Públicos de Saúde",
+     "grupo": "ATENÇÃO PRIMÁRIA",
+     "valor_bruto": 50792149.55
+    },
+    {
+     "bloco": "Manutenção das Ações e Serviços Públicos de Saúde",
+     "grupo": "GESTÃO DO SUS",
+     "valor_bruto": 1081310.72
+    },
+    {
+     "bloco": "Manutenção das Ações e Serviços Públicos de Saúde",
+     "grupo": "VIGILÂNCIA EM SAÚDE",
+     "valor_bruto": 6165639.31
+    }
+   ]
+  },
+  {
    "codigo_ibge": 1302603,
    "nome": "Manaus",
    "uf": "AM",
    "populacao": 2327101,
-   "total_bruto": 374075262.63,
-   "per_capita": 160.75,
+   "total_bruto": 379527576.67,
+   "per_capita": 163.09,
    "grupos": [
     {
      "bloco": "Manutenção das Ações e Serviços Públicos de Saúde",
@@ -1093,17 +1093,17 @@
     {
      "bloco": "Manutenção das Ações e Serviços Públicos de Saúde",
      "grupo": "ATENÇÃO DE MÉDIA E ALTA COMPLEXIDADE AMBULATORIAL E HOSPITALAR",
-     "valor_bruto": 107167206.48
+     "valor_bruto": 107169921.36
     },
     {
      "bloco": "Manutenção das Ações e Serviços Públicos de Saúde",
      "grupo": "ATENÇÃO PRIMÁRIA",
-     "valor_bruto": 214704499.17
+     "valor_bruto": 219937087.17
     },
     {
      "bloco": "Manutenção das Ações e Serviços Públicos de Saúde",
      "grupo": "VIGILÂNCIA EM SAÚDE",
-     "valor_bruto": 32713945.08
+     "valor_bruto": 32930956.24
     },
     {
      "bloco": "Estruturação da Rede de Serviços Públicos de Saúde",
