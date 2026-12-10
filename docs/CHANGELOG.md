@@ -1,5 +1,9 @@
 # Changelog
 
+## Qualidade dos dados sem rolagem horizontal (10/12/2026)
+- A mensagem de erro de uma coleta traz um endereço de internet sem espaços, que alargava a tabela de `/plataforma/captacao-qualidade/` em 1280px. Células com trecho contínuo de 30 caracteres ou mais passam a poder quebrar (`DataTable.astro` e `visual.css`); o texto continua inteiro.
+- **Não mudou:** dados, coletores, outras células e o teste.
+
 ## Manual funcional versionado (28/11/2026)
 - `docs/manual/`: capítulos 00 a 05 e 99 do manual funcional, gerados a partir do código pela skill `manual-sistema` (`.claude/skills/`), e os PDFs `manual-funcional-govnexa.pdf` e `manual-usuario.pdf` com os scripts que os constroem (Pandoc, MiKTeX e mermaid-cli).
 - `.gitignore`: os arquivos gerados no build (`pdf/.construcao*`, `pdf/diagramas`, `pdf/assets`) ficam fora do repositório. Os rascunhos por módulo, já consolidados nos capítulos, foram apagados.
