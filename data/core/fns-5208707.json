@@ -3,8 +3,8 @@
   "fonte": "Ministério da Saúde — Fundo Nacional de Saúde, Consulta Consolidada Fundo a Fundo",
   "url_origem": "https://consultafns.saude.gov.br/recursos/consulta-consolidada",
   "data_referencia": "exercícios 2026, 2025, 2024 (valores até a data da coleta)",
-  "data_coleta": "2026-12-10T14:25:28.417Z",
-  "id_carga": "fns-2026-12-10"
+  "data_coleta": "2026-12-11T14:09:41.548Z",
+  "id_carga": "fns-2026-12-11"
  },
  "municipio": {
   "codigo_ibge": 5208707,
@@ -18,9 +18,9 @@
     {
      "codigo": 10,
      "nome": "Manutenção das Ações e Serviços Públicos de Saúde",
-     "valor_bruto": 966824621.06,
-     "desconto": 90372180.91,
-     "valor_liquido": 876452440.15,
+     "valor_bruto": 1015145091.1,
+     "desconto": 92491943.35,
+     "valor_liquido": 922653147.75,
      "grupos": [
       {
        "codigo": 35,
@@ -32,9 +32,9 @@
       {
        "codigo": 14,
        "nome": "ATENÇÃO DE MÉDIA E ALTA COMPLEXIDADE AMBULATORIAL E HOSPITALAR",
-       "valor_bruto": 765573350.47,
-       "desconto": 90372180.91,
-       "valor_liquido": 675201169.56
+       "valor_bruto": 808833482.26,
+       "desconto": 92491943.35,
+       "valor_liquido": 716341538.91
       },
       {
        "codigo": 12,
@@ -53,9 +53,9 @@
       {
        "codigo": 34,
        "nome": "VIGILÂNCIA EM SAÚDE",
-       "valor_bruto": 38001996.97,
+       "valor_bruto": 43062335.22,
        "desconto": 0,
-       "valor_liquido": 38001996.97
+       "valor_liquido": 43062335.22
       }
      ]
     },
@@ -83,8 +83,8 @@
      ]
     }
    ],
-   "total_bruto": 975046956.06,
-   "total_liquido": 884674775.15,
+   "total_bruto": 1023367426.1,
+   "total_liquido": 930875482.75,
    "entidades": [
     {
      "cnpj": "00544963000156",
