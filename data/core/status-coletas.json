@@ -1,21 +1,21 @@
 {
- "atualizado_em": "2026-12-10T14:39:44.070Z",
+ "atualizado_em": "2026-12-18T17:48:07.582Z",
  "coletores": {
   "ibge": {
    "script": "coletores/ibge-municipios.ts",
-   "ultima_tentativa": "2026-12-10T14:25:21.152Z",
+   "ultima_tentativa": "2026-12-18T17:48:07.582Z",
    "resultado": "ok",
    "tentativas": 1,
    "erro": null,
-   "ultimo_sucesso": "2026-12-10T14:25:21.152Z"
+   "ultimo_sucesso": "2026-12-18T17:48:07.582Z"
   },
   "cauc": {
    "script": "coletores/cauc.ts",
-   "ultima_tentativa": "2026-12-10T14:25:25.883Z",
+   "ultima_tentativa": "2026-12-18T17:47:02.432Z",
    "resultado": "ok",
    "tentativas": 1,
    "erro": null,
-   "ultimo_sucesso": "2026-12-10T14:25:25.883Z"
+   "ultimo_sucesso": "2026-12-18T17:47:02.432Z"
   },
   "siconfi": {
    "script": "coletores/siconfi.ts",
