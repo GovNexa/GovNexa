@@ -92,6 +92,7 @@ const NOMES_TELA: Record<string, string> = {
   '/plataforma/convenios/': 'Visão Convênios',
   '/plataforma/gestao-licitacoes/': 'Gestão das licitações',
   '/plataforma/documentos-projeto/': 'Documentos dos projetos',
+  '/plataforma/modelos-checklist/': 'Modelos de checklist',
   '/plataforma/usuarios/': 'Usuários',
 };
 export function nomeTela(volta: string | null | undefined): string {
@@ -107,6 +108,8 @@ export function nomeTela(volta: string | null | undefined): string {
   if (/^\/plataforma\/cronograma\/[^/]+\/$/.test(caminho)) return 'o cronograma do projeto';
   if (/^\/plataforma\/sala-de-guerra\/[^/]+\/$/.test(caminho)) return 'a sala de guerra';
   if (/^\/plataforma\/documentos-projeto\/projeto\/[^/]+\/$/.test(caminho)) return 'os documentos do projeto';
+  if (/^\/plataforma\/checklist\/projeto\/[^/]+\/$/.test(caminho)) return 'os checklists do projeto';
+  if (/^\/plataforma\/checklist\/(?:impressao\/)?[^/]+\/$/.test(caminho)) return 'o checklist';
   if (/^\/plataforma\/fluxo\/[^/]+\/$/.test(caminho)) return 'o fluxo detalhado';
   if (/^\/plataforma\/gestao-licitacoes\/[^/]+\/$/.test(caminho)) return 'a contratação';
   return 'a tela anterior';

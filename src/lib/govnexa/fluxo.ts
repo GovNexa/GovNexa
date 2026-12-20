@@ -132,7 +132,8 @@ export const NOS: NoFluxo[] = [
     situacao: 'disponivel', fase: 'E7 (grava no banco pelas Pendências de etapa e pelo Kanban)', telas: [T.pendencias, T.kanban] },
   { id: 'preparatorio', raia: 'projetos', linha: 7, tipo: 'tarefa', titulo: '02 – Preparatório para contratação',
     oQue: 'Peças técnicas e fase interna: DFD, ETP, mapa de riscos, TR ou projeto básico, autorização financeira e minuta do edital por modelo (toda escola, toda UPA).',
-    valida: ['Peças completas e assinadas', 'Autorização da despesa', 'Prazos internos menores que os da lei'], quem: 'SECAP; secretaria demandante',
+    valida: ['Peças completas e assinadas', 'Autorização da despesa', 'Prazos internos menores que os da lei',
+      'Checklist de conformidade por peça (DFD, ETP, TR, mapa de riscos, orçamento): conferência com referência ao documento ou ao SEI; não é parecer jurídico'], quem: 'SECAP; secretaria demandante',
     situacao: 'planejado', fase: 'Fase 4 (fluxo da Lei 14.133)', telas: [T.documentos, T.cronogramas] },
   // ——— Contratação
   { id: 'juridico', raia: 'contratacao', linha: 7, tipo: 'decisao', titulo: 'Parecer jurídico: aprovado?',

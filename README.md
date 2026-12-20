@@ -143,6 +143,7 @@ Situação por fase do produto:
 
 ### Entregas recentes
 
+- 10/12/2026: **checklists de conformidade** por peça na aba Documentos da ficha, com modelos versionados, histórico por item e impressão (migração 0014); na branch, ainda não publicado.
 - 10/12/2026: **tempo por macroetapa** no Painel do prefeito (Gestão): quanto cada obra ficou em cada macroetapa e está na atual, com a média por etapa, só pelo que está registrado no Histórico; na branch, ainda não publicado.
 - 10/12/2026: pacote tarefas por pessoa (#86-#91) publicado em produção, com a migração 0013 aplicada; avisos por e-mail seguem simulados.
 - 10/12/2026: Qualidade dos dados sem rolagem horizontal em 1280px (endereço longo em mensagem de erro de coleta agora quebra de linha, sem esconder texto).

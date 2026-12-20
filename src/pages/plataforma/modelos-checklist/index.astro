@@ -1,0 +1,96 @@
+---
+import { env } from 'cloudflare:workers';
+import Platform from '../../../layouts/Platform.astro';
+import Voltar from '../../../components/navegacao/Voltar.astro';
+import { comVolta, voltaSegura } from '../../../lib/navegacao/volta.ts';
+import { criarRepositorioDocumentos } from '../../../lib/documentos/repositorio.ts';
+import { limitadorDoAmbiente } from '../../../lib/seguranca/limite.ts';
+import { equipeParaLeitura, gravarModelo, lerModelos, pedidoChecklist, redirecionarChecklist,
+  respostaChecklist } from '../../../lib/checklist/repositorio.ts';
+import { itensEmTexto, LIMITE_CORPO_MODELOS } from '../../../lib/checklist/regras.ts';
+import { INDISPONIVEL } from '../../../lib/checklist/textos.ts';
+import '../../../styles/checklist.css';
+
+export const prerender = false;
+Astro.response.headers.set('Cache-Control', 'private, no-store');
+const usuario = Astro.locals.usuario;
+const comBanco = !!Astro.locals.repositorio?.podeGravar;
+const volta = voltaSegura(Astro.url.searchParams.get('volta'), Astro.url.origin);
+const caminho = comVolta(Astro.url.pathname, volta);
+const acesso = Astro.request.method === 'POST'
+  ? await pedidoChecklist(Astro.request, env, usuario, comBanco, 'gerir_checklists', limitadorDoAmbiente(env), LIMITE_CORPO_MODELOS)
+  : await equipeParaLeitura(env, usuario, comBanco, 'gerir_checklists');
+if ('erro' in acesso) return respostaChecklist(acesso.status, acesso.erro);
+const equipe = acesso.equipe;
+let erro = '';
+let enviado: URLSearchParams | null = null;
+if (acesso.modo === 'post') {
+  const r = await gravarModelo(acesso.equipe, acesso.campos);
+  if (!('erro' in r)) return redirecionarChecklist(caminho);
+  if (r.status === 404) return respostaChecklist(r.status, r.erro);
+  Astro.response.status = r.status;
+  erro = r.erro;
+  if (acesso.campos.get('acao') === 'salvar' && (r.status === 400 || r.status === 409)) enviado = acesso.campos;
+}
+const modelos = equipe ? await lerModelos(equipe) : [];
+const tipos = equipe ? await criarRepositorioDocumentos(equipe.db, equipe.prefeitura).listarTipos() : [];
+const maisRecente = new Map<string, number>();
+for (const m of modelos) if (!maisRecente.has(m.chave_nome)) maisRecente.set(m.chave_nome, m.versao);
+const ativos = modelos.filter((m) => m.ativo);
+const desativados = modelos.filter((m) => !m.ativo);
+const enviadoId = enviado?.get('modelo') ?? '';
+const modeloDesativadoEnviado = desativados.find((m) => m.id === enviadoId);
+---
+<Platform title="Modelos de checklist" slug="projetos-carteira">
+  <Voltar slot="contexto" volta={volta} padrao={{ href: '/plataforma/projetos-carteira/', texto: 'Voltar para a carteira de projetos' }} />
+  <div class="checklist">
+    <h1>Modelos de checklist</h1>
+    {erro && <p role="alert">{erro}</p>}
+    {!equipe ? <p>{INDISPONIVEL}</p> : <>
+      <p>Os modelos sugeridos podem ser atualizados por versão. Escreva um item por linha na ordem <strong>Texto; Base legal; Orientação</strong>. Base legal e orientação são opcionais.</p>
+      {[null, ...ativos, ...(modeloDesativadoEnviado ? [modeloDesativadoEnviado] : [])].map((m) => {
+        const id = m?.id ?? '';
+        const valores = enviado && enviadoId === id ? enviado : null;
+        const tipo = valores?.get('tipo_codigo') ?? m?.tipo_codigo ?? '';
+        return <section class="card cl-card">
+          {m && <h2>{m.nome} · v{m.versao}</h2>}
+          <details open={!!valores}>
+            <summary>{m ? 'Editar modelo' : 'Novo modelo'}</summary>
+            <form class="cl-form" method="post" action={caminho} data-astro-reload>
+              <input type="hidden" name="modelo" value={id} />
+              <label>Nome da peça <input name="nome" required value={valores ? valores.get('nome') ?? '' : m?.nome ?? ''} /></label>
+              <label>Tipo de documento (opcional)
+                <select name="tipo_codigo">
+                  <option value="">Nenhum tipo</option>
+                  {m?.tipo_codigo && !tipos.some((t) => t.codigo === m.tipo_codigo) &&
+                    <option value={m.tipo_codigo} selected={tipo === m.tipo_codigo}>{m.tipo_codigo} (desativado)</option>}
+                  {tipos.map((t) => <option value={t.codigo} selected={tipo === t.codigo}>{t.nome}</option>)}
+                </select>
+              </label>
+              <label>Descrição (opcional) <input name="descricao" value={valores?.get('descricao') ?? m?.descricao ?? ''} /></label>
+              <label>Itens <textarea name="itens" rows="8" required>{'\n' + (valores ? valores.get('itens') ?? '' : itensEmTexto(m?.itens ?? []))}</textarea></label>
+              <button type="submit" name="acao" value="salvar" disabled={m?.ativo === 0}>{m ? 'Salvar alterações' : 'Criar modelo'}</button>
+            </form>
+          </details>
+          {m && !!m.ativo && <form class="cl-form" method="post" action={caminho} data-astro-reload>
+            <input type="hidden" name="modelo" value={id} />
+            <button type="submit" name="acao" value="desativar">Desativar modelo</button>
+          </form>}
+        </section>;
+      })}
+      {ativos.length === 0 && <p>Nenhum modelo ativo.</p>}
+      {desativados.length > 0 && <details class="card cl-card">
+        <summary>Modelos desativados</summary>
+        <ul>
+          {desativados.map((m) => <li>
+            <span>{m.nome} · v{m.versao}</span>
+            {maisRecente.get(m.chave_nome) === m.versao && <form class="cl-form" method="post" action={caminho} data-astro-reload>
+              <input type="hidden" name="modelo" value={m.id} />
+              <button type="submit" name="acao" value="ativar">Reativar</button>
+            </form>}
+          </li>)}
+        </ul>
+      </details>}
+    </>}
+  </div>
+</Platform>

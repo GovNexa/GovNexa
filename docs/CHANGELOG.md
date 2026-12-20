@@ -1,5 +1,10 @@
 # Changelog
 
+## Checklists de conformidade por projeto (10/12/2026)
+
+- A aba Documentos da ficha mostra a conformidade declarada por peça e abre a conferência com histórico por item, referências a documentos ou ao SEI e versão para impressão.
+- A migração 0014 fornece cinco modelos sugeridos por prefeitura. Editores podem responder, gestores e administradores podem arquivar checklists e versionar modelos.
+
 ## Tempo por macroetapa no Painel do prefeito (10/12/2026)
 - Gestão · Painel: para cada macroetapa (00 a 05), a média das passagens concluídas, a média de quem está nela agora e quantas obras não têm registro de entrada; lista recolhida com o tempo de cada obra (etapa atual e passagens concluídas).
 - Calculado do Histórico já existente (de, para, quando). Sem registro aparece como "sem registro"; mudança sem evento (importação) não vira duração.
