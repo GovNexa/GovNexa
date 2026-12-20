@@ -5,6 +5,12 @@
 - A aba Documentos da ficha mostra a conformidade declarada por peça e abre a conferência com histórico por item, referências a documentos ou ao SEI e versão para impressão.
 - A migração 0014 fornece cinco modelos sugeridos por prefeitura. Editores podem responder, gestores e administradores podem arquivar checklists e versionar modelos.
 
+## Banco de perguntas do WhatsApp e levantamento da apresentação (18/12/2026)
+- `docs/whatsapp/banco-perguntas.json` (fonte) e `.md` (gerado por `scripts/banco-perguntas-md.mjs`): 88 perguntas em 11 temas para o futuro agente do WhatsApp, com variações de pergunta, modelo de resposta, origem do dado, permissão e situação (68 disponíveis, 6 parciais, 5 futuras, 9 recusas de segurança). Exemplos só com projetos fictícios.
+- Teste `tests/whatsapp/banco-perguntas.test.ts` (no `test:dados`): ids e permissões válidos, valores/captação/governança com a permissão certa, nenhum CPF, telefone, e-mail pessoal, data ISO ou SEI real, e `.md` em dia com o JSON.
+- `docs/govnexa/organizar-apresentacao.md`: 10 propostas para organizar a apresentação (modo apresentação na tela do prefeito, nomes dos painéis, aviso de dados de exemplo, telas demonstrativas no menu, regras duplicadas).
+- **Não mudou:** telas, código do sistema, banco, login e configuração.
+
 ## Tempo por macroetapa no Painel do prefeito (10/12/2026)
 - Gestão · Painel: para cada macroetapa (00 a 05), a média das passagens concluídas, a média de quem está nela agora e quantas obras não têm registro de entrada; lista recolhida com o tempo de cada obra (etapa atual e passagens concluídas).
 - Calculado do Histórico já existente (de, para, quando). Sem registro aparece como "sem registro"; mudança sem evento (importação) não vira duração.
