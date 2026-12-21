@@ -1,5 +1,10 @@
 # Changelog
 
+## Checklists de conformidade por projeto (10/12/2026)
+
+- A aba Documentos da ficha mostra a conformidade declarada por peça e abre a conferência com histórico por item, referências a documentos ou ao SEI e versão para impressão.
+- A migração 0014 fornece cinco modelos sugeridos por prefeitura. Editores podem responder, gestores e administradores podem arquivar checklists e versionar modelos.
+
 ## Banco de perguntas do WhatsApp e levantamento da apresentação (18/12/2026)
 - `docs/whatsapp/banco-perguntas.json` (fonte) e `.md` (gerado por `scripts/banco-perguntas-md.mjs`): 88 perguntas em 11 temas para o futuro agente do WhatsApp, com variações de pergunta, modelo de resposta, origem do dado, permissão e situação (68 disponíveis, 6 parciais, 5 futuras, 9 recusas de segurança). Exemplos só com projetos fictícios.
 - Teste `tests/whatsapp/banco-perguntas.test.ts` (no `test:dados`): ids e permissões válidos, valores/captação/governança com a permissão certa, nenhum CPF, telefone, e-mail pessoal, data ISO ou SEI real, e `.md` em dia com o JSON.

@@ -1,0 +1,62 @@
+---
+import { env } from 'cloudflare:workers';
+import Platform from '../../../../layouts/Platform.astro';
+import Voltar from '../../../../components/navegacao/Voltar.astro';
+import { ID_DOCUMENTO } from '../../../../lib/documentos/regras.ts';
+import { dataHoraBr } from '../../../../lib/datas.ts';
+import { equipeParaLeitura, lerChecklist, nomesAutores, referenciaDaResposta, respostaChecklist } from '../../../../lib/checklist/repositorio.ts';
+import { AVISO_ANTES, AVISO_PARECER, AVISO_MEIO, AVISO_COMPROVA, AVISO_DEPOIS, BASE_LEGAL, DOCUMENTO_REMOVIDO,
+  INDISPONIVEL, NAO_ENCONTRADO, resumoConformidade, ROTULOS, USUARIO_REMOVIDO } from '../../../../lib/checklist/textos.ts';
+import '../../../../styles/checklist.css';
+
+export const prerender = false;
+Astro.response.headers.set('Cache-Control', 'private, no-store');
+const id = Astro.params.id ?? '';
+if (Astro.request.method === 'POST') return respostaChecklist(405, 'Método não permitido.');
+const acesso = await equipeParaLeitura(env, Astro.locals.usuario, !!Astro.locals.repositorio?.podeGravar);
+if ('erro' in acesso) return respostaChecklist(acesso.status, acesso.erro);
+if (!ID_DOCUMENTO.test(id)) return respostaChecklist(404, NAO_ENCONTRADO);
+const equipe = acesso.equipe;
+const c = equipe ? await lerChecklist(equipe, id) : null;
+if (equipe && !c) return respostaChecklist(404, NAO_ENCONTRADO);
+const autores = equipe && c ? await nomesAutores(equipe, [...c.atuais.values()].map((r) => r.respondido_por_usuario_id)) : new Map<string, string>();
+---
+<Platform title="Impressão do checklist" slug="projetos-carteira">
+  <Voltar slot="contexto" padrao={{ href: `/plataforma/checklist/${id}/`, texto: 'Voltar para o checklist' }} />
+  <div class="checklist cl-impressao">
+    <h1>{c ? `Checklist ${c.nome} · v${c.versao}` : 'Checklist de conformidade'}</h1>
+    <p class="cl-aviso">{AVISO_ANTES}<strong>{AVISO_PARECER}</strong>{AVISO_MEIO}<strong>{AVISO_COMPROVA}</strong>{AVISO_DEPOIS}</p>
+    {!c ? <p>{INDISPONIVEL}</p> : <>
+      <p>Projeto: {c.projeto_id} · {c.projeto_nome}</p>
+      <p>Emitido em {dataHoraBr(new Date().toISOString())}</p>
+      <p class="cl-resumo">{resumoConformidade(c.resumo)}</p>
+      <button type="button" data-imprimir-checklist>Imprimir</button>
+      <p class="cl-nota">{BASE_LEGAL}</p>
+      <table aria-label="Itens de conferência" role="table">
+        <thead role="rowgroup"><tr role="row">
+          <th scope="col" role="columnheader">Item</th><th scope="col" role="columnheader">Base legal</th>
+          <th scope="col" role="columnheader">Situação</th><th scope="col" role="columnheader">Referência</th>
+          <th scope="col" role="columnheader">Observação</th><th scope="col" role="columnheader">Quem e quando</th>
+        </tr></thead>
+        <tbody role="rowgroup">{c.itens.map((i) => {
+          const r = c.atuais.get(i.ordem);
+          const removido = c.resumo.docRemovido.includes(i.ordem);
+          return <tr role="row">
+            <th scope="row" role="rowheader" data-coluna="Item">{i.ordem}. {i.texto}</th>
+            <td role="cell" data-coluna="Base legal">{i.base_legal ?? '—'}</td>
+            <td role="cell" data-coluna="Situação">{ROTULOS[removido ? 'pendente' : r?.situacao ?? 'pendente']}</td>
+            <td role="cell" data-coluna="Referência">{removido ? DOCUMENTO_REMOVIDO : referenciaDaResposta(c, r)}</td>
+            <td role="cell" data-coluna="Observação">{r?.observacao ?? '—'}</td>
+            <td role="cell" data-coluna="Quem e quando">{r ? `${autores.get(r.respondido_por_usuario_id) ?? USUARIO_REMOVIDO} · ${dataHoraBr(r.em)}` : '—'}</td>
+          </tr>;
+        })}</tbody>
+      </table>
+    </>}
+    <footer><p class="cl-aviso">{AVISO_ANTES}<strong>{AVISO_PARECER}</strong>{AVISO_MEIO}<strong>{AVISO_COMPROVA}</strong>{AVISO_DEPOIS}</p></footer>
+  </div>
+</Platform>
+<script>
+  document.addEventListener('click', (evento) => {
+    if (evento.target instanceof Element && evento.target.closest('[data-imprimir-checklist]')) window.print();
+  });
+</script>

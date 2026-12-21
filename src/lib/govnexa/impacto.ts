@@ -31,7 +31,7 @@ export const COMPONENTES: Record<string, string[]> = {
   clausula: ['src/lib/dados/alertas.ts'],
   planejamento: ['src/lib/cronograma/**', 'src/components/cronograma/**', 'src/pages/plataforma/cronograma/**', 'src/pages/plataforma/modelos-cronograma/**', 'db/d1/prefeitura/0009_*', 'db/d1/prefeitura/0012_*', 'db/d1/prefeitura/0013_*', 'src/components/carteira/Gantt.astro', 'src/components/carteira/FiltrosProjetos.astro', 'src/lib/carteira/filtros.ts'],
   portao: ['src/lib/carteira/movimentacao.ts', 'src/lib/carteira/simulacao.ts', 'src/components/carteira/PendenciasEtapa.astro', 'src/lib/carteira/mover.ts', 'src/lib/carteira/mover-cliente.ts', 'src/pages/plataforma/projeto/mover/**'],
-  preparatorio: ['src/lib/carteira/macroetapas.ts', 'src/lib/cronograma/**'],
+  preparatorio: ['src/lib/carteira/macroetapas.ts', 'src/lib/cronograma/**', 'src/lib/checklist/**', 'src/pages/plataforma/checklist/**', 'src/pages/plataforma/modelos-checklist/**', 'db/d1/prefeitura/0014_*'],
   juridico: ['src/lib/cronograma/visoes.ts', 'src/components/cronograma/Parado.astro'],
   sei: ['scripts/importar-cronogramas.ts', 'scripts/sei-ler.ts', 'src/lib/sei/**', 'src/components/sei/**'],
   publicacao: ['src/data/modules.json', 'src/lib/licitacao/**', 'src/components/licitacao/**', 'src/lib/prazos/**', 'src/components/prazos/**', 'data/config/feriados.json', 'data/config/prazos-internos.json', 'src/lib/contratacoes/**', 'src/pages/plataforma/gestao-licitacoes/**', 'src/scripts/contratacoes.ts', 'src/styles/contratacoes.css', 'db/d1/prefeitura/0010_*'],
