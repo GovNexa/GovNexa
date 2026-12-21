@@ -3,8 +3,8 @@
   "fonte": "Transferegov — arquivo aberto siconv_programa.zip (Discricionárias e Legais)",
   "url_origem": "https://api-publica.transferegov.gestao.gov.br/downloads/dadosgov/siconv_programa.zip",
   "data_referencia": "Sun, 20 Dec 2026 11:10:07 GMT",
-  "data_coleta": "2026-12-20T17:34:46.790Z",
-  "id_carga": "programas-abertos-2026-12-20"
+  "data_coleta": "2026-12-21T10:57:54.129Z",
+  "id_carga": "programas-abertos-2026-12-21"
  },
  "criterio": "situação DISPONIBILIZADO, com algum prazo (proposta, emendas ou beneficiário específico) igual ou posterior à data da coleta, aberto a \"Administração Pública Municipal\" na UF do município (ou sem UF). Classificação por tema = correspondência de palavras-chave de data/config/temas.json (rascunho, a validar).",
  "municipio": {
@@ -13,91 +13,11 @@
  },
  "resumo": {
   "linhas_lidas": 1261327,
-  "programas_abertos_no_pais": 236,
-  "programas_elegiveis_ao_municipio": 78,
+  "programas_abertos_no_pais": 227,
+  "programas_elegiveis_ao_municipio": 76,
   "sem_tema_classificado": 6
  },
  "programas": [
-  {
-   "codigo": "5100020260023",
-   "nome": "Desenvolvimento de Atividades e Apoio a Programas, Eventos e Projetos de Esporte Amador, Educacao, Lazer e Inclusao Social - SNEAELIS (Emenda Parlamentar Individual - RP7 - Convênio)",
-   "orgao_superior": "MINISTERIO DO ESPORTE",
-   "modalidade": "CONVENIO",
-   "acao_orcamentaria": "512620JP",
-   "disponibilizado_em": "2026-03-30",
-   "prazos": {
-    "proposta_ate": null,
-    "emendas_ate": "2026-12-20",
-    "beneficiario_especifico_ate": null
-   },
-   "publico": [
-    "Consórcio Público",
-    "Administração Pública Municipal",
-    "Administração Pública Estadual ou do Distrito Federal"
-   ],
-   "ufs": [
-    "AC",
-    "AL",
-    "AM",
-    "AP",
-    "BA",
-    "CE",
-    "DF",
-    "ES",
-    "GO",
-    "MA",
-    "MG",
-    "MS",
-    "MT",
-    "PA",
-    "PB",
-    "PE",
-    "PI",
-    "PR",
-    "RJ",
-    "RN",
-    "RO",
-    "RR",
-    "RS",
-    "SC",
-    "SE",
-    "SP",
-    "TO"
-   ],
-   "temas": [
-    "educacao",
-    "esporte_lazer"
-   ],
-   "texto_oficial": {
-    "descricao": "Atendimento de criancas, adolescentes, jovens, adultos e idosos com a oferta de vivencias esportivas, eventos, atividades fisicas, recreativas e de lazer, com enfase nas acoes intersetoriais, priorizando populacao em areas de vulnerabilidade social, bem como povos e comunidades tradicionais, financiando e capacitando gestores, professores e monitores de esporte amador, educacional e de lazer, aquisicao de material esportivo, equipamentos, contratacao de profissionais e demais acoes para a implementacao da politica publica de esporte amador, educacao, lazer e inclusao social voltada ao esporte; apoio ao desenvolvimento de politica de esporte universitario (jovens e adultos) articulando as acoes voltadas a formacao esportiva; iniciacao esportiva compreendendo modalidades praticadas com a finalidade de contribuir para integracao dos praticantes na plenitude da vida social, na promocao da saude e da educacao.",
-    "observacao": "",
-    "criterios": "Realização direta de ações estruturantes das políticas de Esporte Amador, Educacional, Lazer e Inclusão Social e/ou realização indireta mediante a celebração de convênios para órgãos estaduais, municipais ou distrital, da Administração Direta ou Indireta",
-    "chamamento": "NÃO",
-    "qualificacao": "Proposta de Proponente de Emenda Parlamentar",
-    "links": [],
-    "mencoes": []
-   },
-   "subtipo": null,
-   "subtipo_descricao": null,
-   "historico": {
-    "propostas_total": 1,
-    "propostas_municipais": 0,
-    "valor_global_municipal": {
-     "minimo": null,
-     "mediana": null,
-     "maximo": null
-    },
-    "contrapartida_pct_mediana": null,
-    "valor_repasse_municipal": {
-     "minimo": null,
-     "mediana": null,
-     "maximo": null
-    },
-    "municipios_do_estado": [],
-    "municipios_do_estado_total": 0,
-    "capitais_que_propuseram": []
-   }
-  },
   {
    "codigo": "5400020260005",
    "nome": "APOIO A PROJETOS DE INFRAESTRUTURA TURÍSTICA - CONTRATO DE REPASSE - EMENDA DE COMISSÃO - RP8",
@@ -304,8 +224,8 @@
    "subtipo": null,
    "subtipo_descricao": null,
    "historico": {
-    "propostas_total": 634,
-    "propostas_municipais": 548,
+    "propostas_total": 635,
+    "propostas_municipais": 549,
     "valor_global_municipal": {
      "minimo": 0.01,
      "mediana": 305941.6,
@@ -6788,105 +6708,6 @@
     "municipios_do_estado": [],
     "municipios_do_estado_total": 0,
     "capitais_que_propuseram": []
-   }
-  },
-  {
-   "codigo": "5400020260001",
-   "nome": "Fomento a Eventos Tur?sticos - Recurso de Programa??",
-   "orgao_superior": "MINISTERIO DO TURISMO",
-   "modalidade": "CONVENIO",
-   "acao_orcamentaria": "202620Y3",
-   "disponibilizado_em": "2026-01-14",
-   "prazos": {
-    "proposta_ate": null,
-    "emendas_ate": null,
-    "beneficiario_especifico_ate": "2026-12-20"
-   },
-   "publico": [
-    "Administração Pública Municipal",
-    "Consórcio Público",
-    "Administração Pública Estadual ou do Distrito Federal",
-    "Empresa pública/Sociedade de economia mista"
-   ],
-   "ufs": [
-    "AC",
-    "AL",
-    "AM",
-    "AP",
-    "BA",
-    "CE",
-    "DF",
-    "ES",
-    "GO",
-    "MA",
-    "MG",
-    "MS",
-    "MT",
-    "PA",
-    "PB",
-    "PE",
-    "PI",
-    "PR",
-    "RJ",
-    "RN",
-    "RO",
-    "RR",
-    "RS",
-    "SC",
-    "SE",
-    "SP",
-    "TO"
-   ],
-   "temas": [
-    "turismo"
-   ],
-   "texto_oficial": {
-    "descricao": "A a??o Fomento a Eventos Tur?sticos visa apoiar a realiza??o de eventos que contribuam para a promo??o, o posicionamento, do destino no mercado tur?stico e o fomento da atividade tur?sticas. O apoio do Minist?rio do Turismo est? restrito ao pagamento de cach?s para artistas e/ou bandas musicais; divulga??o do evento; loca??o de itens de estrutura e espa?o e; loca??o ou produ??o de materiais, conforme discriminados na Portaria MTur n? 06/2025. Os recursos ser?o destinados a eventos tur?sticos de abrang?ncia municipal, estadual, regional ou macrorregional, formalmente reconhecidos pelo ?rg?o Oficial de Turismo do Estado. No caso de divulga??o e loca??o de espa?os, os limites m?ximos s?o, respectivamente, de 20% e 15% do valor de repasse do conv?nio. A veracidade da documenta??o, inserida na Plataforma TRANSFEREGOV, ser? de responsabilidade do proponente.",
-    "observacao": "O proponente dever? enviar sua proposta para an?lise, por meio da Plataforma TRANSFEREGOV, com anteced?ncia m?nima de 60 (sessenta) dias da data de in?cio da vig?ncia do conv?nio e a proposta n?o deve possuir pend?ncias no prazo m?ximo de 30 (trinta) dias antes do in?cio da execu??o do objeto, de acordo com a Portaria MTur n? 06, de 28 de mar?o de 2025.",
-    "criterios": "Consideram-se eventos de car?ter tradicional e de not?rio conhecimento popular, aqueles de abrang?ncia Municipal, Estadual, Regional ou Macrorregional, formalmente reconhecidos pelo ?rg?o Oficial de Turismo do Estado. O apoio ser? para pagamento de cach?s art?sticos, para divulga??o do evento na m?dia e para estrutura, espa?o e materiais desde que n?o haja cobran?a de ingresso para acesso dos mesmos.MAPA DO TURISMO BRASILEIRO: http://www.mapa.turismo.gov.br TABELA DE PADRONIZA??O: http://www.turismo.gov.br/convenios/eventos-tabela-de-padronizacao.htmlCADASTRO DE ARTISTAS: http://www.gov.br/turismo/pt-br/acesso-a-informacao/acoes-e-programas/turismo-com-musica/turismo-com-musicaLegisla??o vigente: Portaria Conjunta n? 33, de 30 de novembro de 2023, Portaria Conjunta n? 28, de 21 de maio de 2024, Portaria Conjunta n? 29, de 22 de maio de 2024, Portaria MTur n? 06, de 28 de mar?o de 2025, Lei n? 15.121, de 10 de abril de 2025 e Lei n? 15.080, de 30 de dezembro de 2024.",
-    "chamamento": "NÃO",
-    "qualificacao": "Proposta de Proponente Específico do Concedente",
-    "links": [],
-    "mencoes": []
-   },
-   "subtipo": null,
-   "subtipo_descricao": null,
-   "historico": {
-    "propostas_total": 341,
-    "propostas_municipais": 321,
-    "valor_global_municipal": {
-     "minimo": 0.01,
-     "mediana": 501000,
-     "maximo": 5376750
-    },
-    "contrapartida_pct_mediana": 0.5,
-    "valor_repasse_municipal": {
-     "minimo": 0.01,
-     "mediana": 500000,
-     "maximo": 5350000
-    },
-    "municipios_do_estado": [
-     {
-      "municipio": "BARRO ALTO",
-      "valor": 600000,
-      "situacao": "Proposta/Plano de Trabalho em Complementação"
-     },
-     {
-      "municipio": "CATALÃO",
-      "valor": 598800,
-      "situacao": "Proposta/Plano de Trabalho Complementado Enviado para Análise"
-     },
-     {
-      "municipio": "NIQUELÂNDIA",
-      "valor": 600000,
-      "situacao": "Proposta/Plano de Trabalho Enviado para Análise"
-     }
-    ],
-    "municipios_do_estado_total": 3,
-    "capitais_que_propuseram": [
-     "NATAL/RN",
-     "JOÃO PESSOA/PB"
-    ]
    }
   },
   {
