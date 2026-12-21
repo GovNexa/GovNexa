@@ -8,6 +8,7 @@ import { minhasTarefas } from '../../../lib/cronograma/minhas-tarefas.ts';
 import { deslocarDia } from '../../../lib/cronograma/tarefa-acoes.ts';
 import { urlCronograma } from '../../../lib/cronograma/navegacao.ts';
 import { EXTENSOES_ACEITAS } from '../../../lib/documentos/regras.ts';
+import { podePrevia } from '../../../lib/documentos/previa.ts';
 import { aquiDe, comVolta, voltaSegura } from '../../../lib/navegacao/volta.ts';
 import { hrefFicha } from '../../../lib/carteira/ficha.ts';
 import { usuarioPode } from '../../../lib/usuarios/index.ts';
@@ -86,7 +87,10 @@ const aqui = aquiDe(Astro.url);
               </form>
               {t.anexos.length > 0 && <ul>
                 {t.anexos.map((a) => <li>
-                  <a href={`/plataforma/tarefa/anexo/${encodeURIComponent(a.id)}/`}>{a.nome_original}</a>
+                  <a href={podePrevia(a.nome_original, a.tipo_mime)
+                    ? comVolta(`/plataforma/previa/tarefa/${encodeURIComponent(a.id)}/`, aqui)
+                    : `/plataforma/tarefa/anexo/${encodeURIComponent(a.id)}/`}>{a.nome_original}</a>
+                  <small> · <a href={`/plataforma/tarefa/anexo/${encodeURIComponent(a.id)}/`}>Baixar</a></small>
                   {a.removivel && <form data-astro-reload method="post" action="/plataforma/tarefa/anexo/" enctype="multipart/form-data" data-tarefa="anexo" data-id={a.id}>
                     <button type="submit" name="acao" value="remover">Remover comprovante</button>
                     <span role="status"></span>

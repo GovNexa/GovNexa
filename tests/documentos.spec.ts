@@ -25,7 +25,7 @@ test('documentos: enviar, baixar como anexo, recusar tipo falso e remover', asyn
   await page.setInputFiles('#doc-arquivo', { name: nome, mimeType: 'application/pdf', buffer: pdf(nome) });
   await page.getByRole('button', { name: 'Enviar', exact: true }).click();
   await expect(page.getByRole('status')).toContainText('Documento enviado');
-  const link = page.getByRole('link', { name: nome });
+  const link = page.locator('li', { hasText: nome }).getByRole('link', { name: 'Baixar', exact: true });
   await expect(link).toBeVisible();
   const href = await link.getAttribute('href') as string;
   const resposta = await page.request.get(href);
@@ -97,7 +97,7 @@ test('documentos: tipo escolhido no envio e trocado depois (DFD para ETP); outra
   await item().getByRole('button', { name: 'Salvar tipo' }).click();
   await expect(page.getByRole('status')).toContainText('Tipo do documento atualizado');
   await expect(item().locator('.doc-tipo')).toHaveText('ETP');
-  const href = await item().getByRole('link', { name: nome }).getAttribute('href') as string;
+  const href = await item().getByRole('link', { name: 'Baixar', exact: true }).getAttribute('href') as string;
   const id = href.split('/').filter(Boolean).pop() as string;
   const r = await request.post(`/plataforma/documentos-projeto/classificar/${id}/`, { headers: { origin: 'https://site-malicioso.example' }, form: { projeto: PROJETO, tipo: 'tr' }, maxRedirects: 0 });
   expect([303, 403]).toContain(r.status());

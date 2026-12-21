@@ -1,5 +1,6 @@
 import { tempoMinimo } from '../src/lib/login/http.ts';
 import { mesmaOrigem } from '../src/lib/documentos/http.ts';
+import { ajustarPrevia } from '../src/lib/documentos/previa.ts';
 import { servicoLogin, type EnvLogin } from '../src/lib/login/servico.ts';
 import { lerCookie, cookieSessao } from '../src/lib/login/sessao.ts';
 import { voltaSegura } from '../src/lib/login/base.ts';
@@ -51,7 +52,9 @@ export async function atender(request: Request, env: Env, next: (usuario?: Usuar
    const usuario=await servicoLogin(env,request).usuarioDaSessao(lerCookie(request,env));
    if(!usuario) return resposta(302,'','/entrar/?volta='+encodeURIComponent(voltaSegura(new URL(request.url).pathname+new URL(request.url).search)));
    const repo=await repositorioDoUsuario(env,usuario), r=await next(usuario,repo), h=new Headers(r.headers);
-   for(const [k,v] of Object.entries(seguranca))h.set(k,v);h.set('Cache-Control','private, no-store');
+   for(const [k,v] of Object.entries(seguranca))h.set(k,v);
+   ajustarPrevia(path,h);
+   h.set('Cache-Control','private, no-store');
    return new Response(r.body,{status:r.status,statusText:r.statusText,headers:h});
   } catch {return resposta(503,'Serviço indisponível');}
  }
@@ -76,6 +79,7 @@ export async function atender(request: Request, env: Env, next: (usuario?: Usuar
  const headers = new Headers(r.headers);
  headers.set('Cache-Control','private, no-store');
  for(const [k,v] of Object.entries(seguranca)) headers.set(k,v);
+ ajustarPrevia(path,headers);
  return new Response(r.body,{status:r.status,statusText:r.statusText,headers});
  } catch { return resposta(503,'Serviço indisponível'); }
 }

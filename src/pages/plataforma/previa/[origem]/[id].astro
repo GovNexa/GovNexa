@@ -1,0 +1,76 @@
+---
+import { env } from 'cloudflare:workers';
+import Platform from '../../../../layouts/Platform.astro';
+import Voltar from '../../../../components/navegacao/Voltar.astro';
+import { contextoTarefa } from '../../../../lib/cronograma/tarefa-acoes.ts';
+import { obterAnexoVisivel } from '../../../../lib/cronograma/tarefa-anexos.ts';
+import { obterDocumentoVisivel, type BucketR2 } from '../../../../lib/documentos/servico.ts';
+import { ID_DOCUMENTO } from '../../../../lib/documentos/regras.ts';
+import { podePrevia, tam, tipoPrevia } from '../../../../lib/documentos/previa.ts';
+import { usuarioPode } from '../../../../lib/usuarios/index.ts';
+
+export const prerender = false;
+const { origem, id = '' } = Astro.params;
+if (origem !== 'documento' && origem !== 'tarefa') return new Response('Página não encontrada.', { status: 404 });
+
+const { usuario, repositorio } = Astro.locals;
+const documento = origem === 'documento';
+const bucket = (env as unknown as { DOCUMENTOS?: BucketR2 }).DOCUMENTOS;
+const indisponivel = 'Armazenamento de documentos indisponível.';
+const arquivoAusente = 'Arquivo não encontrado.';
+const falha = (status: number, erro: string) => ({ ok: false, status, erro } as const);
+
+async function localizar() {
+  if (!usuarioPode(usuario, 'ver')) return falha(403, 'Sem permissão.');
+  if (!ID_DOCUMENTO.test(id)) return falha(404, arquivoAusente);
+  if (!bucket?.head) return falha(503, indisponivel);
+  const contexto = documento ? null : await contextoTarefa(env, usuario, !!repositorio?.podeGravar);
+  const visivel = documento
+    ? await obterDocumentoVisivel({ usuario, repositorio, bucket }, id)
+    : contexto ? await obterAnexoVisivel(contexto, id, (obra) => repositorio.obterProjeto(obra))
+      : falha(403, 'Sem permissão.');
+  if (!visivel.ok) return visivel.status === 404 ? falha(404, arquivoAusente) : visivel;
+  const meta = await bucket.head(visivel.arquivo.chave_r2).catch(() => undefined);
+  if (meta === undefined) return falha(503, indisponivel);
+  if (!meta) return falha(404, arquivoAusente);
+  return { ok: true, arquivo: visivel.arquivo, tamanho: meta.size } as const;
+}
+
+const resultado = await localizar();
+Astro.response.headers.set('Cache-Control', 'private, no-store');
+if (!resultado.ok) Astro.response.status = resultado.status;
+const nome = resultado.ok ? resultado.arquivo.nome_original : 'Prévia do arquivo';
+const mime = resultado.ok ? resultado.arquivo.tipo_mime : '';
+const tipo = podePrevia(nome, mime) ? tipoPrevia(mime) : null;
+const tamanho = resultado.ok ? resultado.tamanho : 0;
+const baixar = documento ? `/plataforma/documentos-projeto/arquivo/${id}/` : `/plataforma/tarefa/anexo/${id}/`;
+const previa = `${baixar}previa/`;
+const retorno = documento
+  ? { href: '/plataforma/documentos-projeto/', texto: 'Voltar para Documentos' }
+  : { href: '/plataforma/minhas-tarefas/', texto: 'Voltar para Minhas tarefas' };
+---
+<Platform title={nome} slug={documento ? 'projetos-carteira' : 'minhas-tarefas'}>
+  <Voltar slot="contexto" padrao={retorno} />
+  <section class="visualizador">
+    <h1>{nome}</h1>
+    {resultado.ok ? <>
+      {tipo && <p class="muted">{tipo === 'pdf' ? 'PDF' : 'Imagem'} · {tam(tamanho)}</p>}
+      <div class="acoes-previa">
+        <a class="button primary" href={baixar}>Baixar</a>
+        {tipo && <a class="button secondary" href={previa} target="_blank" rel="noopener">Abrir em nova aba</a>}
+      </div>
+      {tipo && tamanho > 10 * 1024 * 1024 && <p>Arquivo grande ({tam(tamanho)}): a prévia pode demorar.</p>}
+      {tipo && <p class="muted">Se a prévia não aparecer, use Baixar.</p>}
+      {tipo === 'pdf' && <iframe src={previa} title={`Prévia de ${nome}`} referrerpolicy="same-origin"></iframe>}
+      {tipo === 'imagem' && <img src={previa} alt={`Prévia de ${nome}`} />}
+      {!tipo && <p>Este tipo de arquivo não tem prévia. Use Baixar.</p>}
+    </> : <p>{resultado.erro}</p>}
+  </section>
+</Platform>
+<style>
+  .visualizador { overflow-wrap: anywhere; min-width: 0; }
+  .acoes-previa { display: flex; flex-wrap: wrap; gap: .5rem; }
+  .visualizador iframe { display: block; box-sizing: border-box; width: 100%; height: 80vh; border: 1px solid var(--line); }
+  .visualizador img { display: block; max-width: 100%; height: auto; }
+  @media (max-width: 600px) { .visualizador iframe { height: 60vh; } }
+</style>

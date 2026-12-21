@@ -1,5 +1,11 @@
 # Changelog
 
+## Prévia de anexos (21/12/2026)
+
+- Documentos do projeto, comprovantes em Minhas tarefas e documentos referenciados no checklist abrem a prévia de PDFs e imagens, com Baixar e Voltar. Arquivos acima de 10 MB exibem aviso.
+- A prévia reaproveita as permissões do download e confere a assinatura do arquivo no R2. O PDF pode ser incorporado pela mesma origem na rota de prévia.
+- A CSP própria das fotos segue como pendência de baixo risco. A exibição usa `<img>` com `nosniff`.
+
 ## Exportação em Excel (10/12/2026)
 - Botão "Baixar Excel" (.xlsx) ao lado do CSV em: relatório de inconsistências, Gestão das licitações, Responsáveis e Envolvidos e recursos do cronograma; "Exportar Excel" no Histórico de alterações. O CSV continua igual.
 - Mesmos dados, filtros, permissões e isolamento por prefeitura do CSV (uma só tabela e uma só rota de dados para os dois formatos). Gerador próprio em `src/lib/planilha/` (ZIP sem compressão + XML), sem dependência nova.

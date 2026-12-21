@@ -8,7 +8,7 @@ interface LinhaTarefa {
   responsavel_usuario_id: string | null; area_id: string | null;
 }
 interface Comentario { tarefa_id: string; texto: string; em: string }
-interface Anexo { tarefa_id: string; id: string; nome_original: string; enviado_por_usuario_id: string }
+interface Anexo { tarefa_id: string; id: string; nome_original: string; tipo_mime: string; enviado_por_usuario_id: string }
 type Tarefa = LinhaTarefa & { comentarios: Comentario[]; anexos: (Anexo & { removivel: boolean })[] };
 const GRUPOS = ['Atrasadas', 'Desta semana', 'Próximas (até 30 dias) e sem prazo'] as const;
 
@@ -58,7 +58,7 @@ export async function minhasTarefas(equipe: Equipe | null, usuario: Usuario, hoj
     const [comentarios, anexos] = await Promise.all([
       db.prepare(`SELECT tarefa_id, texto, em FROM tarefa_evento WHERE prefeitura_id = ? AND tipo = 'comentario'
         AND tarefa_id IN (${marcadores}) ORDER BY em, id`).bind(prefeitura, ...parte).all(),
-      db.prepare(`SELECT tarefa_id, id, nome_original, enviado_por_usuario_id FROM tarefa_anexo WHERE prefeitura_id = ?
+      db.prepare(`SELECT tarefa_id, id, nome_original, tipo_mime, enviado_por_usuario_id FROM tarefa_anexo WHERE prefeitura_id = ?
         AND removido_em IS NULL AND tarefa_id IN (${marcadores}) ORDER BY enviado_em, id`).bind(prefeitura, ...parte).all(),
     ]);
     for (const comentario of comentarios.results as Comentario[]) porId.get(comentario.tarefa_id)?.comentarios.push(comentario);
