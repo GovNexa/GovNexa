@@ -29,5 +29,8 @@ test('leitura: as guias escondidas continuam recusando pelo endereço (403)', as
   const csv = await request.get('/plataforma/gestao-inconsistencias/csv/');
   expect(csv.status()).toBe(403);
   expect(await csv.text()).toBe('Sem permissão.');
+  const excel = await request.get('/plataforma/gestao-inconsistencias/xlsx/');
+  expect(excel.status()).toBe(403);
+  expect(await excel.text()).toBe('Sem permissão.');
   expect((await page.goto('/plataforma/usuarios/'))?.status()).toBe(403);
 });

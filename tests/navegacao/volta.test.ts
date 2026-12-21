@@ -17,7 +17,7 @@ test('volta: recusa redirecionamento aberto, rotas que não são tela e texto in
     'https://externo.example/plataforma/', '//externo.example/plataforma/', '/\externo.example/', 'javascript:alert(1)', '/entrar/',
     '/plataforma/../entrar/', '/plataforma/%2e%2e/entrar/', '/plataforma//externo/', '/plataforma/projetos-carteira',
     '/plataforma/projeto/editar/P-1/', '/plataforma/documentos-projeto/arquivo/x/', '/plataforma/fotos-projeto/foto/x/',
-    '/plataforma/gestao-inconsistencias/csv/', '/plataforma/agenda.ics', '/plataforma/x\r\nSet-Cookie:a=b/', '/plataforma/' + 'x'.repeat(2001), '', null,
+    '/plataforma/gestao-inconsistencias/csv/', '/plataforma/gestao-inconsistencias/xlsx/', '/plataforma/gestao-licitacoes/xlsx/?orgao=SME', '/plataforma/agenda.ics', '/plataforma/x\r\nSet-Cookie:a=b/', '/plataforma/' + 'x'.repeat(2001), '', null,
   ];
   for (const ruim of ruins) assert.equal(voltaSegura(ruim, O), null, String(ruim));
 });

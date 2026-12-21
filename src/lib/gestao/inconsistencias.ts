@@ -8,9 +8,10 @@ import type { Carteira, DatasProjeto, Projeto } from '../carteira/tipos.ts';
 import { fimDaMacroetapaAtual } from '../carteira/visoes.ts';
 import { diasEntre } from '../cronograma/visoes.ts';
 import { dataBr } from '../datas.ts';
-import { celula } from '../log/visoes.ts';
+import { paraCsvTabela } from '../log/visoes.ts';
+import type { Tabela } from '../planilha/xlsx.ts';
 import { localizarProjeto, type GeoBairros } from '../mapa/geo.ts';
-import { ROTA_INCONSISTENCIAS, ROTA_INCONSISTENCIAS_CSV } from './equipe.ts';
+import { ROTA_INCONSISTENCIAS, ROTA_INCONSISTENCIAS_CSV, ROTA_INCONSISTENCIAS_XLSX } from './equipe.ts';
 
 export const REGRAS = [
   { id: 'sem_orgao', rotulo: 'Sem órgão', descricao: 'O projeto não tem órgão responsável.' },
@@ -141,6 +142,7 @@ export function urlRelatorio(f: Partial<FiltrosRelatorio>, base: string = ROTA_I
   return s ? `${base}?${s}` : base;
 }
 export const urlCsv = (f: Partial<FiltrosRelatorio>): string => urlRelatorio(f, ROTA_INCONSISTENCIAS_CSV);
+export const urlXlsx = (f: Partial<FiltrosRelatorio>): string => urlRelatorio(f, ROTA_INCONSISTENCIAS_XLSX);
 export const rotuloOrgao = (orgao: string | null): string => (orgao === null || orgao === SEM_ORGAO ? ROTULO_SEM_ORGAO : orgao);
 
 const doOrgao = (orgaoDoProjeto: string | null, filtro: string | null): boolean =>
@@ -188,10 +190,10 @@ export function montarRelatorio(carteira: Carteira, ctx: ContextoInconsistencias
 
 const CABECALHO_CSV = ['Órgão', 'Código do projeto', 'Projeto', 'Regra', 'O que corrigir'];
 
-/** CSV com separador ';', todas as células entre aspas e proteção contra fórmula (mesma célula do Histórico); linhas em CRLF. */
-export function paraCsvInconsistencias(itens: Inconsistencia[]): string {
-  const linhas = [CABECALHO_CSV.map(celula).join(';')];
-  for (const i of itens) linhas.push([rotuloOrgao(i.projeto.orgao), i.projeto.id, i.projeto.nome, rotuloRegra(i.regra), i.detalhe].map(celula).join(';'));
-  return `${linhas.join('\r\n')}\r\n`;
+/** Linhas do relatório: a mesma tabela alimenta o CSV e o Excel. */
+export function tabelaInconsistencias(itens: Inconsistencia[]): Tabela {
+  return [CABECALHO_CSV, ...itens.map((i) => [rotuloOrgao(i.projeto.orgao), i.projeto.id, i.projeto.nome, rotuloRegra(i.regra), i.detalhe])];
 }
+/** CSV com separador ';', todas as células entre aspas e proteção contra fórmula (mesma célula do Histórico); linhas em CRLF. */
+export const paraCsvInconsistencias = (itens: Inconsistencia[]): string => paraCsvTabela(tabelaInconsistencias(itens));
 export const nomeArquivoCsv = (hoje: string): string => `inconsistencias-govnexa-${hoje}.csv`;

@@ -1,6 +1,7 @@
 // Visão gerencial das contratações (E12): filtros, grandes números por etapa, próximos marcos e CSV. Funções puras.
 import { dataBr } from '../datas.ts';
-import { celula } from '../log/visoes.ts';
+import { paraCsvTabela } from '../log/visoes.ts';
+import type { Celula, Tabela } from '../planilha/xlsx.ts';
 import type { Contratacao, MarcoPendente } from './repositorio.ts';
 import {
   ETAPAS, ORDEM_TELA, ROTULO_AGUARDANDO, ROTULO_ETAPA, ROTULO_ETAPA_CURTO, ROTULO_MARCO, ROTULO_MODALIDADE,
@@ -16,6 +17,7 @@ export interface FiltrosPainel {
 }
 export const ROTA_LICITACOES = '/plataforma/gestao-licitacoes/';
 export const ROTA_LICITACOES_CSV = '/plataforma/gestao-licitacoes/csv/';
+export const ROTA_LICITACOES_XLSX = '/plataforma/gestao-licitacoes/xlsx/';
 
 export function lerFiltros(q: URLSearchParams, orgaosExistentes: string[]): { filtros: FiltrosPainel; avisos: string[] } {
   const avisos: string[] = [];
@@ -51,6 +53,7 @@ function consulta(f: Partial<FiltrosPainel>): string {
 }
 export function urlPainel(f: Partial<FiltrosPainel>, base: string = ROTA_LICITACOES): string { return `${base}${consulta(f)}`; }
 export function urlCsvPainel(f: Partial<FiltrosPainel>): string { return urlPainel(f, ROTA_LICITACOES_CSV); }
+export function urlXlsxPainel(f: Partial<FiltrosPainel>): string { return urlPainel(f, ROTA_LICITACOES_XLSX); }
 
 /** `datasMarcos` = datas dos marcos PENDENTES da contratação (todas, não só os 20 próximos). */
 export function casaFiltros(c: Contratacao, datasMarcos: string[], f: FiltrosPainel, usarEtapa: boolean): boolean {
@@ -139,23 +142,25 @@ const CABECALHO_CSV = [
   'Valor da proposta', 'Valor contratado', 'Valor pago', '% pago', 'Empresa', 'Colocação', 'Marco', 'Data do marco', 'Abertura',
   'Publicação prevista', 'Previsão (texto)', 'Onde está', 'Situação', 'Aguardando', 'Aguardando quem', 'Observação',
 ];
-const reaisCsv = (c: number | null): string => (c === null ? '' : (c / 100).toFixed(2).replace('.', ','));
+const reais = (c: number | null): Celula => (c === null ? '' : { numero: (c / 100).toFixed(2), csv: (c / 100).toFixed(2).replace('.', ','), dinheiro: true });
 const dataCsv = (d: string | null): string => (d ? dataBr(d) : '');
 const rotuloDe = (mapa: Record<string, string>, v: string | null): string => (v ? mapa[v] ?? v : '');
 
-export function paraCsvContratacoes(itens: Contratacao[]): string {
-  const linhas = [CABECALHO_CSV.map(celula).join(';')];
+export function tabelaContratacoes(itens: Contratacao[]): Tabela {
+  const linhas: Tabela = [CABECALHO_CSV];
   for (const c of itens) {
     const pct = percentualPago(c);
     linhas.push([
       ROTULO_ETAPA_CURTO[c.etapa], c.id, c.nome, c.orgao ?? '', c.projeto_id ?? '', rotuloDe(ROTULO_MODALIDADE, c.modalidade), c.processo_sei ?? '',
-      c.grupo ?? '', reaisCsv(c.valor_estimado), reaisCsv(c.valor_proposta), reaisCsv(c.valor_contratado), reaisCsv(c.valor_pago),
-      pct === null ? '' : String(pct).replace('.', ','), c.empresa ?? '', c.colocacao ?? '', rotuloDe(ROTULO_MARCO, c.marco), dataCsv(c.data_marco),
+      c.grupo ?? '', reais(c.valor_estimado), reais(c.valor_proposta), reais(c.valor_contratado), reais(c.valor_pago),
+      pct === null ? '' : { numero: String(pct), csv: String(pct).replace('.', ',') }, c.empresa ?? '', c.colocacao ?? '', rotuloDe(ROTULO_MARCO, c.marco), dataCsv(c.data_marco),
       dataCsv(c.data_abertura), dataCsv(c.data_publicacao_prevista), c.publicacao_prevista_texto ?? '', c.onde_esta ?? '', c.situacao ?? '',
       ROTULO_AGUARDANDO[c.aguardando as keyof typeof ROTULO_AGUARDANDO] ?? c.aguardando, c.aguardando_quem ?? '', c.observacao ?? '',
-    ].map(celula).join(';'));
+    ]);
   }
-  return linhas.join('\r\n') + '\r\n';
+  return linhas;
 }
+
+export const paraCsvContratacoes = (itens: Contratacao[]): string => paraCsvTabela(tabelaContratacoes(itens));
 
 export const nomeArquivoCsvLicitacoes = (hoje: string): string => `licitacoes-govnexa-${hoje}.csv`;

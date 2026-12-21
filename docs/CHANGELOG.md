@@ -1,5 +1,12 @@
 # Changelog
 
+## Exportação em Excel (10/12/2026)
+- Botão "Baixar Excel" (.xlsx) ao lado do CSV em: relatório de inconsistências, Gestão das licitações, Responsáveis e Envolvidos e recursos do cronograma; "Exportar Excel" no Histórico de alterações. O CSV continua igual.
+- Mesmos dados, filtros, permissões e isolamento por prefeitura do CSV (uma só tabela e uma só rota de dados para os dois formatos). Gerador próprio em `src/lib/planilha/` (ZIP sem compressão + XML), sem dependência nova.
+- Texto é gravado sempre como texto (nunca fórmula); valores em reais, quantidades e dias vão como número; datas seguem como texto em DD/MM/AAAA.
+- Com o pacote tarefas por pessoa: o Excel de **Responsáveis** e o de **Envolvidos e recursos** usam a mesma tabela e o mesmo escopo do CSV atual (Editor e Leitura sem nomes nem números de terceiros). Quando o CSV tem limite de uso e registro no Histórico, o Excel também tem (o texto do registro diz "Excel por pessoa gerado").
+- **Não mudou:** login, middleware, banco, publicação e o conteúdo dos CSV. Ainda não publicado.
+
 ## Checklists de conformidade por projeto (10/12/2026)
 
 - A aba Documentos da ficha mostra a conformidade declarada por peça e abre a conferência com histórico por item, referências a documentos ou ao SEI e versão para impressão.

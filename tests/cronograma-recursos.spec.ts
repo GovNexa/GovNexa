@@ -119,6 +119,9 @@ test('CSV: 200, text/csv, BOM, cabeçalho exato e linha Total', async ({ request
   const r = await request.get(`/plataforma/cronograma/recursos-csv/${encodeURIComponent(cronogramaId)}/`);
   expect(r.status()).toBe(200);
   expect(r.headers()['content-type']).toContain('text/csv');
+  const excel = await request.get(`/plataforma/cronograma/recursos-xlsx/${encodeURIComponent(cronogramaId)}/`);
+  expect(excel.headers()['content-disposition']).toMatch(/^attachment; filename="recursos-.+\.xlsx"$/);
+  expect((await excel.body()).subarray(0, 2).toString()).toBe('PK');
   const bruto = await r.text();
   expect(bruto.startsWith('\uFEFF')).toBe(true);
   const texto = bruto.replace(/^\uFEFF/, '');
@@ -142,6 +145,7 @@ test('abuso da rota: origem alheia, formato, versão velha, corpo grande, item i
   expect(sem.status()).toBe(404);
   expect((await sem.json()).erro).toBe('Envolvido não encontrado.');
   expect((await request.get('/plataforma/cronograma/recursos-csv/C-inexistente/')).status()).toBe(404);
+  expect((await request.get('/plataforma/cronograma/recursos-xlsx/C-inexistente/')).status()).toBe(404);
 });
 
 test('layout: sem rolagem horizontal em 1280 e 390 px, células sem estouro e sem violação séria nos dois temas', async ({ page }) => {

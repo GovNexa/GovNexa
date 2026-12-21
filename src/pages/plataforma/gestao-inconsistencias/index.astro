@@ -5,7 +5,7 @@ import '../../../styles/inconsistencias.css';
 import { hrefFicha } from '../../../lib/carteira/ficha.ts';
 import { dataBr } from '../../../lib/datas.ts';
 import { AVISO_SEM_PERMISSAO, podeVerEquipe, ROTA_INCONSISTENCIAS } from '../../../lib/gestao/equipe.ts';
-import { REGRAS, ROTULO_SEM_ORGAO, SEM_ORGAO, rotuloOrgao, rotuloRegra, urlCsv, urlRelatorio } from '../../../lib/gestao/inconsistencias.ts';
+import { REGRAS, ROTULO_SEM_ORGAO, SEM_ORGAO, rotuloOrgao, rotuloRegra, urlCsv, urlRelatorio, urlXlsx } from '../../../lib/gestao/inconsistencias.ts';
 import { relatorioDaRequisicao } from '../../../lib/gestao/inconsistencias-carga.ts';
 import { municipioAtivo } from '../../../lib/municipio-ativo.ts';
 
@@ -57,6 +57,7 @@ const volta = tela ? urlRelatorio(tela.filtros) : ROTA_INCONSISTENCIAS;
         <div class="inc-acoes">
           <button type="button" class="inc-botao" data-inc-imprimir>Imprimir</button>
           <a class="inc-botao" href={urlCsv(tela.filtros)} download data-inc-csv>Baixar CSV</a>
+          <a class="inc-botao" href={urlXlsx(tela.filtros)} download data-inc-xlsx>Baixar Excel</a>
         </div>
 
         <p class="inc-resumo" role="status" data-inc-resumo>

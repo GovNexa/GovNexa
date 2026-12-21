@@ -1,4 +1,5 @@
 // Visões puras do histórico de alterações: filtro, resumo de uma linha e exportação em CSV. Sem acesso a arquivo ou página.
+import type { Tabela } from '../planilha/xlsx.ts';
 import { nomeDaArea } from '../carteira/area.ts';
 import { nomeMacroetapa } from '../carteira/macroetapas.ts';
 import type { CodigoMacroetapa } from '../carteira/tipos.ts';
@@ -140,17 +141,18 @@ export function celula(v: unknown): string {
 }
 
 /** CSV com separador ';', todas as células entre aspas (aspas duplicadas) e linhas separadas por CRLF. */
-export function paraCsv(regs: RegistroLog[]): string {
-  const linhas = [CABECALHO_CSV.map(celula).join(';')];
-  for (const r of regs) {
-    linhas.push(
-      [
-        dataHoraBr(r.em), r.projeto_id === '*' ? 'Todos' : r.projeto_id, r.projeto_nome ?? '', rotuloAcao(r.tipo), resumoRegistro(r),
-        r.motivo ?? '', r.autor, rotuloOrigem(r.origem), r.forcado ? 'Sim' : 'Não',
-      ]
-        .map(celula)
-        .join(';'),
-    );
-  }
-  return linhas.join('\r\n') + '\r\n';
+export const paraCsvTabela = (t: Tabela): string =>
+  `${t.map((l) => l.map((c) => celula(c !== null && typeof c === 'object' ? c.csv : c)).join(';')).join('\r\n')}\r\n`;
+
+/** Linhas do Histórico (cabeçalho + registros): a mesma tabela alimenta o CSV e o Excel. */
+export function tabelaLog(regs: RegistroLog[]): Tabela {
+  return [
+    CABECALHO_CSV,
+    ...regs.map((r) => [
+      dataHoraBr(r.em), r.projeto_id === '*' ? 'Todos' : r.projeto_id, r.projeto_nome ?? '', rotuloAcao(r.tipo), resumoRegistro(r),
+      r.motivo ?? '', r.autor, rotuloOrigem(r.origem), r.forcado ? 'Sim' : 'Não',
+    ]),
+  ];
 }
+
+export const paraCsv = (regs: RegistroLog[]): string => paraCsvTabela(tabelaLog(regs));
