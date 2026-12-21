@@ -132,7 +132,8 @@ export const NOS: NoFluxo[] = [
     situacao: 'disponivel', fase: 'E7 (grava no banco pelas Pendências de etapa e pelo Kanban)', telas: [T.pendencias, T.kanban] },
   { id: 'preparatorio', raia: 'projetos', linha: 7, tipo: 'tarefa', titulo: '02 – Preparatório para contratação',
     oQue: 'Peças técnicas e fase interna: DFD, ETP, mapa de riscos, TR ou projeto básico, autorização financeira e minuta do edital por modelo (toda escola, toda UPA).',
-    valida: ['Peças completas e assinadas', 'Autorização da despesa', 'Prazos internos menores que os da lei'], quem: 'SECAP; secretaria demandante',
+    valida: ['Peças completas e assinadas', 'Autorização da despesa', 'Prazos internos menores que os da lei',
+      'Checklist de conformidade por peça (DFD, ETP, TR, mapa de riscos, orçamento): conferência com referência ao documento ou ao SEI; não é parecer jurídico'], quem: 'SECAP; secretaria demandante',
     situacao: 'planejado', fase: 'Fase 4 (fluxo da Lei 14.133)', telas: [T.documentos, T.cronogramas] },
   // ——— Contratação
   { id: 'juridico', raia: 'contratacao', linha: 7, tipo: 'decisao', titulo: 'Parecer jurídico: aprovado?',
@@ -201,7 +202,7 @@ export const NOS: NoFluxo[] = [
     valida: ['Candidatos sugeridos pelo sistema (prioridade, ritmo, etapa parada, saldo sem fonte)', 'Ações com responsável e prazo', 'Escalonamento: equipe, secretário, gabinete'], quem: 'Gestão de portfólio; equipe do projeto; secretário; gabinete',
     situacao: 'simulacao', fase: 'Etapa 1.5', telas: [T.sala] },
   { id: 'painel', raia: 'gestao', linha: 12, tipo: 'tarefa', titulo: 'Painel do prefeito',
-    oQue: 'Foto atual de todos os módulos: etapa de cada projeto, licitações (empresa, colocação, valor, 2ª colocada), medições e previsões; histórico a um clique; depois, WhatsApp.',
+    oQue: 'Foto atual de todos os módulos: etapa de cada projeto, licitações (empresa, colocação, valor, 2ª colocada), medições e previsões; tempo de cada obra por macroetapa e a média, só pelo que está no Histórico; histórico a um clique; depois, WhatsApp.',
     valida: ['Somente leitura', 'Totais conciliados', 'Mapa das obras por área (cor, legenda e filtro por área e macroetapa; região opcional; total de obras e valor por região; sem situação de prazo), também compacto na tela do prefeito (E4)'], quem: 'Prefeito; gabinete',
     situacao: 'disponivel', fase: 'Fase 4 (foto atual com os dados de hoje; licitações em detalhe na Fase 4)', telas: [T.prioritarios, T.gestao, T.orgaos, T.inicio, T.localizacao, T.licitacoes] },
   { id: 'whatsapp', raia: 'gestao', linha: 13, tipo: 'tarefa', titulo: 'Relatórios e perguntas pelo WhatsApp',

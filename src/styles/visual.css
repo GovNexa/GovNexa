@@ -298,3 +298,5 @@ body:has(.platform)>.app-footer{flex:none;margin-top:auto}
 .appbar .tema-alternar:focus-visible{outline:3px solid var(--orange);outline-offset:2px}
 .appbar .tema-alternar+.app-notifications{margin-left:0}
 .appbar .tema-alternar~.app-user{margin-left:0}
+/* Célula com trecho longo sem espaço (endereço de internet em mensagem de erro): quebra onde precisar. */
+.workspace [data-table]>.table-wrap td.td-quebra{overflow-wrap:anywhere}

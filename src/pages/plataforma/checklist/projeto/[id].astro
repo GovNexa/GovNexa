@@ -1,0 +1,108 @@
+---
+import { env } from 'cloudflare:workers';
+import Platform from '../../../../layouts/Platform.astro';
+import Voltar from '../../../../components/navegacao/Voltar.astro';
+import { aquiDe, comVolta, voltaSegura } from '../../../../lib/navegacao/volta.ts';
+import { ID_PROJETO } from '../../../../lib/documentos/regras.ts';
+import { pode } from '../../../../lib/usuarios/index.ts';
+import { limitadorDoAmbiente } from '../../../../lib/seguranca/limite.ts';
+import { dataHoraBr } from '../../../../lib/datas.ts';
+import { arquivar, checklistsDoProjeto, equipeParaLeitura, iniciar, lerModelos, nomesAutores,
+  pedidoChecklist, redirecionarChecklist, respostaChecklist } from '../../../../lib/checklist/repositorio.ts';
+import { INDISPONIVEL, NAO_ENCONTRADO, percentual, SEM_PERMISSAO, USUARIO_REMOVIDO } from '../../../../lib/checklist/textos.ts';
+import '../../../../styles/checklist.css';
+
+export const prerender = false;
+Astro.response.headers.set('Cache-Control', 'private, no-store');
+const id = Astro.params.id ?? '';
+const usuario = Astro.locals.usuario;
+const repo = Astro.locals.repositorio;
+const comBanco = !!repo?.podeGravar;
+const volta = voltaSegura(Astro.url.searchParams.get('volta'), Astro.url.origin);
+const caminho = comVolta(Astro.url.pathname, volta);
+const urlArquivar = new URL(caminho, Astro.url.origin);
+urlArquivar.searchParams.set('acao', 'arquivar');
+const aqui = aquiDe(new URL(caminho, Astro.url.origin));
+const acao = Astro.url.searchParams.get('acao') === 'arquivar' ? 'arquivar' : 'iniciar';
+const post = Astro.request.method === 'POST';
+const acesso = post
+  ? await pedidoChecklist(Astro.request, env, usuario, comBanco, acao === 'arquivar' ? 'aprovar_etapa' : 'editar_projeto', limitadorDoAmbiente(env))
+  : await equipeParaLeitura(env, usuario, comBanco);
+if ('erro' in acesso) return respostaChecklist(acesso.status, acesso.erro);
+if (!ID_PROJETO.test(id)) return respostaChecklist(404, NAO_ENCONTRADO);
+const projeto = await repo?.obterProjeto(id);
+if (!projeto) return respostaChecklist(404, NAO_ENCONTRADO);
+const equipe = acesso.equipe;
+let erro = '';
+if (acesso.modo === 'post') {
+  const { campos, email } = acesso;
+  if (campos.get('acao') !== acao) {
+    const podeArquivar = pode(acesso.equipe.ator.perfil, 'aprovar_etapa');
+    if (campos.get('acao') === 'arquivar' && !podeArquivar) return respostaChecklist(403, SEM_PERMISSAO);
+    return respostaChecklist(400, 'Ação inválida.');
+  }
+  const r = acao === 'arquivar'
+    ? await arquivar(acesso.equipe, campos.get('checklist') ?? '', campos.get('motivo') ?? '', id, email)
+    : await iniciar(acesso.equipe, id, campos.get('modelo') ?? '', email);
+  if (!('erro' in r)) return redirecionarChecklist(caminho);
+  if (r.status === 404) return respostaChecklist(r.status, r.erro);
+  Astro.response.status = r.status;
+  erro = r.erro;
+}
+const perfil = equipe?.ator.perfil;
+const podeIniciar = pode(perfil, 'editar_projeto');
+const podeArquivar = pode(perfil, 'aprovar_etapa');
+const checklists = equipe ? await checklistsDoProjeto(equipe, id) : [];
+const ativos = checklists.filter((c) => !c.arquivado_em);
+const arquivados = checklists.flatMap((c) => c.arquivado_em ? [{ ...c, arquivado_em: c.arquivado_em }] : []);
+const chavesAtivas = new Set(ativos.map((c) => c.chave_nome));
+const modelos = equipe && podeIniciar ? (await lerModelos(equipe, false))
+  .filter((m) => m.ativo && !chavesAtivas.has(m.chave_nome)) : [];
+const autores = equipe ? await nomesAutores(equipe, checklists.map((c) => c.criado_por_usuario_id)) : new Map<string, string>();
+const linkChecklist = (id: string) => comVolta(`/plataforma/checklist/${id}/`, aqui);
+const ficha = `/plataforma/projeto/${encodeURIComponent(id)}/?aba=documentos`;
+---
+<Platform title="Checklists de conformidade" slug="projetos-carteira">
+  <Voltar slot="contexto" volta={volta} padrao={{ href: ficha, texto: 'Voltar para a ficha do projeto' }} />
+  <div class="checklist">
+    <h1>Checklists de conformidade</h1>
+    {projeto && <p>{projeto.id} · {projeto.nome}</p>}
+    {erro && <p role="alert">{erro}</p>}
+    {!equipe ? <p>{INDISPONIVEL}</p> : <>
+      {pode(perfil, 'gerir_checklists') && <p><a href={comVolta('/plataforma/modelos-checklist/', aqui)}>Modelos de checklist</a></p>}
+      {podeIniciar && modelos.length > 0 && <form class="card cl-form" method="post" action={caminho} data-astro-reload>
+        <label>Peça do checklist
+          <select name="modelo" required>
+            <option value="">Escolha a peça</option>
+            {modelos.map((m) => <option value={m.id}>{m.nome} · v{m.versao}</option>)}
+          </select>
+        </label>
+        <button type="submit" name="acao" value="iniciar">Iniciar checklist</button>
+      </form>}
+      {ativos.length === 0 && <p>Nenhum checklist ativo neste projeto.</p>}
+      {ativos.map((c) => <section class="card cl-card">
+        <h2><a href={linkChecklist(c.id)}>{c.nome} · v{c.versao}</a></h2>
+        <p>Conformidade declarada: {percentual(c.resumo.pct)}</p>
+        <p>Iniciado por {autores.get(c.criado_por_usuario_id) ?? USUARIO_REMOVIDO} em {dataHoraBr(c.criado_em)}</p>
+        {podeArquivar && <details>
+          <summary>Arquivar</summary>
+          <form class="cl-form" method="post" action={urlArquivar.pathname + urlArquivar.search} data-astro-reload>
+            <input type="hidden" name="checklist" value={c.id} />
+            <label>Motivo do arquivamento <input name="motivo" required /></label>
+            <button type="submit" name="acao" value="arquivar">Arquivar checklist</button>
+          </form>
+        </details>}
+      </section>)}
+      {arquivados.length > 0 && <details class="card cl-card">
+        <summary>Checklists arquivados</summary>
+        <ul>
+          {arquivados.map((c) => <li>
+            <a href={linkChecklist(c.id)}>{c.nome} · v{c.versao}</a> · {percentual(c.resumo.pct)}
+            <p>Iniciado por {autores.get(c.criado_por_usuario_id) ?? USUARIO_REMOVIDO} em {dataHoraBr(c.criado_em)}</p>
+            <p>Arquivado em {dataHoraBr(c.arquivado_em)} · {c.motivo_arquivo}</p>
+          </li>)}
+        </ul>
+      </details>}
+    </>}
+  </div>
+</Platform>

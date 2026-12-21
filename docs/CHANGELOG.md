@@ -7,6 +7,34 @@
 - Com o pacote tarefas por pessoa: o Excel de **Responsáveis** e o de **Envolvidos e recursos** usam a mesma tabela e o mesmo escopo do CSV atual (Editor e Leitura sem nomes nem números de terceiros). Quando o CSV tem limite de uso e registro no Histórico, o Excel também tem (o texto do registro diz "Excel por pessoa gerado").
 - **Não mudou:** login, middleware, banco, publicação e o conteúdo dos CSV. Ainda não publicado.
 
+## Checklists de conformidade por projeto (10/12/2026)
+
+- A aba Documentos da ficha mostra a conformidade declarada por peça e abre a conferência com histórico por item, referências a documentos ou ao SEI e versão para impressão.
+- A migração 0014 fornece cinco modelos sugeridos por prefeitura. Editores podem responder, gestores e administradores podem arquivar checklists e versionar modelos.
+
+## Banco de perguntas do WhatsApp e levantamento da apresentação (18/12/2026)
+- `docs/whatsapp/banco-perguntas.json` (fonte) e `.md` (gerado por `scripts/banco-perguntas-md.mjs`): 88 perguntas em 11 temas para o futuro agente do WhatsApp, com variações de pergunta, modelo de resposta, origem do dado, permissão e situação (68 disponíveis, 6 parciais, 5 futuras, 9 recusas de segurança). Exemplos só com projetos fictícios.
+- Teste `tests/whatsapp/banco-perguntas.test.ts` (no `test:dados`): ids e permissões válidos, valores/captação/governança com a permissão certa, nenhum CPF, telefone, e-mail pessoal, data ISO ou SEI real, e `.md` em dia com o JSON.
+- `docs/govnexa/organizar-apresentacao.md`: 10 propostas para organizar a apresentação (modo apresentação na tela do prefeito, nomes dos painéis, aviso de dados de exemplo, telas demonstrativas no menu, regras duplicadas).
+- **Não mudou:** telas, código do sistema, banco, login e configuração.
+
+## Tempo por macroetapa no Painel do prefeito (10/12/2026)
+- Gestão · Painel: para cada macroetapa (00 a 05), a média das passagens concluídas, a média de quem está nela agora e quantas obras não têm registro de entrada; lista recolhida com o tempo de cada obra (etapa atual e passagens concluídas).
+- Calculado do Histórico já existente (de, para, quando). Sem registro aparece como "sem registro"; mudança sem evento (importação) não vira duração.
+- Mesma permissão e mesmo isolamento por prefeitura do Painel; nenhum dado por pessoa.
+- **Não mudou:** banco (sem migração), gravações, login e configuração.
+
+## Publicação do pacote tarefas por pessoa (10/12/2026)
+- 10/12/2026: pacote tarefas por pessoa (#86-#91) publicado em produção, com a migração 0013 aplicada; avisos por e-mail seguem simulados.
+
+## Lista de obras do mapa sem rolagem horizontal (10/12/2026)
+- Em telas de até 1100px, a lista "Ver as obras em lista" do mapa (`/plataforma/gestao/`) mostra um cartão por obra, com o nome de cada campo; antes sobrava 37px em 390px e a página estourava 77px em 768px (`MapaObras.astro` e `mapa.css`).
+- **Não mudou:** o desktop, os dados e os filtros.
+
+## Qualidade dos dados sem rolagem horizontal (10/12/2026)
+- A mensagem de erro de uma coleta traz um endereço de internet sem espaços, que alargava a tabela de `/plataforma/captacao-qualidade/` em 1280px. Células com trecho contínuo de 30 caracteres ou mais passam a poder quebrar (`DataTable.astro` e `visual.css`); o texto continua inteiro.
+- **Não mudou:** dados, coletores, outras células e o teste.
+
 ## Tarefas por pessoa, lote L3 (10/12/2026)
 - **Responsáveis** mostra indicadores em ordem alfabética por pessoa, área da equipe e obra. Cada número abre a lista de tarefas com a obra e os valores estimado e utilizado dos recursos ativos.
 - A conclusão usa o prazo registrado no evento. Sem evento ou prazo gravado, entra em «Concluídas sem registro». Dias parados somam apenas tarefas abertas com mudança de estado ou troca registrada, pela data de Brasília. Comentários ficam à parte e não reiniciam a contagem.

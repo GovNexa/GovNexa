@@ -1,0 +1,136 @@
+---
+import { env } from 'cloudflare:workers';
+import Platform from '../../../layouts/Platform.astro';
+import Voltar from '../../../components/navegacao/Voltar.astro';
+import { aquiDe, comVolta, voltaSegura } from '../../../lib/navegacao/volta.ts';
+import { ID_DOCUMENTO } from '../../../lib/documentos/regras.ts';
+import { dataHoraBr } from '../../../lib/datas.ts';
+import { limitadorDoAmbiente } from '../../../lib/seguranca/limite.ts';
+import { pode } from '../../../lib/usuarios/index.ts';
+import { equipeParaLeitura, lerChecklist, nomesAutores, pedidoChecklist, redirecionarChecklist, referenciaDaResposta,
+  responder, respostaChecklist } from '../../../lib/checklist/repositorio.ts';
+import { AVISO_ANTES, AVISO_PARECER, AVISO_MEIO, AVISO_COMPROVA, AVISO_DEPOIS, BASE_LEGAL, DOCUMENTO_REMOVIDO,
+  INDISPONIVEL, NAO_ENCONTRADO, REGISTRO, resumoConformidade, ROTULOS, USUARIO_REMOVIDO } from '../../../lib/checklist/textos.ts';
+import type { Resposta, Situacao } from '../../../lib/checklist/regras.ts';
+import '../../../styles/checklist.css';
+
+export const prerender = false;
+Astro.response.headers.set('Cache-Control', 'private, no-store');
+const id = Astro.params.id ?? '';
+const usuario = Astro.locals.usuario;
+const comBanco = !!Astro.locals.repositorio?.podeGravar;
+const volta = voltaSegura(Astro.url.searchParams.get('volta'), Astro.url.origin);
+const caminho = comVolta(Astro.url.pathname, volta);
+const aqui = aquiDe(Astro.url);
+const acesso = Astro.request.method === 'POST'
+  ? await pedidoChecklist(Astro.request, env, usuario, comBanco, 'editar_projeto', limitadorDoAmbiente(env))
+  : await equipeParaLeitura(env, usuario, comBanco);
+if ('erro' in acesso) return respostaChecklist(acesso.status, acesso.erro);
+if (!ID_DOCUMENTO.test(id)) return respostaChecklist(404, NAO_ENCONTRADO);
+const equipe = acesso.equipe;
+let erro = '';
+let itemComErro: number | null = null;
+let enviado: URLSearchParams | null = null;
+if (acesso.modo === 'post') {
+  const { campos } = acesso;
+  if (campos.get('acao') !== 'responder') return respostaChecklist(400, 'Ação inválida.');
+  const ordem = campos.get('item') ?? '';
+  const seq = campos.get('seq_base') ?? '';
+  const item = /^\d{1,3}$/.test(ordem) ? Number(ordem) : NaN;
+  const r = await responder(acesso.equipe, id, item, /^\d+$/.test(seq) ? Number(seq) : NaN, campos);
+  if (!('erro' in r)) return redirecionarChecklist(`${caminho}#item-${item}`);
+  if (r.status === 404) return respostaChecklist(r.status, r.erro);
+  Astro.response.status = r.status;
+  erro = r.erro;
+  itemComErro = item;
+  if (r.status === 400 || r.status === 409) enviado = campos;
+}
+const c = equipe ? await lerChecklist(equipe, id) : null;
+if (equipe && !c) return respostaChecklist(404, NAO_ENCONTRADO);
+const editavel = c && !c.arquivado_em && pode(equipe?.ator.perfil, 'editar_projeto');
+const autores = equipe && c ? await nomesAutores(equipe, c.historico.map((r) => r.respondido_por_usuario_id)) : new Map<string, string>();
+const respostasPorItem = new Map<number, Resposta[]>();
+for (const r of c?.historico ?? []) {
+  const doItem = respostasPorItem.get(r.item_ordem) ?? [];
+  doItem.push(r);
+  respostasPorItem.set(r.item_ordem, doItem);
+}
+const situacoes = Object.entries(ROTULOS) as [Situacao, string][];
+const caminhoProjeto = c ? `/plataforma/checklist/projeto/${encodeURIComponent(c.projeto_id)}/` : '/plataforma/projetos-carteira/';
+---
+<Platform title="Checklist de conformidade" slug="projetos-carteira">
+  <Voltar slot="contexto" volta={volta} padrao={{ href: caminhoProjeto, texto: 'Voltar para os checklists' }} />
+  <div class="checklist">
+    <h1>{c ? `Checklist ${c.nome} · v${c.versao}` : 'Checklist de conformidade'}</h1>
+    <p class="cl-aviso">{AVISO_ANTES}<strong>{AVISO_PARECER}</strong>{AVISO_MEIO}<strong>{AVISO_COMPROVA}</strong>{AVISO_DEPOIS}</p>
+    <p>{REGISTRO}</p>
+    {!c ? <p>{INDISPONIVEL}</p> : <>
+      <p>{c.projeto_id} · {c.projeto_nome}</p>
+      <p class="cl-resumo">{resumoConformidade(c.resumo)}</p>
+      {c.arquivado_em && <p>Arquivado em {dataHoraBr(c.arquivado_em)} · {c.motivo_arquivo}</p>}
+      <nav class="cl-acoes" aria-label="Ações do checklist">
+        <a href={comVolta(`/plataforma/checklist/impressao/${id}/`, aqui)}>Versão para impressão</a>
+        {editavel && pode(equipe?.ator.perfil, 'enviar_documento') && <a href={comVolta(
+          `/plataforma/documentos-projeto/projeto/${encodeURIComponent(c.projeto_id)}/`, aqui)}>Enviar documento</a>}
+      </nav>
+      <p class="cl-nota">{BASE_LEGAL}</p>
+      {c.itens.map((i) => {
+        const r = c.atuais.get(i.ordem);
+        const removido = c.resumo.docRemovido.includes(i.ordem);
+        const situacao = removido ? 'pendente' : r?.situacao ?? 'pendente';
+        const valores = itemComErro === i.ordem ? enviado : null;
+        const situacaoFormulario = valores ? valores.get('situacao') : situacao;
+        const documentoFormulario = valores ? valores.get('documento_id') : r?.documento_id;
+        const observacaoFormulario = valores ? valores.get('observacao') ?? '' : r?.observacao ?? '';
+        const anteriores = (respostasPorItem.get(i.ordem) ?? []).filter((h) => h.seq !== r?.seq);
+        return <section class="card cl-card" id={`item-${i.ordem}`}>
+          <h2>{i.ordem}. {i.texto}</h2>
+          {i.base_legal && <p>Base legal: {i.base_legal}</p>}
+          {i.orientacao && <p>{i.orientacao}</p>}
+          {removido && <p role="status">{DOCUMENTO_REMOVIDO}</p>}
+          {itemComErro === i.ordem && <p role="alert">{erro}</p>}
+          {(editavel || valores) ? <form class="cl-form" method="post" action={`${caminho}#item-${i.ordem}`} data-astro-reload>
+            <input type="hidden" name="item" value={i.ordem} />
+            <input type="hidden" name="seq_base" value={r?.seq ?? 0} />
+            <fieldset>
+              <legend>Situação</legend>
+              <div class="cl-acoes">{situacoes.map(([valor, rotulo]) => <label>
+                <input type="radio" name="situacao" value={valor} checked={situacaoFormulario === valor} /> {rotulo}
+              </label>)}</div>
+            </fieldset>
+            <label>Documento
+              <select name="documento_id">
+                <option value="">Nenhum documento</option>
+                {valores && documentoFormulario && !c.documentosPorId.has(documentoFormulario) &&
+                  <option value={documentoFormulario} selected>{DOCUMENTO_REMOVIDO}</option>}
+                {c.documentos.map((d) => <option value={d.id} selected={documentoFormulario === d.id}>{d.nome_original}</option>)}
+              </select>
+            </label>
+            <div class="cl-campos">
+              <label>Processo SEI <input name="sei_processo" value={valores ? valores.get('sei_processo') ?? '' : r?.sei_processo ?? ''} /></label>
+              <label>Volume <input name="sei_volume" value={valores ? valores.get('sei_volume') ?? '' : r?.sei_volume ?? ''} /></label>
+              <label>Página <input name="sei_pagina" value={valores ? valores.get('sei_pagina') ?? '' : r?.sei_pagina ?? ''} /></label>
+            </div>
+            <label>Observação <textarea name="observacao" rows="2">{'\n' + observacaoFormulario}</textarea></label>
+            <button type="submit" name="acao" value="responder" disabled={!editavel}>Salvar resposta</button>
+          </form> : <>
+            <p>Situação: {ROTULOS[situacao]}</p>
+            <p>Referência: {referenciaDaResposta(c, r)}</p>
+            {r?.observacao && <p>Observação: {r.observacao}</p>}
+          </>}
+          {r && <p>Última resposta por {autores.get(r.respondido_por_usuario_id) ?? USUARIO_REMOVIDO} em {dataHoraBr(r.em)}</p>}
+          {anteriores.length > 0 && <details>
+            <summary>Ver alterações</summary>
+            <ol>
+              {anteriores.map((h) => <li>
+                <p>{ROTULOS[h.situacao]} · {autores.get(h.respondido_por_usuario_id) ?? USUARIO_REMOVIDO} · {dataHoraBr(h.em)}</p>
+                <p>Referência: {referenciaDaResposta(c, h)}</p>
+                {h.observacao && <p>Observação: {h.observacao}</p>}
+              </li>)}
+            </ol>
+          </details>}
+        </section>;
+      })}
+    </>}
+  </div>
+</Platform>

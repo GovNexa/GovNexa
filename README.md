@@ -143,6 +143,11 @@ Situação por fase do produto:
 
 ### Entregas recentes
 
+- 10/12/2026: **checklists de conformidade** por peça na aba Documentos da ficha, com modelos versionados, histórico por item e impressão (migração 0014); na branch, ainda não publicado.
+- 18/12/2026: **banco de perguntas do WhatsApp** ([docs/whatsapp/banco-perguntas.md](docs/whatsapp/banco-perguntas.md), 88 perguntas com resposta, origem e permissão, base do agente de perguntas e consultas) e **levantamento do que organizar na apresentação** ([docs/govnexa/organizar-apresentacao.md](docs/govnexa/organizar-apresentacao.md)); só documentação.
+- 10/12/2026: **tempo por macroetapa** no Painel do prefeito (Gestão): quanto cada obra ficou em cada macroetapa e está na atual, com a média por etapa, só pelo que está registrado no Histórico; na branch, ainda não publicado.
+- 10/12/2026: pacote tarefas por pessoa (#86-#91) publicado em produção, com a migração 0013 aplicada; avisos por e-mail seguem simulados.
+- 10/12/2026: Qualidade dos dados sem rolagem horizontal em 1280px (endereço longo em mensagem de erro de coleta agora quebra de linha, sem esconder texto).
 - 10/12/2026: **L3, Responsáveis**. Indicadores por pessoa, área e obra, detalhamento de tarefas e recursos e CSV auditado conforme o perfil, mantendo o tempo na mão e os alertas Atenção/Urgente.
 - 10/12/2026: **L5, avisos por e-mail simulados**. Tela do administrador com o que seria enviado e o resumo do dia; nenhum e-mail é enviado.
 - 10/12/2026: **L4, modelos de cronograma**. Modelos por tipo de obra, mantidos pelo administrador, que geram as tarefas no novo cronograma.
