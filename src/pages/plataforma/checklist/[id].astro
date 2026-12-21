@@ -81,6 +81,8 @@ const caminhoProjeto = c ? `/plataforma/checklist/projeto/${encodeURIComponent(c
         const valores = itemComErro === i.ordem ? enviado : null;
         const situacaoFormulario = valores ? valores.get('situacao') : situacao;
         const documentoFormulario = valores ? valores.get('documento_id') : r?.documento_id;
+        const documentoAtual = r?.documento_id && c.documentosPorId.has(r.documento_id)
+          ? comVolta(`/plataforma/previa/documento/${r.documento_id}/`, aqui) : null;
         const observacaoFormulario = valores ? valores.get('observacao') ?? '' : r?.observacao ?? '';
         const anteriores = (respostasPorItem.get(i.ordem) ?? []).filter((h) => h.seq !== r?.seq);
         return <section class="card cl-card" id={`item-${i.ordem}`}>
@@ -106,6 +108,7 @@ const caminhoProjeto = c ? `/plataforma/checklist/projeto/${encodeURIComponent(c
                 {c.documentos.map((d) => <option value={d.id} selected={documentoFormulario === d.id}>{d.nome_original}</option>)}
               </select>
             </label>
+            {documentoAtual && <a href={documentoAtual}>Ver documento</a>}
             <div class="cl-campos">
               <label>Processo SEI <input name="sei_processo" value={valores ? valores.get('sei_processo') ?? '' : r?.sei_processo ?? ''} /></label>
               <label>Volume <input name="sei_volume" value={valores ? valores.get('sei_volume') ?? '' : r?.sei_volume ?? ''} /></label>
@@ -115,7 +118,7 @@ const caminhoProjeto = c ? `/plataforma/checklist/projeto/${encodeURIComponent(c
             <button type="submit" name="acao" value="responder" disabled={!editavel}>Salvar resposta</button>
           </form> : <>
             <p>Situação: {ROTULOS[situacao]}</p>
-            <p>Referência: {referenciaDaResposta(c, r)}</p>
+            <p>Referência: {referenciaDaResposta(c, r)} {documentoAtual && <a href={documentoAtual}>Ver documento</a>}</p>
             {r?.observacao && <p>Observação: {r.observacao}</p>}
           </>}
           {r && <p>Última resposta por {autores.get(r.respondido_por_usuario_id) ?? USUARIO_REMOVIDO} em {dataHoraBr(r.em)}</p>}

@@ -3,6 +3,7 @@ import Platform from '../../../../layouts/Platform.astro';
 import { usuarioPode } from '../../../../lib/usuarios/index.ts';
 import { MENSAGENS } from '../../../../lib/documentos/mensagens.ts';
 import { ID_PROJETO, EXTENSOES_ACEITAS } from '../../../../lib/documentos/regras.ts';
+import { podePrevia, tam } from '../../../../lib/documentos/previa.ts';
 import { dataHoraBr } from '../../../../lib/datas.ts';
 import Voltar from '../../../../components/navegacao/Voltar.astro';
 import { aquiDe, comVolta, voltaSegura } from '../../../../lib/navegacao/volta.ts';
@@ -24,7 +25,6 @@ const nomeTipo = (c: string | null) => (c ? `${nomes[c] ?? c}${ativo(c) ? '' : '
 // Tipos desativados que ainda têm documento neste projeto entram no resumo, para a soma bater com a lista.
 const resumo = [...tipos.map((t) => t.codigo), ...Object.keys(contagem).filter((c) => c && !ativo(c))];
 const r = MENSAGENS[Astro.url.searchParams.get('r') ?? ''];
-const tam = (n: number) => (n >= 1048576 ? `${(n / 1048576).toFixed(1).replace('.', ',')} MB` : `${Math.max(1, Math.round(n / 1024))} KB`);
 ---
 <Platform title="Documentos do projeto" slug="projetos-carteira">
   <div slot="contexto"><Voltar volta={volta} /><p class="muted doc-contexto"><a href="/plataforma/documentos-projeto/">← Escolher outro projeto</a> · <a href={linkFicha(projeto.id, volta, aqui, 'documentos')}>{projeto.id} · {projeto.nome}</a></p></div>
@@ -51,7 +51,10 @@ const tam = (n: number) => (n >= 1048576 ? `${(n / 1048576).toFixed(1).replace('
     <ul class="doc-lista">
       {documentos.map((d) => (
         <li>
-          <div><a href={`/plataforma/documentos-projeto/arquivo/${d.id}/`}>{d.nome_original}</a>
+          <div><a href={podePrevia(d.nome_original, d.tipo_mime)
+            ? comVolta(`/plataforma/previa/documento/${d.id}/`, aqui)
+            : `/plataforma/documentos-projeto/arquivo/${d.id}/`}>{d.nome_original}</a>
+          <small> · <a href={`/plataforma/documentos-projeto/arquivo/${d.id}/`}>Baixar</a></small>
           <small class="muted"> · {tam(d.tamanho_bytes)} · enviado em {dataHoraBr(d.enviado_em)} · <span class="doc-tipo">{nomeTipo(d.tipo_codigo)}</span></small></div>
           {podeEnviar && (
             <div class="doc-acoes">

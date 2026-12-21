@@ -2,6 +2,7 @@ import { usuarioPode } from '../usuarios/index.ts';
 import { cabecalhoDownload, ID_DOCUMENTO, nomeSeguro, sha256Hex, validarArquivo } from '../documentos/regras.ts';
 import { CONTAGEM_ENVIOS, LIMITE_ENVIOS_POR_HORA, parametrosEnvios } from '../documentos/limite-envios.ts';
 import type { BucketR2 } from '../documentos/servico.ts';
+import { podePrevia, responderPrevia, respostaSemPrevia } from '../documentos/previa.ts';
 import { invalidarCache } from '../repositorio/cache.ts';
 import {
   buscarTarefa, CONDICAO_POSSE, ehIdTarefa, falhaTarefa, historicoTarefa, posseTarefa, sumiuTarefa, type ContextoTarefa,
@@ -11,7 +12,7 @@ const LIMITE_ATIVOS_POR_PESSOA = 300;
 const limiteEnvios = () => falhaTarefa(429, 'Limite de envios por hora ou de comprovantes ativos atingido.');
 const erroRegistro = () => falhaTarefa(503, 'Não foi possível registrar o comprovante. Tente de novo.');
 const semArmazenamento = () => falhaTarefa(503, 'Armazenamento de comprovantes indisponível.');
-const anexoAusente = () => falhaTarefa(404, 'Comprovante não encontrado.');
+const anexoAusente = () => ({ ok: false, status: 404, erro: 'Comprovante não encontrado.' } as const);
 const ehIdAnexo = (id: unknown): id is string => typeof id === 'string' && ID_DOCUMENTO.test(id);
 
 const COTA_ANEXO = `${CONTAGEM_ENVIOS} < ? AND (
@@ -128,14 +129,9 @@ export async function baixarAnexoTarefa(c: ContextoTarefa, bucket: BucketR2 | un
   if (!usuarioPode(c.usuario, 'ver')) return falhaTarefa(403, 'Sem permissão.');
   if (!ehIdAnexo(id)) return anexoAusente();
   if (!bucket) return semArmazenamento();
-  const a = await c.db.prepare(`
-    SELECT a.projeto_id, a.chave_r2, a.nome_original, a.tipo_mime
-    FROM tarefa_anexo a JOIN etapa_cronograma t ON t.prefeitura_id = a.prefeitura_id AND t.id = a.tarefa_id
-    JOIN cronograma c ON c.prefeitura_id = t.prefeitura_id AND c.id = t.cronograma_id
-    WHERE a.prefeitura_id = ? AND a.id = ? AND a.removido_em IS NULL AND t.removida_em IS NULL
-      AND c.id = a.cronograma_id AND c.projeto_id = a.projeto_id
-  `).bind(c.usuario.prefeitura_id, id).first<{ projeto_id: string; chave_r2: string; nome_original: string; tipo_mime: string }>();
-  if (!a || !await verObra(a.projeto_id)) return anexoAusente();
+  const visivel = await obterAnexoVisivel(c, id, verObra);
+  if (!visivel.ok) return visivel;
+  const a = visivel.arquivo;
   const objeto = await bucket.get(a.chave_r2).catch(() => null);
   if (!objeto) return anexoAusente();
   return new Response(objeto.body, {
@@ -147,4 +143,36 @@ export async function baixarAnexoTarefa(c: ContextoTarefa, bucket: BucketR2 | un
       'Cache-Control': 'private, no-store',
     },
   });
+}
+
+export async function obterAnexoVisivel(c: ContextoTarefa, id: unknown, verObra: (id: string) => Promise<unknown>) {
+  if (!usuarioPode(c.usuario, 'ver')) return { ok: false, status: 403, erro: 'Sem permissão.' } as const;
+  if (!ehIdAnexo(id)) return anexoAusente();
+  const a = await c.db.prepare(`
+    SELECT a.projeto_id, a.chave_r2, a.nome_original, a.tipo_mime
+    FROM tarefa_anexo a JOIN etapa_cronograma t ON t.prefeitura_id = a.prefeitura_id AND t.id = a.tarefa_id
+    JOIN cronograma c ON c.prefeitura_id = t.prefeitura_id AND c.id = t.cronograma_id
+    WHERE a.prefeitura_id = ? AND a.id = ? AND a.removido_em IS NULL AND t.removida_em IS NULL
+      AND c.id = a.cronograma_id AND c.projeto_id = a.projeto_id
+  `).bind(c.usuario.prefeitura_id, id).first<{ projeto_id: string; chave_r2: string; nome_original: string; tipo_mime: string }>();
+  if (!a || !await verObra(a.projeto_id)) return anexoAusente();
+  return { ok: true, arquivo: a } as const;
+}
+
+export async function verAnexoTarefa(c: ContextoTarefa, bucket: BucketR2 | undefined, id: unknown,
+  verObra: (id: string) => Promise<unknown>) {
+  if (!usuarioPode(c.usuario, 'ver')) return falhaTarefa(403, 'Sem permissão.');
+  if (!ehIdAnexo(id)) return anexoAusente();
+  if (!bucket) return semArmazenamento();
+  const visivel = await obterAnexoVisivel(c, id, verObra);
+  if (!visivel.ok) return visivel;
+  const a = visivel.arquivo;
+  if (!podePrevia(a.nome_original, a.tipo_mime)) return respostaSemPrevia();
+  try {
+    const objeto = await bucket.get(a.chave_r2);
+    if (!objeto) return anexoAusente();
+    return await responderPrevia(a.nome_original, a.tipo_mime, objeto);
+  } catch {
+    return anexoAusente();
+  }
 }

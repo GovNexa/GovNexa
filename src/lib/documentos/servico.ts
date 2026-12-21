@@ -4,18 +4,20 @@
 import { usuarioPode, type Usuario } from '../usuarios/index.ts';
 import type { RepositorioProjetos } from '../repositorio/tipos.ts';
 import { LIMITE_BYTES, CODIGO_TIPO, ID_DOCUMENTO, ID_PROJETO, cabecalhoDownload, sha256Hex, validarArquivo } from './regras.ts';
-import type { RepositorioDocumentos } from './repositorio.ts';
+import type { DocumentoComChave, RepositorioDocumentos } from './repositorio.ts';
+import { podePrevia, responderPrevia, respostaSemPrevia } from './previa.ts';
 import { ERRO_LIMITE_ENVIOS, LIMITE_ENVIOS_POR_HORA } from './limite-envios.ts';
 
 export interface BucketR2 {
   put(chave: string, valor: ArrayBuffer | Uint8Array | Blob, opcoes?: { httpMetadata?: { contentType?: string } }): Promise<unknown>;
   get(chave: string): Promise<{ body: ReadableStream; size: number } | null>;
+  head?(chave: string): Promise<{ size: number } | null>;
   delete(chave: string): Promise<void>;
 }
 export interface Contexto { usuario: Usuario; repositorio: RepositorioProjetos; bucket: BucketR2 | undefined; }
 export type Resultado = { ok: true; id?: string; aviso?: string } | { ok: false; status: number; erro: string };
 
-const falha = (status: number, erro: string): Resultado => ({ ok: false, status, erro });
+const falha = (status: number, erro: string) => ({ ok: false, status, erro } as const);
 const prontos = (c: Contexto) => !!c.bucket && !!c.repositorio.documentos && c.repositorio.prefeituraId !== undefined;
 
 export { LIMITE_ENVIOS_POR_HORA };
@@ -73,12 +75,21 @@ export async function enviarDocumento(c: Contexto, projetoId: string, nome: stri
   return { ok: true, id };
 }
 
-export async function baixarDocumento(c: Contexto, id: string): Promise<Response | Resultado> {
+export async function obterDocumentoVisivel(c: Contexto, id: string): Promise<
+  { ok: true; arquivo: DocumentoComChave } | ReturnType<typeof falha>
+> {
   if (!usuarioPode(c.usuario, 'ver')) return falha(403, 'Sem permissão.');
   if (!prontos(c)) return falha(503, 'Armazenamento de documentos indisponível.');
   if (!ID_DOCUMENTO.test(id)) return falha(404, 'Documento não encontrado.');
   const d = await c.repositorio.documentos!.obter(id);
   if (!d) return falha(404, 'Documento não encontrado.');
+  return { ok: true, arquivo: d };
+}
+
+export async function baixarDocumento(c: Contexto, id: string): Promise<Response | Resultado> {
+  const visivel = await obterDocumentoVisivel(c, id);
+  if (!visivel.ok) return visivel;
+  const d = visivel.arquivo;
   const objeto = await c.bucket!.get(d.chave_r2);
   if (!objeto) return falha(404, 'Arquivo não encontrado no armazenamento.');
   return new Response(objeto.body, {
@@ -88,6 +99,20 @@ export async function baixarDocumento(c: Contexto, id: string): Promise<Response
       'X-Content-Type-Options': 'nosniff', 'Cache-Control': 'private, no-store',
     },
   });
+}
+
+export async function verDocumento(c: Contexto, id: string) {
+  const visivel = await obterDocumentoVisivel(c, id);
+  if (!visivel.ok) return visivel;
+  const d = visivel.arquivo;
+  if (!podePrevia(d.nome_original, d.tipo_mime)) return respostaSemPrevia();
+  try {
+    const objeto = await c.bucket!.get(d.chave_r2);
+    if (!objeto) return falha(404, 'Arquivo não encontrado no armazenamento.');
+    return await responderPrevia(d.nome_original, d.tipo_mime, objeto);
+  } catch {
+    return falha(503, 'Armazenamento de documentos indisponível.');
+  }
 }
 
 export async function removerDocumento(c: Contexto, id: string): Promise<Resultado> {

@@ -71,7 +71,11 @@ export async function sha256Hex(arquivo: Blob | Uint8Array): Promise<string> {
 }
 
 /** Cabeçalho de download: nome ASCII de reserva + nome UTF-8 (RFC 5987). */
-export function cabecalhoDownload(nome: string): string {
+export function cabecalhoArquivo(nome: string, modo: 'inline' | 'attachment'): string {
   const ascii = nome.replace(/[^\x20-\x7e]/g, '_').replace(/[\\"%;]/g, '_');
-  return `attachment; filename="${ascii}"; filename*=UTF-8''${encodeURIComponent(nome).replace(/['()*]/g, (c) => '%' + c.charCodeAt(0).toString(16).toUpperCase())}`;
+  return `${modo}; filename="${ascii}"; filename*=UTF-8''${encodeURIComponent(nome).replace(/['()*]/g, (c) => '%' + c.charCodeAt(0).toString(16).toUpperCase())}`;
+}
+
+export function cabecalhoDownload(nome: string): string {
+  return cabecalhoArquivo(nome, 'attachment');
 }

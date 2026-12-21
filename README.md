@@ -249,6 +249,7 @@ O tema claro usa menu lateral branco, texto e ícones azul-escuros, destaques az
 | Novo projeto | Cadastro com área e marca de prioritário. Grava na macroetapa 00, usa códigos a partir de P-9000 e registra no Histórico | Disponível, no ar (B2 e E1) | `src/components/carteira/NovoProjeto.astro` |
 | Carteira de projetos | Grandes números que seguem os filtros, colunas do relatório por órgão, filtros padrão com "Só prioritários", grupos por macroetapa da entrega mais próxima à mais distante, impressão e ficha completa | Disponível (E5) | `src/components/carteira/CarteiraProjetos.astro`, `src/lib/carteira/lista.ts` |
 | Ficha do projeto | Uma só ficha, aberta pela Carteira ou pelo endereço: topo do prefeito (órgão, área, valor total, macroetapa, entrega prevista, localização, observação) e abas Cadastro, Recurso, Entrega, Localização, Fotos, Documentos, Processos SEI, Cronograma, Histórico e Governança. Edição (E1) por quem tem permissão | Disponível, no ar (E6); fotos na aba Fotos (E9) | `src/pages/plataforma/projeto/[id].astro`, `src/lib/carteira/ficha*.ts` |
+| Documentos do projeto | Prévia de PDF e imagens na tela, com Baixar e Voltar | Disponível | `src/pages/plataforma/previa/` |
 | Fotos da obra | Aba Fotos da ficha, separada da Localização: enviar uma foto por vez (JPG, PNG ou WEBP, até 10 MB) com legenda e data da foto, ver em grade com ampliação e remover (remoção lógica). Envio e remoção entram no Histórico. Administrador, gestor e editor enviam e removem; o perfil leitura só vê | Disponível, no ar (E9) | `src/components/carteira/ficha/FotosFicha.astro`, `src/lib/fotos/**`, `src/pages/plataforma/fotos-projeto/**` |
 | Obras sem localização | Lista das obras que não aparecem no mapa (fora do menu); a localização é gravada na aba Localização da ficha | Disponível (E6) | `src/pages/plataforma/projetos-localizacao/`, `src/components/carteira/ficha/` |
 | Busca de endereço na localização | Na aba Localização da ficha e no Novo projeto: procurar por rua, endereço completo ou só bairro; os resultados aparecem no mapa e a pessoa confirma; só o Salvar grava (rota da B1, com Histórico). Busca feita pelo servidor no OpenStreetMap (Nominatim), com cache, limite por pessoa e um pedido por segundo. Só administrador, gestor e editor | Disponível, no ar (E8) | `src/lib/mapa/busca-endereco.ts`, `src/pages/plataforma/localizacao/buscar.ts`, `src/components/mapa/EditorLocalizacao.astro` |
@@ -531,6 +532,8 @@ O site público é pré-renderizado; `/plataforma/` é montada a cada acesso pel
 ## 8. Pendências e próximos passos
 
 Centros dos bairros: migração 0005 e carga publicadas em 18/11/2026. Parte dos bairros não foi encontrada no OpenStreetMap e as obras deles aparecem como "sem localização"; a correção é o cadastro manual (centro do bairro ou localização da obra), nunca uma coordenada inventada.
+
+**Cabeçalho das fotos (21/12/2026, risco baixo):** a política de segurança própria da rota de fotos é substituída pela global do Worker; corrigir numa entrega futura (D2 do desenho da prévia de anexos).
 
 ### Dependem do dono
 
