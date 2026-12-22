@@ -14,7 +14,8 @@ test('fluxo: na tela as partes de impressão não aparecem', async ({ page }) =>
   await expect(page.locator('.fx-so-impressao-svg').first()).toBeHidden();
 });
 
-test('fluxo: a impressão sai em partes legíveis, em A4 paisagem', async ({ page }) => {
+test('fluxo: a impressão sai em partes legíveis, em A4 paisagem', async ({ page, browserName }) => {
+  test.skip(browserName === 'webkit', 'page.pdf só funciona no Chromium');
   await page.goto(TELA);
   await page.emulateMedia({ media: 'print' });
   const partes = page.locator('[data-fx-partes]');
@@ -42,7 +43,8 @@ test('fluxo: a impressão sai em partes legíveis, em A4 paisagem', async ({ pag
   for (const [largura, altura] of cx) expect(largura, `${largura}x${altura}`).toBeGreaterThan(altura);
 });
 
-test('fluxo detalhado: imprime sem erro', async ({ page }) => {
+test('fluxo detalhado: imprime sem erro', async ({ page, browserName }) => {
+  test.skip(browserName === 'webkit', 'page.pdf só funciona no Chromium');
   const erros: string[] = [];
   page.on('pageerror', (e) => erros.push(String(e)));
   await page.goto(`/plataforma/fluxo/${SUBFLUXOS[0].id}/`);
