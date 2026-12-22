@@ -1,5 +1,10 @@
 # Changelog
 
+## Testes de impressão no Safari (21/12/2026)
+
+- Os 4 testes que geram PDF (`carteira-lista`, `fluxo-impressao` e `inconsistencias`) são pulados no WebKit, porque o Playwright só gera PDF no Chromium. No Chromium continuam iguais.
+- **Não mudou:** código do sistema, login, banco e publicação. Só testes.
+
 ## Prévia de anexos (21/12/2026)
 
 - Documentos do projeto, comprovantes em Minhas tarefas e documentos referenciados no checklist abrem a prévia de PDFs e imagens, com Baixar e Voltar. Arquivos acima de 10 MB exibem aviso.

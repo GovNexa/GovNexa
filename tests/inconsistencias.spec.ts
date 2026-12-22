@@ -110,7 +110,8 @@ test('inconsistências: nome com HTML aparece como texto e o CSV protege contra 
   for (const l of corpo.replace(/^\uFEFF/, '').split('\r\n').slice(1).filter(Boolean)) expect(l).not.toMatch(/(^|;)"[=+\-@\t\r]/);
 });
 
-test('inconsistências: botão Imprimir e impressão em A4 retrato no PDF', async ({ page }) => {
+test('inconsistências: botão Imprimir e impressão em A4 retrato no PDF', async ({ page, browserName }) => {
+  test.skip(browserName === 'webkit', 'page.pdf só funciona no Chromium');
   await page.goto(REL);
   await page.evaluate(() => { const w = window as Janela; w.__impressoes = 0; window.print = () => { w.__impressoes = (w.__impressoes ?? 0) + 1; }; });
   await page.locator('[data-inc-imprimir]').click();

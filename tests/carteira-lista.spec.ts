@@ -203,7 +203,8 @@ test('carteira: em 1280 px nenhum texto passa por cima da coluna vizinha', async
   expect(estouros).toEqual([]);
 });
 
-test('carteira: a impressão sai em A4 paisagem em todas as páginas', async ({ page }) => {
+test('carteira: a impressão sai em A4 paisagem em todas as páginas', async ({ page, browserName }) => {
+  test.skip(browserName === 'webkit', 'page.pdf só funciona no Chromium');
   await page.goto(C);
   await page.emulateMedia({ media: 'print' });
   const pdf = (await page.pdf({ preferCSSPageSize: true })).toString('latin1');
