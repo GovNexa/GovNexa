@@ -3,8 +3,8 @@
   "fonte": "Ministério da Saúde — Fundo Nacional de Saúde, Consulta Consolidada Fundo a Fundo",
   "url_origem": "https://consultafns.saude.gov.br/recursos/consulta-consolidada",
   "data_referencia": "exercícios 2026, 2025, 2024 (valores até a data da coleta)",
-  "data_coleta": "2026-12-21T10:50:22.378Z",
-  "id_carga": "fns-2026-12-21"
+  "data_coleta": "2026-12-25T18:55:37.620Z",
+  "id_carga": "fns-2026-12-25"
  },
  "municipio": {
   "codigo_ibge": 5208707,
@@ -18,23 +18,23 @@
     {
      "codigo": 10,
      "nome": "Manutenção das Ações e Serviços Públicos de Saúde",
-     "valor_bruto": 1033577960.8,
+     "valor_bruto": 1052763298.15,
      "desconto": 97819066.07,
-     "valor_liquido": 935758894.73,
+     "valor_liquido": 954944232.08,
      "grupos": [
       {
        "codigo": 35,
        "nome": "ASSISTÊNCIA FARMACÊUTICA",
-       "valor_bruto": 11371408.4,
+       "valor_bruto": 12405172.8,
        "desconto": 0,
-       "valor_liquido": 11371408.4
+       "valor_liquido": 12405172.8
       },
       {
        "codigo": 14,
        "nome": "ATENÇÃO DE MÉDIA E ALTA COMPLEXIDADE AMBULATORIAL E HOSPITALAR",
-       "valor_bruto": 814591034.98,
+       "valor_bruto": 832742607.93,
        "desconto": 97819066.07,
-       "valor_liquido": 716771968.91
+       "valor_liquido": 734923541.86
       },
       {
        "codigo": 12,
@@ -83,8 +83,8 @@
      ]
     }
    ],
-   "total_bruto": 1041800295.8,
-   "total_liquido": 943981229.73,
+   "total_bruto": 1060985633.15,
+   "total_liquido": 963166567.08,
    "entidades": [
     {
      "cnpj": "00544963000156",

@@ -2,19 +2,17 @@
  "proveniencia": {
   "fonte": "Tesouro Nacional — CAUC (Tesouro Transparente, CSV aberto de municípios)",
   "url_origem": "https://www.tesourotransparente.gov.br/ckan/dataset/72b5f371-0c35-4613-8076-c99c821a6410/resource/07af297a-5e59-494a-a88a-55ddfd2f4b01/download/relatorio-situacao-de-varios-entes---municipios---uf-todas---abrangencia-1.csv",
-  "data_referencia": "18/12/2026",
-  "data_coleta": "2026-12-21T10:50:17.787Z",
-  "id_carga": "cauc-2026-12-18",
-  "hash_arquivo": "8b0156d22879cdec5b937ac66f2118a12f414d85e4259b0d77df0af73bff4bd2"
+  "data_referencia": "24/12/2026",
+  "data_coleta": "2026-12-25T18:55:34.485Z",
+  "id_carga": "cauc-2026-12-24",
+  "hash_arquivo": "77f27fd925ed18025e0d1fca716c82a1ee77cc7d2d5a21e6bc68c64d06329413"
  },
  "municipio": {
   "codigo_ibge": 5208707,
   "nome": "Goiânia"
  },
- "situacao_geral": "com_pendencias",
- "itens_com_pendencia": [
-  "1.3"
- ],
+ "situacao_geral": "regular",
+ "itens_com_pendencia": [],
  "itens": [
   {
    "item": "1.1",
@@ -26,30 +24,30 @@
   {
    "item": "1.2",
    "descricao": "Regularidade no pagamento de precatórios judiciais",
-   "valor_original": "18/12/26",
+   "valor_original": "24/12/26",
    "situacao": "regular",
-   "validade": "2026-12-18"
+   "validade": "2026-12-24"
   },
   {
    "item": "1.3",
    "descricao": "Regularidade quanto a Contribuições para o FGTS",
-   "valor_original": "!",
-   "situacao": "pendente",
-   "validade": null
+   "valor_original": "24/12/26",
+   "situacao": "regular",
+   "validade": "2026-12-24"
   },
   {
    "item": "1.4",
    "descricao": "Regularidade em relação à Adimplência Financeira em Empréstimos e Financiamentos concedidos pela União",
-   "valor_original": "18/12/26",
+   "valor_original": "24/12/26",
    "situacao": "regular",
-   "validade": "2026-12-18"
+   "validade": "2026-12-24"
   },
   {
    "item": "1.5",
    "descricao": "Regularidade perante o Poder Público Federal",
-   "valor_original": "18/12/26",
+   "valor_original": "24/12/26",
    "situacao": "regular",
-   "validade": "2026-12-18"
+   "validade": "2026-12-24"
   },
   {
    "item": "2.1.1",
@@ -117,23 +115,23 @@
   {
    "item": "3.4.1",
    "descricao": "Encaminhamento da Matriz de Saldos Contábeis – Encaminhamento da Matriz de Saldos Contábeis Mensal",
-   "valor_original": "18/12/26",
+   "valor_original": "24/12/26",
    "situacao": "regular",
-   "validade": "2026-12-18"
+   "validade": "2026-12-24"
   },
   {
    "item": "3.4.2",
    "descricao": "Encaminhamento da Matriz de Saldos Contábeis – Encaminhamento da Matriz de Saldos Contábeis de Encerramento",
-   "valor_original": "18/12/26",
+   "valor_original": "24/12/26",
    "situacao": "regular",
-   "validade": "2026-12-18"
+   "validade": "2026-12-24"
   },
   {
    "item": "3.5",
    "descricao": "Encaminhamento de Informações para o Cadastro da Dívida Pública - CDP",
-   "valor_original": "18/12/26",
+   "valor_original": "24/12/26",
    "situacao": "regular",
-   "validade": "2026-12-18"
+   "validade": "2026-12-24"
   },
   {
    "item": "3.6",
@@ -159,9 +157,9 @@
   {
    "item": "4.2",
    "descricao": "Regularidade Previdenciária",
-   "valor_original": "18/12/26",
+   "valor_original": "24/12/26",
    "situacao": "regular",
-   "validade": "2026-12-18"
+   "validade": "2026-12-24"
   },
   {
    "item": "5.1",

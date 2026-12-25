@@ -209,6 +209,13 @@
    "situacao_anterior": "regular",
    "situacao_nova": "pendente",
    "validade": null
+  },
+  {
+   "data_referencia": "24/12/2026",
+   "item": "1.3",
+   "situacao_anterior": "pendente",
+   "situacao_nova": "regular",
+   "validade": "2026-12-24"
   }
  ]
 }
