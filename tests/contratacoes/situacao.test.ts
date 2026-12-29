@@ -88,6 +88,26 @@ test('4. M3 mostra o valor na mãe e M4 não duplica o total', () => {
   assert.equal(repetida.valor, null);
 });
 
+test('M3 concentra o pagamento dos lotes na linha-mãe e respeita a permissão', () => {
+  const grupo = 'Grupo de pagamentos Exemplo';
+  const lista = [
+    contratacao(1, { nome: 'Lote 1', etapa: 'concluida', grupo, observacao: 'Valor do grupo', valor_pago: 25_000 }),
+    contratacao(2, { nome: 'Lote 2', etapa: 'concluida', grupo, valor_pago: 10_000 }),
+    contratacao(3, { nome: 'Lote 3', etapa: 'concluida', grupo }),
+  ];
+  const [mae] = classe(montar(lista), 'concluida').linhas;
+  assert.equal(mae.valor_pago, 35_000);
+  assert.ok(mae.filhas.flatMap((l) => l.itens).every((c) => c.valor_pago === null));
+  assert.equal(classe(montar(lista, [], false), 'concluida').linhas[0].valor_pago, null);
+  assert.equal(classe(montar(lista.map((c) => ({ ...c, valor_pago: null }))), 'concluida').linhas[0].valor_pago, null);
+  assert.equal(classe(montar(lista.map((c) => ({ ...c, valor_pago: 0 }))), 'concluida').linhas[0].valor_pago, 0);
+});
+
+test('o total da faixa distingue ausência de valor de um valor informado igual a zero', () => {
+  assert.deepEqual(montar([contratacao(1)]).total, { qtd: 1, valor: null });
+  assert.deepEqual(montar([contratacao(1, { valor_estimado: 0 })]).total, { qtd: 1, valor: 0 });
+});
+
 test('5. agrupa cinco lotes na classe e informa a cobertura dos valores', () => {
   const grupo = 'Praça Exemplo';
   const s = montar([

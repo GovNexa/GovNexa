@@ -81,12 +81,18 @@ test('17. reconhece as intenções com e sem acento e preserva consultas dos pro
   for (const [pergunta, resposta] of casos) {
     for (const texto of [pergunta, semAcento(pergunta)]) assert.match(perguntar(texto), resposta, texto);
   }
+  const iluminacao = { ...projeto, id: 'P-906', nome: 'Iluminação pública do Bairro Exemplo', sei: [] };
+  const escola = { ...projeto, id: 'P-907', nome: 'Escola pública do Bairro Exemplo', sei: [] };
+  const projetos = [...base, iluminacao, escola];
   for (const pergunta of [
     'ajuda', 'próximas entregas', 'convênios', 'emendas e licitações', 'P-905', 'relatório', 'atrasados',
-    '26.18.000001005-1', 'próximos marcos Corredor Exemplo',
+    '26.18.000001005-1', 'próximos marcos Corredor Exemplo', 'iluminação pública', 'escola pública',
   ]) {
-    assert.equal(perguntar(pergunta), responderPergunta(pergunta, gabinete, base, null, HOJE), pergunta);
+    const resposta = responder(pergunta, gabinete, projetos, null, dados, HOJE).join('\n');
+    assert.equal(resposta, responderPergunta(pergunta, gabinete, projetos, null, HOJE), pergunta);
   }
+  assert.match(responder('iluminação pública', gabinete, projetos, null, dados, HOJE)[0], /Iluminação pública do Bairro Exemplo/);
+  assert.match(responder('escola pública', gabinete, projetos, null, dados, HOJE)[0], /Escola pública do Bairro Exemplo/);
   assert.match(perguntar('licitações'), /Dados de 28\/12\/2026/);
   assert.equal(responder('licitações', gabinete, base, null, null, HOJE)[0], 'Os dados de licitações não estão disponíveis agora.');
 });
@@ -152,6 +158,48 @@ test('20. projeção do servidor descarta textos livres e protege os identificad
   for (const texto of ['licitação da creche exemplo', 'licitacoes completo', 'aguardando PGM', 'próximos marcos']) {
     assert.doesNotMatch(responder(texto, gabinete, base, null, l, HOJE).join('\n'), proibido);
   }
+});
+
+test('o detalhe e os pagamentos identificam o valor do grupo no Lote 1', () => {
+  const lote = contratacao('C-M3A', {
+    nome: 'Lote 1', grupo: 'Grupo Exemplo', etapa: 'concluida', observacao: 'Valor do grupo',
+    valor_contratado: 100_000_000, valor_pago: 50_000_000,
+  });
+  const l = {
+    entradas: [lote, contratacao('C-M3B', {
+      nome: 'Lote 2', grupo: 'Grupo Exemplo', etapa: 'concluida', valor_estimado: null,
+    })].map(paraEntrada).map((c) => paraWhats(c)),
+    marcos: [], atualizadoEm: null,
+  };
+  const consultar = (t: string) => responder(t, gabinete, [], null, l, HOJE).join('\n');
+  assert.match(consultar('licitação do Lote 1'), /Contratado: R\$ 1 Mi \(valor do grupo\) · economia: R\$ 200 mil \(valor do grupo\)/);
+  assert.match(consultar('pagamentos'), /Lote 1: R\$ 500 mil \(valor do grupo\)/);
+});
+
+test('a projeção só divulga siglas de áreas reconhecidas em cada parte', () => {
+  const projetar = (onde_esta: string, aguardando_quem: string) =>
+    paraWhats(paraEntrada(contratacao('C-SIGLA', { onde_esta, aguardando_quem })));
+  const aceitas = projetar('SME/PGM', 'Empresa/SECAP');
+  assert.equal(aceitas.onde, 'SME/PGM');
+  assert.equal(aceitas.quem, 'Empresa/SECAP');
+  const recusadas = projetar('MARIA', 'PGM/MARIA');
+  assert.equal(recusadas.onde, 'outra área');
+  assert.equal(recusadas.quem, 'outra área');
+});
+
+test('nomes ocultam valores monetários na projeção e nas respostas sem valores', () => {
+  const sufixo = 'R$ 321,50 2 mil 3 milhão 4 milhões 5 bilhão 6 bilhões';
+  const c = paraWhats(paraEntrada(contratacao('C-NOME', { nome: 'Lote 1 ' + sufixo })));
+  assert.equal(c.nome, 'Lote 1');
+  const oculto = contato({ verValores: false });
+  const projetoComValor = { ...projeto, nome: 'Bairro Exemplo ' + sufixo };
+  const resposta = responder(projeto.id, oculto, [projetoComValor], null, dados, HOJE).join('\n');
+  assert.match(resposta, /Bairro Exemplo/);
+  assert.doesNotMatch(resposta, /321,50|\d (?:mil|bilh)/i);
+  const l = { ...dados, entradas: [{ ...c, nome: 'Lote 1 R$ 321,50' }] };
+  const detalhe = responder('licitação do lote 1', oculto, [], null, l, HOJE).join('\n');
+  assert.match(detalhe, /\*Lote 1\*/);
+  assert.doesNotMatch(detalhe, /321,50/);
 });
 
 test('21. detalhe indistinguível e consultas não mudam a permissão nem gravam dados', () => {

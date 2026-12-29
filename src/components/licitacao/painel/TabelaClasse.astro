@@ -1,6 +1,7 @@
 ---
 import { dataBr } from '../../../lib/datas.ts';
 import { hrefContratacao } from '../../../lib/contratacoes/navegacao.ts';
+import { ROTULO_MARCO } from '../../../lib/contratacoes/regras.ts';
 import { CORES_PILULAS, reaisPainel, type ClasseSituacao, type LinhaSituacao } from '../../../lib/contratacoes/situacao.ts';
 import Selo from './Selo.astro';
 import TextoDestaque from './TextoDestaque.astro';
@@ -65,12 +66,12 @@ const linhas = classe.linhas.flatMap((linha) => [
           {resultado ? <>
             <td data-rotulo={finalizadas ? 'Marco' : 'Abertura'}>
               {combinar(itens.map((item) => finalizadas
-                ? [item.marco, data(item.data_marco)].filter(Boolean).join(' · ')
+                ? [item.marco && (ROTULO_MARCO[item.marco as keyof typeof ROTULO_MARCO] ?? item.marco), data(item.data_marco)].filter(Boolean).join(' · ')
                 : data(item.data_abertura)))}
             </td>
             <td data-rotulo="Valor">{reaisPainel(valor)}</td>
             {finalizadas && <td data-rotulo="Pago">
-              {itens.some((item) => item.valor_pago !== null) ? itens.filter((item) => item.valor_pago !== null).map((item) =>
+              {grupo ? reaisPainel(linha.valor_pago) : itens.some((item) => item.valor_pago !== null) ? itens.filter((item) => item.valor_pago !== null).map((item) =>
                 <span class="sl-pago">{reaisPainel(item.valor_pago)}{item.pctPago !== null && <small class="sl-detalhe">{String(item.pctPago).replace('.', ',')}% pago</small>}</span>
               ) : '—'}
             </td>}

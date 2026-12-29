@@ -28,6 +28,7 @@ if (repo) {
       atualizadoEm,
     };
   } catch {
+    console.error('WhatsApp Gestão: falha ao carregar licitações para a prévia.');
     licitacoes = null;
   }
 }

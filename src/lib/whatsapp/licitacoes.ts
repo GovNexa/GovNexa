@@ -1,3 +1,4 @@
+import secretarias from '../../../data/config/secretarias.json' with { type: 'json' };
 import { economia } from '../contratacoes/regras.ts';
 import { montarSituacao, reaisPainel, ROTULO_TIPO_MARCO } from '../contratacoes/situacao.ts';
 import type { Classe, EntradaSituacao, MarcoEntrada, Situacao } from '../contratacoes/situacao.ts';
@@ -16,16 +17,24 @@ export interface LicitacoesWhats {
   atualizadoEm: string | null;
 }
 
-const SIGLA = /^[A-ZÇÃÕÉ]{2,12}(\/[A-ZÇÃÕÉ]{2,12})*$/;
-const limparNome = (nome: string): string => (mascararCpf(nome) ?? '')
-  .replace(/(?<!\d)(?:\+?55[ .-]*)?(?:\(\d{2}\)|\d{2})[ .-]*\d{4,5}[ .-]*\d{4}(?!\d)/g, '')
-  .replace(/R\$\s*[\d.,]*(?:\s*(?:mil|mi|bi)\b)?/gi, '')
+const SIGLAS = new Set([
+  ...secretarias.secretarias.flatMap((s) => s.siglas_comuns.map((sigla) => sigla.toUpperCase())),
+  'PGM', 'SECAP', 'SEMAD', 'SEINFRA', 'SEGENP', 'SET', 'SMS', 'AMMA', 'SEFAZ', 'CGM', 'CHE', 'ADV',
+]);
+const siglasValidas = (nome: string): boolean => nome.split('/').every((parte) => SIGLAS.has(parte));
+const removerValores = (texto: string): string => texto
+  .replace(/R\$[^\S\r\n]*[+-]?\d+(?:[.,]\d+)*(?:[^\S\r\n]*(?:milh(?:ão|ões|ao|oes)|bilh(?:ão|ões|ao|oes)|mil|mi|bi)\b)?/gi, '')
+  .replace(/(?<![\p{L}\p{N}])[+-]?\d+(?:[.,]\d+)*[^\S\r\n]+(?:milh(?:ão|ões|ao|oes)|bilh(?:ão|ões|ao|oes)|mil)\b/giu, '');
+const limparNome = (nome: string): string => removerValores((mascararCpf(nome) ?? '')
+  .replace(/(?<!\d)(?:\+?55[ .-]*)?(?:\(\d{2}\)|\d{2})[ .-]*\d{4,5}[ .-]*\d{4}(?!\d)/g, ''))
   .replace(/[*_~`]/g, '').replace(/\s+/g, ' ').trim();
 
 function local(nome: string | null): string | null {
   if (!nome) return null;
-  if (/^empresa$/i.test(nome)) return 'Empresa';
-  return SIGLA.test(nome) ? nome : 'outra área';
+  const partes = nome.split('/').map((parte) => parte.trim().toUpperCase());
+  return partes.every((parte) => parte === 'EMPRESA' || SIGLAS.has(parte))
+    ? partes.map((parte) => parte === 'EMPRESA' ? 'Empresa' : parte).join('/')
+    : 'outra área';
 }
 
 /** Projetar no servidor antes de serializar para a prévia. */
@@ -44,7 +53,7 @@ export function paraWhats(entrada: EntradaWhats | MarcoWhats): EntradaWhats | Ma
   const empresaMascarada = mascararCpf(empresa);
   return {
     id, projeto_id, nome: limparNome(nome) || 'Contratação sem nome',
-    orgao: orgao && SIGLA.test(orgao.trim().toUpperCase()) ? orgao.trim() : null, etapa, classe,
+    orgao: orgao && siglasValidas(orgao.trim().toUpperCase()) ? orgao.trim() : null, etapa, classe,
     grupo: grupo ? limparNome(grupo) || null : null,
     valor_estimado, valor_proposta, valor_contratado, valor_pago, pctPago,
     empresa: empresaMascarada !== empresa ? 'Fornecedor individual' : empresa ? limparNome(empresa) || null : null,
@@ -76,7 +85,7 @@ export function intencaoLicitacao(texto: string) {
   if (detalhe) return { tipo: 'detalhe', nome: chaveNome(detalhe[1]) } as const;
   if (/\b(?:relatorio (?:das |de )?licitacoes|licitacoes complet[oa]s?)\b/.test(t)) return { tipo: 'completo' } as const;
   if (/\b(?:quanto (?:ja )?foi pago|pagamentos?)\b/.test(t)) return { tipo: 'pago' } as const;
-  if (/\b(?:publica(?:r|cao|coes|d[ao]s?)?|editais deste mes)\b|^(?:esta semana|este mes)[?! .]*$/.test(t)) {
+  if (/\b(?:publica(?:r|cao|coes|d[ao]s?)|que publica|publica (?:esta|nesta|este|neste)|editais deste mes)\b|^(?:esta semana|este mes)[?! .]*$/.test(t)) {
     const periodo = /\b(?:esta|nesta) semana\b/.test(t) ? 'semana' : /\b(?:este|neste|deste) mes\b/.test(t) ? 'mes' : 'padrao';
     return { tipo: 'publicacoes', periodo } as const;
   }
@@ -147,7 +156,8 @@ const curto = (nome: string): string => nome.length > 180 ? `${nome.slice(0, 179
 const lista = <T>(itens: T[], linha: (item: T) => string): string[] => [
   ...itens.slice(0, MAX_ITENS).map(linha), ...mais(itens.length - MAX_ITENS),
 ];
-const valor = (centavos: number | null): string => centavos === null ? SEM_DADO : reaisPainel(centavos);
+const valor = (centavos: number | null, doGrupo = false): string =>
+  centavos === null ? SEM_DADO : reaisPainel(centavos) + (doGrupo ? ' (valor do grupo)' : '');
 const exibicaoValor = (centavos: number | null, verValores: boolean): string => verValores ? ` · ${valor(centavos)}` : '';
 const enumerar = new Intl.ListFormat('pt-BR');
 
@@ -173,7 +183,7 @@ function pagamentos(entradas: EntradaWhats[]): string[] {
   const total = pagas.length ? pagas.reduce((s, c) => s + (c.valor_pago ?? 0), 0) : null;
   return [
     `💰 *Pago: ${valor(total)}* (informado em ${pagas.length} de ${finalizadas.length} finalizadas)`,
-    ...lista(finalizadas, (c) => `• ${curto(c.nome)}: ${valor(c.valor_pago)}${c.pctPago === null ? '' : ` (${c.pctPago.toLocaleString('pt-BR')}%)`}`),
+    ...lista(finalizadas, (c) => `• ${curto(c.nome)}: ${valor(c.valor_pago, c.valorDoGrupo)}${c.pctPago === null ? '' : ` (${c.pctPago.toLocaleString('pt-BR')}%)`}`),
   ];
 }
 
@@ -251,7 +261,7 @@ function detalhe(c: EntradaWhats, verValores: boolean): string[] {
     `*${curto(c.nome)}*${c.orgao ? ` (${c.orgao})` : ''}`,
     `${c.paralisada ? '🔴' : r.emoji} ${situacao}${previsao}`,
     ...(c.data_publicacao_prevista ? [`📰 Publicação prevista em ${dataBr(c.data_publicacao_prevista)}`] : []),
-    ...(verValores ? [`💰 ${rotulo}: ${valor(estimativa)}${econ === null ? '' : ` · economia${c.etapa === 'julgamento' ? ' prevista' : ''}: ${valor(econ)}`}`] : []),
+    ...(verValores ? [`💰 ${rotulo}: ${valor(estimativa, c.valorDoGrupo)}${econ === null ? '' : ` · economia${c.etapa === 'julgamento' ? ' prevista' : ''}: ${valor(econ, c.valorDoGrupo)}`}`] : []),
     ...(c.pctPago !== null ? [`Pago: ${c.pctPago.toLocaleString('pt-BR')}%`] : []),
     ...(c.empresa ? [`👷 ${curto(c.empresa)}${c.colocacao ? ` (${c.colocacao}ª colocada)` : ''}`] : []),
     ...(c.aguardando !== 'nao' ? [`⚪ Aguardando: ${c.aguardaGarantia ? 'garantia' : c.quem ?? 'outra área'}`] : []),
@@ -270,7 +280,7 @@ export function responder(
   const { verValores } = contato.permissao;
   const anterior = () => {
     const resposta = responderPergunta(original, contato, base, captacao, hoje);
-    return [verValores ? resposta : resposta.replace(/R\$/g, '')];
+    return [verValores ? resposta : removerValores(resposta)];
   };
   if (!t || /^(ajuda|menu|oi|ola|bom dia|boa tarde|boa noite)\b/.test(t)
     || porCodigoOuSei(original, projetos) !== null || porNomeCompleto(original, projetos).length === 1
@@ -320,5 +330,5 @@ export function responder(
   const limite = LIMITE_MENSAGEM - rodape.length - 2;
   const mensagens = intencao.tipo === 'completo' ? dividirMensagens(mensagem, limite) : [caber(mensagem, limite)];
   mensagens[mensagens.length - 1] += `\n\n${rodape}`;
-  return mensagens.map((m) => verValores ? m : m.replace(/R\$/g, ''));
+  return mensagens.map((m) => verValores ? m : removerValores(m));
 }

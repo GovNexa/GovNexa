@@ -117,6 +117,7 @@ interface ResumoValor { qtd: number; valor: number | null; semValor: number }
 type ItemLinha = EntradaSituacao & { selo: SeloSituacao | null; previsao: string };
 export interface LinhaSituacao extends ResumoValor {
   nome: string; grupo: string | null; cobertura: string | null;
+  valor_pago: number | null;
   itens: ItemLinha[]; filhas: LinhaSituacao[];
 }
 
@@ -239,6 +240,7 @@ function linhasClasse(itens: EntradaSituacao[], verValores: boolean, marcosPorId
     return {
       ...resumo, nome, grupo: lotes[0].grupo, cobertura: null, filhas: [],
       valor: valorNoGrupo || resumo.semValor === resumo.qtd ? null : resumo.valor,
+      valor_pago: null,
       itens: lotes.map((c) => itemLinha(c, !verValores || valorNoGrupo, marcosPorId.get(c.id) ?? [])),
     };
   }
@@ -247,6 +249,7 @@ function linhasClasse(itens: EntradaSituacao[], verValores: boolean, marcosPorId
     if (lotes.length === 1) return linha(lotes, primeiro.nome + (primeiro.mesmoObjeto ? ' (mesmo objeto)' : ''));
 
     const m3 = lotes.some((c) => c.valorDoGrupo);
+    const pagamentos = m3 && verValores ? lotes.map((c) => c.valor_pago).filter((v) => v !== null) : [];
     const resumo = resumir(lotes, verValores);
     const comValor = resumo.qtd - resumo.semValor;
     const filhas = [...agrupar(lotes, (c) => JSON.stringify([
@@ -258,6 +261,7 @@ function linhasClasse(itens: EntradaSituacao[], verValores: boolean, marcosPorId
     return {
       ...resumo, nome: primeiro.grupo!, grupo: primeiro.grupo, itens: [], filhas,
       valor: comValor ? resumo.valor : null,
+      valor_pago: pagamentos.length ? pagamentos.reduce((soma, v) => soma + v, 0) : null,
       cobertura: !m3 && comValor > 0 && resumo.semValor > 0 ? comValor + ' de ' + resumo.qtd + ' lotes com valor' : null,
     };
   });
@@ -328,9 +332,9 @@ export function montarSituacao(
       ...resumir(itens, o.verValores), pctBarra, linhas: linhasClasse(itens, o.verValores, marcosPorId),
     };
   });
-  const { qtd, valor } = resumir(e, o.verValores);
+  const { qtd, valor, semValor } = resumir(e, o.verValores);
   return {
-    total: { qtd, valor }, classes,
+    total: { qtd, valor: qtd > 0 && semValor === qtd ? null : valor }, classes,
     economiaFinalizadas: resumoEconomia(porClasse.get('concluida') ?? [], o.verValores),
     economiaPrevista: resumoEconomia(porClasse.get('julgamento') ?? [], o.verValores),
     publicacoes: resumoPublicacoes(e, o.hoje, o.verValores),

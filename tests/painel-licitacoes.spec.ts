@@ -15,7 +15,9 @@ async function criar(request: APIRequestContext, baseURL: string, campos: Record
   return (await resposta.json()).id as string;
 }
 
-test('12. abre pela Gestão, soma os sete cartões e volta com os filtros', async ({ page }) => {
+test('12. abre pela Gestão, soma os sete cartões e volta com os filtros', async ({ page, request, baseURL }) => {
+  const finalizada = 'Contrato de obra fictícia Exemplo';
+  await criar(request, baseURL!, { nome: finalizada, etapa: 'concluida', marco: 'contrato_assinado' });
   const filtrada = `${GESTAO}?orgao=SME&etapa=julgamento`;
   await page.goto(filtrada);
   await page.getByRole('link', { name: 'Painel da situação', exact: true }).click();
@@ -29,7 +31,12 @@ test('12. abre pela Gestão, soma os sete cartões e volta com os filtros', asyn
   expect(soma).toBeGreaterThan(0);
   await expect(page.locator('[data-sl-total] span').last()).toHaveText(`${soma} contratações`);
 
-  const ficha = page.locator('[data-sl-secao="concluida"] td a').first();
+  const linhaFinalizada = page.locator('[data-sl-secao="concluida"] tbody tr').filter({
+    has: page.getByRole('link', { name: finalizada, exact: true }),
+  });
+  await expect(linhaFinalizada.locator('[data-rotulo="Marco"]').getByText('Contrato assinado', { exact: true })).toBeVisible();
+  await expect(page.locator('[data-sl]')).not.toContainText('contrato_assinado');
+  const ficha = linhaFinalizada.getByRole('link', { name: finalizada, exact: true });
   const nome = await ficha.textContent();
   await ficha.click();
   await expect(page.locator('h1')).toHaveText(nome!);
