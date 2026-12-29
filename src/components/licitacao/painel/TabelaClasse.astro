@@ -1,0 +1,95 @@
+---
+import { dataBr } from '../../../lib/datas.ts';
+import { hrefContratacao } from '../../../lib/contratacoes/navegacao.ts';
+import { CORES_PILULAS, reaisPainel, type ClasseSituacao, type LinhaSituacao } from '../../../lib/contratacoes/situacao.ts';
+import Selo from './Selo.astro';
+import TextoDestaque from './TextoDestaque.astro';
+
+interface Props { classe: ClasseSituacao; aqui: string | null }
+const { classe, aqui } = Astro.props;
+const tipo = classe.classe;
+const finalizadas = tipo === 'concluida';
+const resultado = finalizadas || tipo === 'julgamento' || tipo === 'fracassada';
+const titulo = finalizadas ? 'Contratações finalizadas' : tipo === 'julgamento' ? 'Em julgamento / fase externa' : classe.rotulo;
+const lotesAgrupados = classe.linhas.reduce((qtd, linha) => qtd + (linha.filhas.length ? linha.qtd : 0), 0);
+const subtitulo = [
+  lotesAgrupados > 0 ? `inclui ${lotesAgrupados} lotes agrupados` : null,
+  classe.semValor > 0 ? `${classe.semValor} sem valor` : null,
+].filter(Boolean).join(' · ');
+const [cor, fundo] = CORES_PILULAS[tipo];
+const nomeColuna = finalizadas || tipo === 'julgamento' ? 'Obra' : 'Contratação';
+const colunas = resultado
+  ? [nomeColuna, finalizadas ? 'Marco' : 'Abertura', 'Valor', ...(finalizadas ? ['Pago'] : []), 'Empresa', 'Situação']
+  : [nomeColuna, 'Estimado', 'Onde está', 'Previsão'];
+const data = (v: string | null) => v ? dataBr(v) : null;
+const combinar = (valores: (string | null)[]) => [...new Set(valores.filter(Boolean))].join(' · ') || '—';
+const valorEstimado = (linha: LinhaSituacao) => {
+  if (linha.filhas.length) return linha.valor;
+  const valores = linha.itens.flatMap((item) => item.valor_estimado === null ? [] : [item.valor_estimado]);
+  return valores.length ? valores.reduce((soma, valor) => soma + valor, 0) : null;
+};
+const linhas = classe.linhas.flatMap((linha) => [
+  { linha, filha: false }, ...linha.filhas.map((filha) => ({ linha: filha, filha: true })),
+]);
+---
+<section class="sl-secao" data-sl-secao={tipo} aria-labelledby={`sl-titulo-${tipo}`}>
+  <div class="sl-cabecalho">
+    <h2 id={`sl-titulo-${tipo}`}><span class="sl-pilula" style={{ color: cor, backgroundColor: fundo }}>{classe.qtd}</span>{titulo}</h2>
+    {subtitulo && <small>{subtitulo}</small>}
+  </div>
+  <table class:list={['sl-tabela', { 'sl-tabela-finalizadas': finalizadas }]} aria-label={titulo}>
+    <thead><tr>{colunas.map((coluna) => <th scope="col">{coluna}</th>)}</tr></thead>
+    <tbody>
+      {linhas.map(({ linha, filha }) => {
+        const { itens } = linha;
+        const grupo = linha.filhas.length > 0;
+        const primeiro = itens[0];
+        const alerta = tipo === 'fracassada' || itens.some((item) => item.paralisada);
+        const valor = resultado ? linha.valor : valorEstimado(linha);
+        return <tr class:list={[{ 'sl-grupo': grupo, 'sl-filha': filha }]}>
+          <td data-rotulo={nomeColuna}>
+            {grupo ? <>
+              <strong>{linha.nome}</strong>
+              <small class="sl-detalhe">{linha.qtd} lotes{linha.cobertura && ` · ${linha.cobertura}`}</small>
+            </> : <>
+              {itens.length === 1
+                ? <a class:list={{ 'sl-alerta': alerta }} href={hrefContratacao(primeiro.id, aqui)}>{linha.nome}</a>
+                : <>
+                  <strong class:list={{ 'sl-alerta': alerta }}>{linha.nome}</strong>
+                  <small class="sl-detalhe">{itens.map((item, i) => <>{i > 0 && ' · '}<a href={hrefContratacao(item.id, aqui)}>{item.nome}</a>{item.mesmoObjeto && ' (mesmo objeto)'}</>)}</small>
+                </>}
+              <small class="sl-detalhe">{[...new Set(itens.map((item) => item.orgao).filter(Boolean))].join(' · ')}</small>
+              {[...new Set(itens.flatMap((item) => item.detalhes))].map((detalhe) => <small class="sl-detalhe">• <TextoDestaque texto={detalhe} /></small>)}
+            </>}
+          </td>
+          {resultado ? <>
+            <td data-rotulo={finalizadas ? 'Marco' : 'Abertura'}>
+              {combinar(itens.map((item) => finalizadas
+                ? [item.marco, data(item.data_marco)].filter(Boolean).join(' · ')
+                : data(item.data_abertura)))}
+            </td>
+            <td data-rotulo="Valor">{reaisPainel(valor)}</td>
+            {finalizadas && <td data-rotulo="Pago">
+              {itens.some((item) => item.valor_pago !== null) ? itens.filter((item) => item.valor_pago !== null).map((item) =>
+                <span class="sl-pago">{reaisPainel(item.valor_pago)}{item.pctPago !== null && <small class="sl-detalhe">{String(item.pctPago).replace('.', ',')}% pago</small>}</span>
+              ) : '—'}
+            </td>}
+            <td data-rotulo="Empresa">{combinar(itens.map((item) => item.empresa || item.colocacao
+              ? [item.empresa, item.colocacao && `(${item.colocacao}ª colocada)`].filter(Boolean).join(' ') : null))}</td>
+            <td data-rotulo="Situação">
+              <Selo selo={primeiro?.selo ?? null} />
+              {primeiro?.situacao ? <TextoDestaque texto={primeiro.situacao} /> : !primeiro?.selo && '—'}
+            </td>
+          </> : <>
+            <td data-rotulo="Estimado">{reaisPainel(valor)}</td>
+            <td data-rotulo="Onde está">
+              <Selo selo={primeiro?.selo ?? null} />
+              {primeiro?.situacao ? <TextoDestaque texto={primeiro.situacao} /> : !primeiro?.selo && '—'}
+            </td>
+            <td data-rotulo="Previsão">{combinar(itens.map((item) => item.previsao === '—' ? null : item.previsao))}</td>
+          </>}
+        </tr>;
+      })}
+    </tbody>
+  </table>
+</section>

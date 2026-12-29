@@ -1,0 +1,45 @@
+---
+import { dataBr } from '../../../lib/datas.ts';
+import { hrefContratacao } from '../../../lib/contratacoes/navegacao.ts';
+import { reaisPainel, type Situacao } from '../../../lib/contratacoes/situacao.ts';
+
+interface Props { situacao: Situacao; aqui: string | null }
+const { situacao, aqui } = Astro.props;
+const { classes, publicacoes } = situacao;
+const economias = [
+  { titulo: 'Economia nas finalizadas', dados: situacao.economiaFinalizadas },
+  { titulo: 'Economia prevista em julgamento', dados: situacao.economiaPrevista },
+];
+---
+<section class="sl-numeros" aria-label="Resumo por situação">
+  <div class="sl-barra" aria-hidden="true">
+    {classes.filter((classe) => classe.qtd > 0).map((classe) =>
+      <span data-sl-classe={classe.classe} style={{ flexGrow: classe.qtd }}></span>
+    )}
+  </div>
+  <ul class="sl-cartoes">
+    {classes.map((classe) => <li class="sl-cartao" data-sl-classe={classe.classe} data-sl-cartao data-qtd={classe.qtd}>
+      <span class="sl-cartao-rotulo"><span class="sl-bolinha" aria-hidden="true"></span>{classe.rotulo}</span>
+      <strong class="sl-cartao-numero">{String(classe.qtd).padStart(2, '0')}</strong>
+      <span>{reaisPainel(classe.qtd === classe.semValor ? null : classe.valor)}</span>
+      {classe.semValor > 0 && <small>{classe.semValor} sem valor</small>}
+    </li>)}
+  </ul>
+</section>
+<section class="sl-resumos" aria-label="Economia e publicações previstas">
+  {economias.map(({ titulo, dados }) => <article class="sl-resumo">
+    <h2>{titulo}</h2>
+    <strong>{dados.valor === null ? 'não informado' : reaisPainel(dados.valor)}</strong>
+    {dados.maiores.length > 0 && <ul>
+      {dados.maiores.map((item) => <li><a href={hrefContratacao(item.id, aqui)}>{item.nome}</a> · {reaisPainel(item.valor)}</li>)}
+    </ul>}
+  </article>)}
+  <article class="sl-resumo">
+    <h2>Publicações até {dataBr(publicacoes.ate)}</h2>
+    <strong>{publicacoes.qtd} {publicacoes.qtd === 1 ? 'publicação' : 'publicações'}</strong>
+    <p>{reaisPainel(publicacoes.qtd === publicacoes.semValor ? null : publicacoes.valor)}
+      {publicacoes.semValor > 0 && <> · {publicacoes.semValor} sem valor</>}
+    </p>
+    {publicacoes.vencidas > 0 && <p class="sl-alerta">{publicacoes.vencidas} com previsão vencida</p>}
+  </article>
+</section>

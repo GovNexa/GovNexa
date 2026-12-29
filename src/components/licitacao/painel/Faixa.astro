@@ -1,0 +1,22 @@
+---
+import { reaisPainel, type Situacao } from '../../../lib/contratacoes/situacao.ts';
+
+interface Props {
+  municipio: string;
+  total?: Situacao['total'];
+  atualizadoEm?: string;
+}
+const { municipio, total, atualizadoEm } = Astro.props;
+---
+<div class="sl-faixa">
+  <div>
+    <p class="sl-municipio">{municipio}</p>
+    <h1>Situação das Licitações</h1>
+    {atualizadoEm && <p class="sl-atualizado">{atualizadoEm === 'sem atualização registrada' ? atualizadoEm : `Atualizado em ${atualizadoEm}`}</p>}
+  </div>
+  {total && <div class="sl-total" data-sl-total={total.qtd}>
+    <span>Valor total</span>
+    <strong>{reaisPainel(total.valor)}</strong>
+    <span>{total.qtd} {total.qtd === 1 ? 'contratação' : 'contratações'}</span>
+  </div>}
+</div>

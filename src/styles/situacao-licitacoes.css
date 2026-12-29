@@ -1,0 +1,226 @@
+@page situacao-licitacoes {
+  size: A4 portrait;
+  margin: 14mm;
+}
+
+.sl {
+  --sl-faixa: #1f4e4a;
+  --sl-texto: #23302e;
+  --sl-secundario: #6b7672;
+  --sl-superficie: #fff;
+  --sl-creme: #fbf7f1;
+  --sl-filha: #fcfaf6;
+  --sl-linha: #e7e0d5;
+  --sl-titulo: #1f4e4a;
+  --sl-alerta: #b3261e;
+  --sl-pago: #2f7a4a;
+  color: var(--sl-texto);
+  font: 400 .875rem/1.5 Poppins, sans-serif;
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: anywhere;
+}
+
+@media screen {
+  [data-theme="dark"] .sl {
+    --sl-texto: var(--text);
+    --sl-secundario: var(--muted);
+    --sl-superficie: var(--surface);
+    --sl-creme: var(--surface);
+    --sl-filha: var(--bg);
+    --sl-linha: var(--line);
+    --sl-titulo: var(--accent);
+    --sl-alerta: #ffaaa4;
+    --sl-pago: #a2d9b2;
+  }
+}
+
+.sl :is(h1, h2, h3) {
+  color: var(--sl-titulo);
+  font-family: Lora, Georgia, serif;
+  font-weight: 700;
+  letter-spacing: normal;
+  margin: 0;
+}
+
+.sl :is(p, ul) { margin: 0; }
+.sl small, .sl-detalhe { color: var(--sl-secundario); }
+.sl h2 { font-size: clamp(1.15rem, 2vw, 1.45rem); }
+.sl h3 { font-size: 1rem; }
+
+.sl-acoes { display: flex; justify-content: flex-end; margin-bottom: 1rem; }
+
+.sl-faixa {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, auto);
+  align-items: center;
+  gap: 1.5rem;
+  padding: clamp(1.25rem, 3vw, 2.25rem);
+  background: var(--sl-faixa);
+  color: white;
+  border-radius: 12px;
+}
+
+.sl .sl-faixa h1 { color: inherit; font-size: clamp(1.8rem, 4vw, 2.75rem); margin: .35rem 0; }
+.sl-municipio { font-size: .8rem; text-transform: uppercase; letter-spacing: .09em; font-weight: 700; }
+.sl-atualizado { font-size: .8rem; }
+.sl-total { display: grid; gap: .15rem; border-inline-start: 1px solid #ffffff55; padding-inline-start: 1.5rem; }
+.sl-total strong { font-size: clamp(1.45rem, 3vw, 2.1rem); line-height: 1.2; }
+.sl-aviso { padding: 1rem 0; }
+
+.sl [data-sl-classe="concluida"] { --sl-classe: #3f8f5a; }
+.sl [data-sl-classe="julgamento"] { --sl-classe: #2f6f9f; }
+.sl [data-sl-classe="publicada"] { --sl-classe: #d99a2b; }
+.sl [data-sl-classe="ajustes"] { --sl-classe: #c8623a; }
+.sl [data-sl-classe="preparacao"] { --sl-classe: #7d68a8; }
+.sl [data-sl-classe="finalizacao"] { --sl-classe: #9a9186; }
+.sl [data-sl-classe="fracassada"] { --sl-classe: #b3261e; }
+
+.sl .sl-numeros,
+.sl .sl-resumos,
+.sl .sl-marcos,
+.sl .sl-espera,
+.sl .sl-secao { margin: 0; padding: 0; }
+
+.sl-barra { display: flex; height: .65rem; margin: 1rem 0; border-radius: 99px; overflow: hidden; }
+.sl-barra span { flex-basis: 0; min-width: 6px; background: var(--sl-classe); }
+.sl-cartoes,
+.sl-resumos,
+.sl-publicadas { display: grid; gap: .75rem; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.sl-cartoes { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.sl-cartoes, .sl-publicadas, .sl-lista-limpa { list-style: none; padding: 0; }
+
+.sl-cartao, .sl-resumo, .sl-publicada, .sl-espera, .sl-metodo {
+  background: var(--sl-superficie);
+  border: 1px solid var(--sl-linha);
+  border-radius: 8px;
+  padding: .8rem;
+}
+
+.sl-cartao { display: grid; align-content: start; gap: .15rem; }
+.sl-cartao-rotulo { display: flex; gap: .45rem; align-items: baseline; font-weight: 600; }
+.sl-bolinha { background: var(--sl-classe); width: .6rem; height: .6rem; border-radius: 50%; flex: none; }
+.sl-cartao-numero { font-size: 1.45rem; line-height: 1.2; }
+.sl .sl-resumos { margin-top: 1rem; }
+.sl-resumo { background: var(--sl-creme); }
+.sl .sl-resumo h2 { font-size: 1.025rem; margin-bottom: .35rem; }
+.sl-resumo strong { font-size: 1rem; }
+.sl-resumo ul { padding-inline-start: 1rem; font-size: .79rem; }
+
+.sl-acompanhamento {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+  gap: 1rem;
+  align-items: start;
+  margin-top: 1.35rem;
+}
+
+.sl-esperas { display: grid; gap: .75rem; }
+.sl .sl-espera { padding: .8rem; }
+.sl :is(.sl-marcos, .sl-espera) h2 { margin-bottom: .5rem; }
+.sl .sl-espera h2 { font-size: 1.1rem; }
+.sl-espera li + li, .sl-tabela-marcos li + li { margin-top: .3rem; }
+.sl-tabela-marcos th:first-child { width: 26%; }
+.sl-tabela-marcos .sl-selo { display: table; margin-top: .2rem; }
+
+.sl .sl-secao { margin-top: 1.7rem; }
+.sl-cabecalho { display: flex; gap: .3rem .85rem; align-items: baseline; flex-wrap: wrap; margin-bottom: .6rem; }
+.sl-cabecalho h2 { display: flex; align-items: center; gap: .6rem; }
+.sl-pilula {
+  font: 700 .825rem/1.4 Poppins, sans-serif;
+  font-variant-numeric: tabular-nums;
+  border-radius: 99px;
+  min-width: 2.15em;
+  text-align: center;
+  padding: .23em .62em;
+  flex: none;
+}
+
+.sl-tabela {
+  table-layout: fixed;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  background: var(--sl-superficie);
+  font-size: .8rem;
+}
+
+.sl-tabela :is(th, td) { padding: .5rem .55rem; border-bottom: 1px solid var(--sl-linha); vertical-align: top; }
+.sl-tabela th, .sl-grupo { background: var(--sl-creme); }
+.sl-tabela:not(.sl-tabela-marcos) th:first-child { width: 29%; }
+.sl-tabela-finalizadas th:nth-child(3), .sl-tabela-finalizadas th:nth-child(4) { width: 12%; }
+.sl-filha { background: var(--sl-filha); }
+.sl-filha td:first-child { padding-inline-start: 1.2rem; }
+.sl-detalhe, .sl-pago { display: block; }
+.sl-alerta { color: var(--sl-alerta); font-weight: 700; }
+.sl-pago { color: var(--sl-pago); font-weight: 600; }
+
+.sl-publicada { border-top: 3px solid #d99a2b; }
+.sl-publicada h3 { margin-bottom: .35rem; }
+.sl-publicada-filha { margin-top: .55rem; padding: .55rem; background: var(--sl-filha); }
+
+.sl-selo {
+  display: inline-block;
+  max-width: 100%;
+  border-radius: 99px;
+  padding: .15em .58em;
+  margin-inline-end: .3em;
+  font-size: .78em;
+  font-weight: 700;
+  color: var(--sl-selo-texto);
+  background: var(--sl-selo-fundo);
+}
+.sl-selo[data-sl-cor="verde"] { --sl-selo-fundo: #dff0e3; --sl-selo-texto: #2e6b43; }
+.sl-selo[data-sl-cor="âmbar"] { --sl-selo-fundo: #fbeccb; --sl-selo-texto: #875a00; }
+.sl-selo[data-sl-cor="verde-água"] { --sl-selo-fundo: #dcebe8; --sl-selo-texto: #1f4e4a; }
+.sl-selo[data-sl-cor="lilás"] { --sl-selo-fundo: #efe6f7; --sl-selo-texto: #5d4a86; }
+.sl-selo[data-sl-cor="laranja"] { --sl-selo-fundo: #f6e1d6; --sl-selo-texto: #9a4424; }
+
+@media screen {
+  [data-theme="dark"] .sl-selo[data-sl-cor="verde"] { --sl-selo-fundo: #254f38; --sl-selo-texto: #dff0e3; }
+  [data-theme="dark"] .sl-selo[data-sl-cor="âmbar"] { --sl-selo-fundo: #584018; --sl-selo-texto: #fbeccb; }
+  [data-theme="dark"] .sl-selo[data-sl-cor="verde-água"] { --sl-selo-fundo: #1f4e4a; --sl-selo-texto: #dcebe8; }
+  [data-theme="dark"] .sl-selo[data-sl-cor="lilás"] { --sl-selo-fundo: #4a386d; --sl-selo-texto: #efe6f7; }
+  [data-theme="dark"] .sl-selo[data-sl-cor="laranja"] { --sl-selo-fundo: #633820; --sl-selo-texto: #f6e1d6; }
+}
+
+.sl-metodo { margin-top: 1.5rem; }
+.sl-metodo summary { font-weight: 600; }
+.sl .sl-rodape { max-width: none; margin-top: 1.25rem; padding-top: .65rem; border-top: 1px solid var(--sl-linha); color: var(--sl-secundario); font-size: .75rem; }
+
+@media screen and (max-width: 760px) {
+  .sl-faixa, .sl-acompanhamento { grid-template-columns: minmax(0, 1fr); }
+  .sl-total { border-inline-start: 0; padding-inline-start: 0; padding-top: .75rem; border-top: 1px solid #ffffff55; }
+  .sl-cartoes, .sl-resumos, .sl-publicadas { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .sl-tabela :is(thead, tbody, tr, td) { display: block; }
+  .sl-tabela thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .sl-tabela tr { border: 1px solid var(--sl-linha); border-radius: 8px; margin-bottom: .45rem; }
+  .sl-tabela td { border: 0; }
+  .sl-tabela td + td { border-top: 1px solid var(--sl-linha); }
+  .sl-tabela td::before { content: attr(data-rotulo); display: block; color: var(--sl-secundario); font-weight: 600; }
+  .sl-filha { margin-inline-start: .65rem; }
+  .sl-filha td:first-child { padding-inline-start: .55rem; }
+}
+
+@media print {
+  html:has([data-sl]) { page: situacao-licitacoes; color-scheme: light; }
+  html:has([data-sl]) :is(body, .platform, .workspace) {
+    display: block;
+    background: white;
+    color: #23302e;
+    margin: 0;
+    padding: 0;
+  }
+  html:has([data-sl]) :is(.appbar, .sidebar, .app-footer, .skip, .workspace > :not([data-sl])) { display: none !important; }
+  .sl {
+    print-color-adjust: exact;
+    -webkit-print-color-adjust: exact;
+    font-size: 9pt;
+  }
+  .sl :is(button, details, .sl-acoes) { display: none !important; }
+  .sl [data-sl-secao="concluida"],
+  .sl [data-sl-secao="julgamento"],
+  .sl [data-sl-secao="preparacao"] { break-before: page; }
+  .sl-tabela thead { display: table-header-group; break-inside: avoid; }
+  .sl :is(tr, .sl-cartao, .sl-resumo, .sl-publicada, .sl-espera, .sl-faixa) { break-inside: avoid; }
+  .sl :is(.sl-cabecalho, h2, .sl-tabela .sl-grupo) { break-after: avoid; }
+  .sl a { text-decoration: none; }
+}

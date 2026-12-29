@@ -1,0 +1,39 @@
+---
+import { dataBr } from '../../../lib/datas.ts';
+import { hrefContratacao } from '../../../lib/contratacoes/navegacao.ts';
+import { CORES_PILULAS, reaisPainel, type ClasseSituacao, type LinhaSituacao } from '../../../lib/contratacoes/situacao.ts';
+import Selo from './Selo.astro';
+import TextoDestaque from './TextoDestaque.astro';
+
+interface Props { classe: ClasseSituacao; aqui: string | null }
+const { classe, aqui } = Astro.props;
+const [cor, fundo] = CORES_PILULAS.publicada;
+const cartoes = (linha: LinhaSituacao) => linha.filhas.length ? linha.filhas : [linha];
+---
+<section class="sl-secao" data-sl-secao="publicada" aria-labelledby="sl-titulo-publicada">
+  <div class="sl-cabecalho">
+    <h2 id="sl-titulo-publicada"><span class="sl-pilula" style={{ color: cor, backgroundColor: fundo }}>{classe.qtd}</span>{classe.rotulo}</h2>
+    {classe.semValor > 0 && <small>{classe.semValor} sem valor</small>}
+  </div>
+  <ul class="sl-publicadas">
+    {classe.linhas.map((linha) => <li class="sl-publicada">
+      {linha.filhas.length > 0 && <div class="sl-publicada-grupo">
+        <h3>{linha.nome}</h3>
+        <p>{linha.qtd} lotes · {reaisPainel(linha.valor)}{linha.cobertura && ` · ${linha.cobertura}`}</p>
+      </div>}
+      {cartoes(linha).map((lote) => <div class:list={{ 'sl-publicada-filha': linha.filhas.length > 0 }}>
+        <h3>{lote.itens.length === 1
+          ? <a href={hrefContratacao(lote.itens[0].id, aqui)}>{lote.nome}</a>
+          : lote.nome}</h3>
+        {lote.itens.length > 1 && <small class="sl-detalhe">{lote.itens.map((item, i) => <>{i > 0 && ' · '}<a href={hrefContratacao(item.id, aqui)}>{item.nome}</a>{item.mesmoObjeto && ' (mesmo objeto)'}</>)}</small>}
+        <p>Estimado · <strong>{reaisPainel(lote.valor)}</strong></p>
+        {[...new Set(lote.itens.map((item) => item.data_abertura))].map((abertura) =>
+          <p>Abertura · {abertura ? <time datetime={abertura}>{dataBr(abertura)}</time> : '—'}</p>
+        )}
+        <Selo selo={lote.itens[0].selo} />
+        <TextoDestaque texto={lote.itens[0].situacao} />
+        {[...new Set(lote.itens.flatMap((item) => item.detalhes))].map((detalhe) => <small class="sl-detalhe">• <TextoDestaque texto={detalhe} /></small>)}
+      </div>)}
+    </li>)}
+  </ul>
+</section>

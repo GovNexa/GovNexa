@@ -1,0 +1,66 @@
+---
+import '@fontsource/lora/latin-700.css';
+import '../../../styles/situacao-licitacoes.css';
+import Platform from '../../../layouts/Platform.astro';
+import Voltar from '../../../components/navegacao/Voltar.astro';
+import Faixa from '../../../components/licitacao/painel/Faixa.astro';
+import Cartoes from '../../../components/licitacao/painel/Cartoes.astro';
+import Marcos from '../../../components/licitacao/painel/Marcos.astro';
+import TabelaClasse from '../../../components/licitacao/painel/TabelaClasse.astro';
+import Publicadas from '../../../components/licitacao/painel/Publicadas.astro';
+import { hojeBrasilia } from '../../../lib/contratacoes/regras.ts';
+import { montarSituacao, paraEntrada, paraMarco } from '../../../lib/contratacoes/situacao.ts';
+import { municipioAtivo } from '../../../lib/municipio-ativo.ts';
+import { aquiDe } from '../../../lib/navegacao/volta.ts';
+import { usuarioPode } from '../../../lib/usuarios/index.ts';
+
+export const prerender = false;
+
+if (!usuarioPode(Astro.locals.usuario, 'ver')) return new Response('Acesso negado.', { status: 403 });
+const repo = Astro.locals.repositorio.contratacoes;
+const aqui = aquiDe(Astro.url);
+const municipio = municipioAtivo().nomeExibicao;
+const gestao = { href: '/plataforma/gestao-licitacoes/', texto: 'Voltar para Gestão das licitações' };
+let situacao = null;
+if (repo) {
+  const [lista, marcos, atualizadoEm] = await Promise.all([
+    repo.listar(), repo.listarMarcosPendentes(1000), repo.ultimaAlteracao(),
+  ]);
+  situacao = montarSituacao(lista.map(paraEntrada), marcos.map(paraMarco), {
+    hoje: hojeBrasilia(), atualizadoEm, verValores: true,
+  });
+}
+---
+<Platform title="Situação das Licitações" slug="gestao-licitacoes">
+  <Voltar slot="contexto" padrao={gestao} />
+  <div class="sl" data-sl>
+    {situacao && <div class="sl-acoes">
+      <button type="button" data-sl-imprimir>Imprimir ou salvar em PDF</button>
+    </div>}
+    <Faixa {municipio} total={situacao?.total} atualizadoEm={situacao?.atualizadoEm} />
+    {!situacao && <p class="sl-aviso" role="status">A gestão das licitações precisa do banco da prefeitura. Neste ambiente ela não está disponível.</p>}
+    {situacao && <>
+      {situacao.total.qtd === 0 && <p class="sl-aviso">Nenhuma contratação cadastrada ainda.</p>}
+      <Cartoes {situacao} {aqui} />
+      <Marcos {situacao} {aqui} />
+      {situacao.classes.filter((classe) => classe.qtd > 0).map((classe) => classe.classe === 'publicada'
+        ? <Publicadas {classe} {aqui} />
+        : <TabelaClasse {classe} {aqui} />)}
+      <details class="sl-metodo">
+        <summary>Como este painel é montado</summary>
+        <ul>
+          <li>Uma contratação em julgamento cuja situação começa por “Fracassada” aparece em Fracassadas. Na Gestão, ela aparece em “Em julgamento”. Um lote marcado “Lote fracassado” continua em julgamento.</li>
+          <li>As linhas da observação que começam com “• ” aparecem como detalhes.</li>
+          <li>A marcação “Valor do grupo” indica que o valor registrado no primeiro lote é do processo inteiro. O valor aparece na linha do grupo.</li>
+          <li>A marcação “Mesmo objeto de: &lt;nome&gt;” identifica uma contratação repetida, que fica sem valor no painel.</li>
+        </ul>
+      </details>
+      <p class="sl-rodape">{municipio} · Situação das Licitações · {situacao.atualizadoEm === 'sem atualização registrada' ? situacao.atualizadoEm : `atualizado em ${situacao.atualizadoEm}`} · “Mi” = milhões · objetos repetidos contados uma vez</p>
+    </>}
+  </div>
+</Platform>
+<script>
+  document.addEventListener('click', (evento) => {
+    if (evento.target instanceof Element && evento.target.closest('[data-sl-imprimir]')) window.print();
+  });
+</script>
