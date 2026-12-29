@@ -71,6 +71,7 @@ const T = {
   inconsistencias: { rotulo: 'Inconsistências de dados', url: '/plataforma/gestao-inconsistencias/' },
   licitacoes: { rotulo: 'Gestão das licitações', url: '/plataforma/gestao-licitacoes/' },
   secretariasPncp: { rotulo: 'Secretarias compradoras (PNCP)', url: '/plataforma/gestao-licitacoes/secretarias/' },
+  painelLicitacoes: { rotulo: 'Painel da situação das licitações', url: '/plataforma/gestao-licitacoes/painel/' },
   convenios: { rotulo: 'Visão Convênios', url: '/plataforma/convenios/' },
 } satisfies Record<string, Tela>;
 
@@ -147,7 +148,7 @@ export const NOS: NoFluxo[] = [
   { id: 'publicacao', raia: 'contratacao', linha: 8, tipo: 'tarefa', titulo: '03 – Contratação: publicação',
     oQue: 'Aviso e edital publicados no PNCP, Diário Oficial e jornal; começa o prazo mínimo de publicidade.',
     valida: ['Prazo mínimo de publicidade (piso legal, art. 55) — não pode ser encurtado'], quem: 'SECAP (agente de contratação)',
-    situacao: 'disponivel', fase: 'E12 (manual) + E14a (dados do PNCP por botão; sugestões na E14b)', telas: [T.licitacoes, T.processos, T.prazos, T.licitacao] },
+    situacao: 'disponivel', fase: 'E12 (manual) + E14a (dados do PNCP por botão; sugestões na E14b)', telas: [T.licitacoes, T.painelLicitacoes, T.processos, T.prazos, T.licitacao] },
   { id: 'pncp', raia: 'integracoes', linha: 9, tipo: 'tarefa', titulo: 'PNCP',
     oQue: 'Liga cada contratação à compra no PNCP (número de controle ou link, com prévia e confirmação) e traz situação, itens, vencedores, valores homologados e a classificação quando o PNCP informar. Foco em obras e serviços de engenharia. Atualiza pelo botão "Atualizar agora" (por contratação ou por secretaria).',
     valida: ['CNPJ da secretaria compradora cadastrado e ativo', 'Compra existe no PNCP e é do mesmo órgão', 'Limites de consulta por pessoa e por prefeitura'], quem: 'Sistema',
@@ -163,7 +164,7 @@ export const NOS: NoFluxo[] = [
   { id: 'homologacao', raia: 'contratacao', linha: 11, tipo: 'tarefa', titulo: 'Recursos e homologação',
     oQue: 'Prazo recursal, decisão e homologação/adjudicação; economia = estimado − contratado.',
     valida: ['Prazos de recurso (3 + 3 dias úteis; decisão em até 10)', 'Valor homologado registrado'], quem: 'Autoridade competente; PGM',
-    situacao: 'disponivel', fase: 'E12 (manual) + E14a (dados do PNCP por botão; sugestões na E14b)', telas: [T.licitacoes, T.processos, T.prazos, T.licitacao] },
+    situacao: 'disponivel', fase: 'E12 (manual) + E14a (dados do PNCP por botão; sugestões na E14b)', telas: [T.licitacoes, T.painelLicitacoes, T.processos, T.prazos, T.licitacao] },
   // ——— Execução e entrega
   { id: 'mobilizacao', raia: 'execucao', linha: 12, tipo: 'tarefa', titulo: '04 – Mobilização',
     oQue: 'Garantia (seguro-garantia), assinatura e publicação do contrato, ordem de serviço e mobilização do canteiro.',
@@ -208,7 +209,7 @@ export const NOS: NoFluxo[] = [
   { id: 'whatsapp', raia: 'gestao', linha: 13, tipo: 'tarefa', titulo: 'Relatórios e perguntas pelo WhatsApp',
     oQue: 'Números autorizados recebem o relatório dos projetos prioritários (semanal ou diário) e perguntam sobre projetos, SEI, prazos e convênios; cada número vê só o que a sua permissão libera.',
     valida: ['Permissão por número: órgãos, prioridade, valores e captação', 'Filtro aplicado antes de montar a resposta (e antes da IA, na versão real)', 'Modelos de mensagem aprovados pela Meta; o número precisa aceitar receber'], quem: 'Prefeito; gabinete; secretários; equipe',
-    situacao: 'simulacao', fase: 'Fase 5 (envio real depende do banco e da conta do WhatsApp Business)', telas: [T.whatsapp] },
+    situacao: 'simulacao', fase: 'Fase 5 (envio real depende do banco e da conta do WhatsApp Business)', telas: [T.whatsapp, T.painelLicitacoes] },
   { id: 'log', raia: 'gestao', linha: 14, tipo: 'tarefa', titulo: 'Histórico de alterações',
     oQue: 'Toda alteração do ciclo de vida: o que foi feito, por quem, quando, de onde veio, antes e depois, motivo; com filtros e exportação.',
     valida: ['Registro imutável'], quem: 'Todos (consulta)',
