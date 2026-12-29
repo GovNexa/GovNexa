@@ -1,4 +1,5 @@
 import test from 'node:test';
+import { readFileSync } from 'node:fs';
 import assert from 'node:assert/strict';
 import type { Contratacao } from '../../src/lib/contratacoes/repositorio.ts';
 import { paraEntrada, paraMarco } from '../../src/lib/contratacoes/situacao.ts';
@@ -187,8 +188,22 @@ test('a projeção só divulga siglas de áreas reconhecidas em cada parte', () 
   assert.equal(recusadas.quem, 'outra área');
 });
 
+test('todo órgão da carteira de exemplo sobrevive à projeção e o contato restrito enxerga a sua contratação', () => {
+  const carteira = JSON.parse(readFileSync('data/exemplo/carteira/carteira.json', 'utf8'));
+  const lista = Array.isArray(carteira) ? carteira : (carteira.projetos ?? []);
+  const orgaos = [...new Set(lista.map((p: { orgao?: string }) => p.orgao).filter(Boolean))] as string[];
+  assert.ok(orgaos.length > 0);
+  for (const orgao of [...orgaos, 'SEMASDH']) {
+    const c = paraWhats(paraEntrada(contratacao('C-ORG', { orgao })));
+    assert.equal(c.orgao, orgao);
+  }
+  const l = { entradas: [paraWhats(paraEntrada(contratacao('C-SEM', { nome: 'Abrigo Exemplo', orgao: 'SEMASDH' })))], marcos: [], atualizadoEm: null };
+  const restrito = contato({ orgaos: ['SEMASDH'] });
+  assert.match(responder('licitação do Abrigo Exemplo', restrito, [], null, l, HOJE).join('\n'), /Abrigo Exemplo/);
+});
+
 test('nomes ocultam valores monetários na projeção e nas respostas sem valores', () => {
-  const sufixo = 'R$ 321,50 2 mil 3 milhão 4 milhões 5 bilhão 6 bilhões';
+  const sufixo = 'R$ 321,50 2 mil reais 3 milhão 4 milhões 5 bilhão 6 bilhões';
   const c = paraWhats(paraEntrada(contratacao('C-NOME', { nome: 'Lote 1 ' + sufixo })));
   assert.equal(c.nome, 'Lote 1');
   const oculto = contato({ verValores: false });

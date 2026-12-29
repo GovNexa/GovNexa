@@ -2,6 +2,7 @@ import secretarias from '../../../data/config/secretarias.json' with { type: 'js
 import { economia } from '../contratacoes/regras.ts';
 import { montarSituacao, reaisPainel, ROTULO_TIPO_MARCO } from '../contratacoes/situacao.ts';
 import type { Classe, EntradaSituacao, MarcoEntrada, Situacao } from '../contratacoes/situacao.ts';
+import { SUGESTAO_AREA_POR_ORGAO } from '../carteira/area.ts';
 import { dataBr } from '../datas.ts';
 import { mascararCpf } from '../pncp/regras.ts';
 import { caber, LIMITE_MENSAGEM, porCodigoOuSei, porNomeCompleto, responderPergunta } from './mensagens.ts';
@@ -20,11 +21,12 @@ export interface LicitacoesWhats {
 const SIGLAS = new Set([
   ...secretarias.secretarias.flatMap((s) => s.siglas_comuns.map((sigla) => sigla.toUpperCase())),
   'PGM', 'SECAP', 'SEMAD', 'SEINFRA', 'SEGENP', 'SET', 'SMS', 'AMMA', 'SEFAZ', 'CGM', 'CHE', 'ADV',
+  ...Object.keys(SUGESTAO_AREA_POR_ORGAO).map((sigla) => sigla.toUpperCase()),
 ]);
 const siglasValidas = (nome: string): boolean => nome.split('/').every((parte) => SIGLAS.has(parte));
 const removerValores = (texto: string): string => texto
-  .replace(/R\$[^\S\r\n]*[+-]?\d+(?:[.,]\d+)*(?:[^\S\r\n]*(?:milh(?:ão|ões|ao|oes)|bilh(?:ão|ões|ao|oes)|mil|mi|bi)\b)?/gi, '')
-  .replace(/(?<![\p{L}\p{N}])[+-]?\d+(?:[.,]\d+)*[^\S\r\n]+(?:milh(?:ão|ões|ao|oes)|bilh(?:ão|ões|ao|oes)|mil)\b/giu, '');
+  .replace(/R\$[^\S\r\n]*:?[^\S\r\n]*[+-]?\d+(?:[.,]\d+)*(?:[^\S\r\n]*(?:milh(?:ão|ões|ao|oes)|bilh(?:ão|ões|ao|oes)|mil|mi|bi)\b)?/gi, '')
+  .replace(/(?<![\p{L}\p{N}])[+-]?\d+(?:[.,]\d+)*[^\S\r\n]+(?:milh(?:ão|ões|ao|oes)|bilh(?:ão|ões|ao|oes)|mil[^\S\r\n]+reais)\b/giu, '');
 const limparNome = (nome: string): string => removerValores((mascararCpf(nome) ?? '')
   .replace(/(?<!\d)(?:\+?55[ .-]*)?(?:\(\d{2}\)|\d{2})[ .-]*\d{4,5}[ .-]*\d{4}(?!\d)/g, ''))
   .replace(/[*_~`]/g, '').replace(/\s+/g, ' ').trim();
@@ -85,8 +87,8 @@ export function intencaoLicitacao(texto: string) {
   if (detalhe) return { tipo: 'detalhe', nome: chaveNome(detalhe[1]) } as const;
   if (/\b(?:relatorio (?:das |de )?licitacoes|licitacoes complet[oa]s?)\b/.test(t)) return { tipo: 'completo' } as const;
   if (/\b(?:quanto (?:ja )?foi pago|pagamentos?)\b/.test(t)) return { tipo: 'pago' } as const;
-  if (/\b(?:publica(?:r|cao|coes|d[ao]s?)|que publica|publica (?:esta|nesta|este|neste)|editais deste mes)\b|^(?:esta semana|este mes)[?! .]*$/.test(t)) {
-    const periodo = /\b(?:esta|nesta) semana\b/.test(t) ? 'semana' : /\b(?:este|neste|deste) mes\b/.test(t) ? 'mes' : 'padrao';
+  if (/\b(?:publica(?:r|cao|coes|d[ao]s?)|que publica|publica (?:esta|nesta|essa|nessa|este|neste|hoje)|quando publica|editais deste mes)\b|^(?:esta semana|este mes)[?! .]*$/.test(t)) {
+    const periodo = /\b(?:esta|nesta|essa|nessa) semana\b/.test(t) ? 'semana' : /\b(?:este|neste|deste) mes\b/.test(t) ? 'mes' : 'padrao';
     return { tipo: 'publicacoes', periodo } as const;
   }
   if (/\b(?:aguardando|parad[oa]s?)\s+(?:(?:n[ao]|pelo?)\s+)?pgm\b|\boutras areas\b/.test(t)) return { tipo: 'espera' } as const;
