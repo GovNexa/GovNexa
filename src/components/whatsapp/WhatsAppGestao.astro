@@ -8,14 +8,36 @@ import { contatosExemplo } from '../../lib/whatsapp/exemplo.ts';
 import { hojeEmBrasilia } from '../../lib/datas.ts';
 import { DIAS_SEMANA, ROTULO_FREQUENCIA, ROTULO_MODELO, ROTULO_PERFIL } from '../../lib/whatsapp/permissoes.ts';
 import { MODELOS_META, preencherModelo } from '../../lib/whatsapp/modelos.ts';
+import { paraEntrada, paraMarco } from '../../lib/contratacoes/situacao.ts';
+import { paraWhats, type LicitacoesWhats } from '../../lib/whatsapp/licitacoes.ts';
 
 const carteira = carregarCarteira();
 const hoje = hojeEmBrasilia();
 const base = montarBase(carteira, hoje);
 const orgaos = [...new Set(base.map((p) => p.orgao).filter((o): o is string => !!o))].sort((a, b) => a.localeCompare(b, 'pt-BR'));
-const dados = { base, captacao: resumoCaptacao(), hoje, orgaos, exemplos: contatosExemplo(orgaos) };
+const repo = Astro.locals.repositorio.contratacoes;
+let licitacoes: LicitacoesWhats | null = null;
+if (repo) {
+  try {
+    const [contratacoes, marcos, atualizadoEm] = await Promise.all([
+      repo.listar(), repo.listarMarcosPendentes(1000), repo.ultimaAlteracao(),
+    ]);
+    licitacoes = {
+      entradas: contratacoes.map((c) => paraWhats(paraEntrada(c))),
+      marcos: marcos.map((m) => paraWhats(paraMarco(m))),
+      atualizadoEm,
+    };
+  } catch {
+    console.error('WhatsApp Gestão: falha ao carregar licitações para a prévia.');
+    licitacoes = null;
+  }
+}
+const dados = { base, captacao: resumoCaptacao(), hoje, orgaos, exemplos: contatosExemplo(orgaos), licitacoes };
 const json = JSON.stringify(dados).replace(/</g, '\\u003c');
-const sugestoes = ['Relatório', 'O que está atrasado?', 'Próximas entregas', 'Como estão os convênios?', 'ajuda'];
+const sugestoes = [
+  'Relatório', 'O que está atrasado?', 'Próximas entregas', 'Como estão os convênios?',
+  'Situação das licitações', 'Próximos marcos', 'Aguardando PGM', 'ajuda',
+];
 ---
 <div class="wa" data-whatsapp>
   <p class="wa-aviso" role="note"><strong>Modo simulação.</strong> Nada é enviado pelo WhatsApp. Os números cadastrados aqui ficam só nesta aba do navegador e somem ao fechá-la. O envio real entra com o banco de dados e a conta oficial do WhatsApp Business (Fase 5).</p>
@@ -116,7 +138,7 @@ const sugestoes = ['Relatório', 'O que está atrasado?', 'Próximas entregas', 
     <ul class="wa-lista">
       <li>Envio pela plataforma oficial do WhatsApp Business (Meta), com um número da prefeitura.</li>
       <li>Relatórios automáticos usam modelos de mensagem aprovados pela Meta; cada número precisa aceitar receber as mensagens.</li>
-      <li>Antes de responder, o sistema separa só os projetos que o número pode ver. A inteligência artificial que entende as perguntas recebe apenas esses dados, nunca a carteira inteira.</li>
+      <li>Antes de responder, o sistema separa os projetos e as contratações que o número pode ver. A inteligência artificial que entende as perguntas recebe apenas os dados filtrados.</li>
       <li>Toda mensagem enviada e recebida fica registrada no histórico, com data, hora e número.</li>
       <li>Nesta simulação o filtro de permissão roda no navegador. Na versão real ele roda no servidor: o número e a tela recebem só o que a permissão libera.</li>
       <li>Depende do banco de dados (para guardar números, permissões e o histórico) e do cadastro da conta na Meta.</li>
@@ -128,13 +150,14 @@ const sugestoes = ['Relatório', 'O que está atrasado?', 'Próximas entregas', 
 
 <script>
 import { descreverPermissao, descreverRelatorio, LIMITE_CONTATOS, mascararTelefone, normalizarTelefone, permissaoDoPerfil, ROTULO_PERFIL, validarContato } from '../../lib/whatsapp/permissoes.ts';
-import { montarRelatorio, responderPergunta } from '../../lib/whatsapp/mensagens.ts';
+import { montarRelatorio } from '../../lib/whatsapp/mensagens.ts';
+import { responder, type LicitacoesWhats } from '../../lib/whatsapp/licitacoes.ts';
 import { hojeEmBrasilia } from '../../lib/datas.ts';
 import { prazoWhats } from '../../lib/whatsapp/prazo.ts';
 import { guardarContatos, lerContatos } from '../../lib/whatsapp/simulacao.ts';
 import type { CaptacaoWhats, Contato, PerfilContato, ProjetoWhats } from '../../lib/whatsapp/tipos.ts';
 
-interface Dados { base: ProjetoWhats[]; captacao: CaptacaoWhats | null; hoje: string; orgaos: string[]; exemplos: Contato[] }
+interface Dados { base: ProjetoWhats[]; captacao: CaptacaoWhats | null; hoje: string; orgaos: string[]; exemplos: Contato[]; licitacoes: LicitacoesWhats | null }
 const MAX_BALOES = 40;
 
 /** Texto com *negrito* do WhatsApp → nós DOM (sempre textContent; nada vira HTML). */
@@ -156,9 +179,9 @@ const iniciar = (): void => {
   try {
     dados = JSON.parse(raiz.querySelector('[data-wa-dados]')?.textContent || '{}');
   } catch {
-    dados = { base: [], captacao: null, hoje: new Date().toISOString().slice(0, 10), orgaos: [], exemplos: [] };
+    dados = { base: [], captacao: null, hoje: hojeEmBrasilia(), orgaos: [], exemplos: [], licitacoes: null };
   }
-  // Página estática: a data e a situação de prazo são recalculadas AGORA, no fuso de Brasília (não ficam com a data da publicação).
+  // A data e a situação de prazo são recalculadas no fuso de Brasília, inclusive ao voltar à tela.
   dados.hoje = hojeEmBrasilia();
   const base = (dados.base ?? []).map((p) => ({ ...p, ...prazoWhats(p, dados.hoje) }));
   const orgaos = dados.orgaos ?? [];
@@ -327,7 +350,10 @@ const iniciar = (): void => {
     const t = texto.trim();
     if (!c || !t) return;
     balao('contato', t.slice(0, 500));
-    balao('sistema', c.ativo ? responderPergunta(t, c, base, dados.captacao, dados.hoje) : 'Este número está inativo: não recebe respostas.');
+    const respostas = c.ativo
+      ? responder(t, c, base, dados.captacao, dados.licitacoes ?? null, dados.hoje)
+      : ['Este número está inativo: não recebe respostas.'];
+    for (const resposta of respostas) balao('sistema', resposta);
   };
   q<HTMLFormElement>('[data-wa-pergunta]').addEventListener('submit', (e) => {
     e.preventDefault();

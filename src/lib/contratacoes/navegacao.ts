@@ -5,6 +5,7 @@ export function voltaContratacao(candidato: string | null | undefined, origem: s
   const v = voltaSegura(candidato, origem);
   if (v?.startsWith('/plataforma/projeto/')) return { href: v, rotulo: 'Voltar para o projeto' };
   if (v && !v.startsWith(ROTA_LICITACOES)) return { href: v, rotulo: 'Voltar para a tela anterior' };
+  if (v && v.startsWith(`${ROTA_LICITACOES}painel/`)) return { href: v, rotulo: 'Voltar para Painel da situação das licitações' };
   return { href: v ?? ROTA_LICITACOES, rotulo: 'Voltar para Gestão das licitações' };
 }
 export function hrefContratacao(id: string, volta?: string | null): string {

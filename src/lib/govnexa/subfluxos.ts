@@ -56,6 +56,7 @@ const T = {
   responsaveis: { rotulo: 'Responsáveis', url: '/plataforma/gestao-responsaveis/' },
   licitacoes: { rotulo: 'Gestão das licitações', url: '/plataforma/gestao-licitacoes/' },
   secretariasPncp: { rotulo: 'Secretarias compradoras (PNCP)', url: '/plataforma/gestao-licitacoes/secretarias/' },
+  painelLicitacoes: { rotulo: 'Painel da situação das licitações', url: '/plataforma/gestao-licitacoes/painel/' },
 } satisfies Record<string, Tela>;
 
 const EXC = 'Exceção aceita e registrada';

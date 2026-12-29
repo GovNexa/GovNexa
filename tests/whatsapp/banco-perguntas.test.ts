@@ -25,7 +25,7 @@ test('banco: ids únicos, tema, permissão e situação conhecidos, campos preen
 
 test('banco: valores, captação e governança só com a permissão certa', () => {
   const precisa = (id: string, p: string) => assert.ok(banco.itens.find((i: { id: string }) => i.id === id).permissao.includes(p), `${id} precisa de ${p}`);
-  for (const id of ['B02', 'B07', 'C04', 'D08', 'F05']) precisa(id, 'valores');
+  for (const id of ['B02', 'B07', 'C04', 'D08', 'F05', 'F09']) precisa(id, 'valores');
   for (const id of ['G01', 'G02', 'G03', 'G04', 'G05']) precisa(id, 'captacao');
   for (const id of ['D05', 'D07', 'E03']) precisa(id, 'governanca');
 });

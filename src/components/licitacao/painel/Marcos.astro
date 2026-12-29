@@ -1,0 +1,52 @@
+---
+import { hrefContratacao } from '../../../lib/contratacoes/navegacao.ts';
+import { comVolta } from '../../../lib/navegacao/volta.ts';
+import { ROTULO_TIPO_MARCO, type Situacao } from '../../../lib/contratacoes/situacao.ts';
+import Selo from './Selo.astro';
+
+interface Props { situacao: Situacao; aqui: string | null }
+const { situacao, aqui } = Astro.props;
+const esperas = [
+  { titulo: 'Aguardando garantia', grupos: situacao.garantia, vazio: 'Nenhuma contratação aguardando garantia.' },
+  { titulo: 'Aguardando PGM e outras áreas', grupos: situacao.pgmOutras, vazio: 'Nenhuma contratação aguardando PGM ou outras áreas.' },
+];
+---
+<div class="sl-acompanhamento">
+  <section class="sl-marcos">
+    <h2>Próximos marcos</h2>
+    {situacao.marcos.length === 0 ? <p>Nenhum marco pendente.</p> :
+      <table class="sl-tabela sl-tabela-marcos" aria-label="Próximos marcos">
+        <thead><tr><th scope="col">Data</th><th scope="col">Marco</th></tr></thead>
+        <tbody>
+          {situacao.marcos.map((dia) => <tr>
+            <td data-rotulo="Data">
+              <time datetime={dia.data}>{dia.dataBr}</time>
+              {dia.atrasado && <Selo selo={{ texto: 'Atrasado', cor: 'laranja' }} />}
+            </td>
+            <td data-rotulo="Marco">
+              <ul class="sl-lista-limpa">
+                {dia.tipos.map((grupo) => <li><strong>{ROTULO_TIPO_MARCO[grupo.tipo]}</strong> · {grupo.itens.map((item, i) => <>
+                  {i > 0 && (i === grupo.itens.length - 1 ? ' e ' : ', ')}<a href={hrefContratacao(item.contratacaoId, aqui)}>{item.nome}</a>{grupo.tipo === 'outro' && item.descricao && <> ({item.descricao})</>}
+                </>)}</li>)}
+              </ul>
+            </td>
+          </tr>)}
+        </tbody>
+      </table>}
+    {situacao.maisDatas > 0 && <p><a href={comVolta('/plataforma/gestao-licitacoes/', aqui)}>e mais {situacao.maisDatas} {situacao.maisDatas === 1 ? 'data' : 'datas'}</a></p>}
+  </section>
+  <div class="sl-esperas">
+    {esperas.map(({ titulo, grupos, vazio }) => <section class="sl-espera">
+      <h2>{titulo}</h2>
+      {grupos.length === 0 ? <p>{vazio}</p> : <ul class="sl-lista-limpa">
+        {grupos.map((grupo) => <li>
+          {grupo.itens.length > 1 && <strong>{grupo.nome}</strong>}
+          {grupo.itens.length === 1
+            ? <a href={hrefContratacao(grupo.itens[0].id, aqui)}>{grupo.nome}</a>
+            : <span class="sl-detalhe">{grupo.itens.map((item, i) => <>{i > 0 && ' · '}<a href={hrefContratacao(item.id, aqui)}>{item.nome}</a></>)}</span>}
+          <small class="sl-detalhe">{[...new Set(grupo.itens.map((item) => [item.quem, item.empresa].filter(Boolean).join(' · ')).filter(Boolean))].join(' / ')}</small>
+        </li>)}
+      </ul>}
+    </section>)}
+  </div>
+</div>

@@ -1,0 +1,6 @@
+---
+import { destacar } from '../../../lib/contratacoes/situacao.ts';
+interface Props { texto: string | null }
+const { texto } = Astro.props;
+---
+{destacar(texto).map((parte) => parte.alerta ? <strong class="sl-alerta">{parte.texto}</strong> : parte.texto)}

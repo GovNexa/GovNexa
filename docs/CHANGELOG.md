@@ -1,5 +1,11 @@
 # Changelog
 
+## Painel da situação das licitações e consulta pelo WhatsApp (29/12/2026)
+
+- Nova tela **Painel da situação das licitações** (botão na Gestão das licitações): faixa com valor total, barra de proporção, 7 situações, economia, publicações do mês, próximos marcos por data, aguardando garantia e PGM, tabelas por situação com lotes e selos por órgão, e versão A4 para impressão (PDF), no layout do relatório da SECAP. Sem migração de banco.
+- O agente de WhatsApp (simulação) passa a responder sobre licitações: situação, relatório, pagamentos, publicações, aguardando PGM, garantia, próximos marcos, economia, fracassadas e detalhe por contratação. O filtro de permissão vale antes de montar a resposta, o texto livre da situação nunca sai e sem permissão de valores nenhuma resposta traz R$. Banco de perguntas: F01 a F06 atualizadas e F08 a F13 novas.
+- Fonte dos títulos: `@fontsource/lora`. Convenções de carga (fracassada, detalhes, valor do grupo, mesmo objeto) em `docs/govnexa/desenho-painel-licitacoes.md`.
+
 ## Prévia de anexos (21/12/2026)
 
 - Documentos do projeto, comprovantes em Minhas tarefas e documentos referenciados no checklist abrem a prévia de PDFs e imagens, com Baixar e Voltar. Arquivos acima de 10 MB exibem aviso.

@@ -62,6 +62,7 @@ export interface RepositorioContratacoes {
   /** Datas dos marcos pendentes de cada contratação ativa, sem limite (filtro de período). */
   datasMarcosPendentes(): Promise<Map<string, string[]>>;
   historico(id: string, limite: number): Promise<EventoContratacao[]>;
+  ultimaAlteracao(): Promise<string | null>;
   projetoExiste(projetoId: string): Promise<boolean>;
   criar(c: NovaContratacao, autor: string, emIso: string, descricao: string): Promise<ResultadoCriar>;
   editar(id: string, revisao: number, campos: Partial<Record<CampoEditavel, unknown>>, diff: Record<string, { de: unknown; para: unknown }>, autor: string, emIso: string): Promise<ResultadoEscrita>;
@@ -125,6 +126,11 @@ export function criarRepositorioContratacoes(db: BancoD1, prefeituraId: number):
         'SELECT id, tipo, autor, em, de, para, campos, motivo, descricao FROM evento_contratacao WHERE prefeitura_id = ? AND contratacao_id = ? ORDER BY em DESC, id DESC LIMIT ?',
       ).bind(prefeituraId, id, limite).all();
       return r.results.map((x) => ({ ...x, campos: x.campos ? JSON.parse(String(x.campos)) : null })) as EventoContratacao[];
+    },
+    async ultimaAlteracao() {
+      const r = await db.prepare('SELECT max(em) AS em FROM evento_contratacao WHERE prefeitura_id = ?')
+        .bind(prefeituraId).first<{ em: string | null }>();
+      return r?.em ?? null;
     },
     async projetoExiste(projetoId) {
       const r = await db.prepare('SELECT 1 AS ok FROM projeto WHERE prefeitura_id = ? AND id = ?').bind(prefeituraId, projetoId).first();

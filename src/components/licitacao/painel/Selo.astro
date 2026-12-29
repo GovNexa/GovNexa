@@ -1,0 +1,6 @@
+---
+import type { SeloSituacao } from '../../../lib/contratacoes/situacao.ts';
+interface Props { selo: SeloSituacao | null }
+const { selo } = Astro.props;
+---
+{selo && <span class="sl-selo" data-sl-cor={selo.cor}>{selo.texto}</span>}

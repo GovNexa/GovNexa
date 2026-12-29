@@ -70,6 +70,7 @@ const NOMES_TELA: Record<string, string> = {
   '/plataforma/projetos-carteira/': 'Carteira de projetos',
   '/plataforma/gestao/': 'Mapa e painel',
   '/plataforma/gestao-licitacoes/secretarias/': 'Secretarias compradoras (PNCP)',
+  '/plataforma/gestao-licitacoes/painel/': 'Painel da situação das licitações',
   '/plataforma/projetos-kanban/': 'Kanban por macroetapa',
   '/plataforma/projetos-gantt/': 'Gantt geral',
   '/plataforma/gestao-equipe/': 'Painel da equipe',
