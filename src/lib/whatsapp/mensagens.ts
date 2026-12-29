@@ -91,6 +91,8 @@ export const AJUDA = [
   '• "atrasados": projetos com prazo vencido',
   '• "entregas": o que termina nos próximos 30 dias',
   '• "execução": obras em execução',
+  '• "licitações": situação das contratações',
+  '• "próximos marcos" ou "aguardando PGM": prazos e pendências das licitações',
   '• "convênios" ou "emendas": captação de recursos (se o seu número tiver permissão)',
 ].join('\n');
 
