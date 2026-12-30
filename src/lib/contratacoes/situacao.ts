@@ -8,11 +8,60 @@ export type Classe = Etapa | 'fracassada';
 
 export interface EntradaSituacao {
   id: string; projeto_id: string | null; nome: string; orgao: string | null; etapa: Etapa; classe: Classe; grupo: string | null;
+  projetos: string[];
   valor_estimado: number | null; valor_proposta: number | null; valor_contratado: number | null; valor_pago: number | null; pctPago: number | null;
   empresa: string | null; colocacao: number | null; modalidade: string | null; marco: string | null; data_marco: string | null;
   data_abertura: string | null; data_publicacao_prevista: string | null; previsaoTexto: string | null;
   onde: string | null; aguardando: string; quem: string | null; aguardaGarantia: boolean; garantiaOk: boolean; paralisada: boolean;
   valorDoGrupo: boolean; mesmoObjeto: boolean; situacao: string | null; detalhes: string[];
+}
+
+type ItemLigado = Pick<EntradaSituacao, 'nome' | 'grupo' | 'classe'>;
+
+export interface GrupoLigadas<T extends ItemLigado> {
+  nome: string;
+  qtd: number;
+  classes: { classe: Classe; qtd: number }[];
+  itens: T[];
+}
+
+export function agruparLigadas<T extends ItemLigado>(entradas: T[]): (T | GrupoLigadas<T>)[] {
+  const grupos = new Map<string, T[]>();
+  for (const entrada of entradas) {
+    if (!entrada.grupo) continue;
+    const itens = grupos.get(entrada.grupo) ?? [];
+    itens.push(entrada);
+    grupos.set(entrada.grupo, itens);
+  }
+  const resultado: (T | GrupoLigadas<T>)[] = [];
+  const numeroLote = (nome: string) => Number(nome.match(/\blote\s+(\d+)\b/i)?.[1] ?? 'Infinity');
+  for (const entrada of entradas) {
+    const itens = entrada.grupo ? grupos.get(entrada.grupo) : undefined;
+    if (!entrada.grupo || !itens || itens.length < 2) {
+      resultado.push(entrada);
+      continue;
+    }
+    if (itens[0] !== entrada) continue;
+    resultado.push({
+      nome: entrada.grupo,
+      qtd: itens.length,
+      classes: ORDEM_CLASSES.map((classe) => ({ classe, qtd: itens.filter((item) => item.classe === classe).length }))
+        .filter(({ qtd }) => qtd > 0),
+      itens: [...itens].sort((a, b) => numeroLote(a.nome) - numeroLote(b.nome)
+        || a.nome.localeCompare(b.nome, 'pt-BR', { numeric: true })),
+    });
+  }
+  return resultado;
+}
+
+export function textoClasses(grupo: Pick<GrupoLigadas<ItemLigado>, 'classes' | 'qtd'>): string {
+  const rotulos: Record<Classe, string> = {
+    ajustes: 'em ajustes', preparacao: 'em preparação', finalizacao: 'em finalização',
+    publicada: 'publicado', julgamento: 'em julgamento', concluida: 'concluído', fracassada: 'fracassado',
+  };
+  const flexiona = new Set<Classe>(['publicada', 'concluida', 'fracassada']);
+  const classes = grupo.classes.map(({ classe, qtd }) => `${qtd} ${rotulos[classe]}${qtd > 1 && flexiona.has(classe) ? 's' : ''}`);
+  return `${grupo.qtd} ${grupo.qtd === 1 ? 'lote' : 'lotes'}: ${classes.join(', ')}`;
 }
 
 export const ROTULO_TIPO_MARCO = {
@@ -30,12 +79,20 @@ const ETAPAS_PREVISAO: readonly Etapa[] = ['ajustes', 'preparacao', 'finalizacao
 const PARALISADA = /\bparalisad\p{L}*/iu;
 const GARANTIA_OK = /^garantia ok\b[\s:;.,·–—-]*/i;
 
-export function paraEntrada(c: Contratacao): EntradaSituacao {
+export function codigosProjetos(principal: string | null, ligados: string[] = []): string[] {
+  return [...new Set(principal ? [principal, ...ligados] : ligados)];
+}
+
+export function paraEntrada(c: Contratacao, ligados?: string[]): EntradaSituacao;
+export function paraEntrada(c: Contratacao): EntradaSituacao;
+export function paraEntrada(c: Contratacao, ligados: string[] = []): EntradaSituacao {
   const situacao = c.situacao?.trim() ?? '';
   const linhas = c.observacao?.split(/\r\n|\n|\r/) ?? [];
   const mesmoObjeto = linhas.some((l) => /^Mesmo objeto de:\s*\S/i.test(l.trim()));
   return {
     id: c.id, projeto_id: c.projeto_id, nome: c.nome, orgao: c.orgao, etapa: c.etapa,
+    // Array.map também usa paraEntrada e passa o índice como segundo argumento.
+    projetos: codigosProjetos(c.projeto_id, Array.isArray(ligados) ? ligados : []),
     classe: c.etapa === 'julgamento' && /^fracassada\b/i.test(situacao) ? 'fracassada' : c.etapa,
     grupo: c.grupo?.trim() || null,
     valor_estimado: mesmoObjeto ? null : c.valor_estimado,

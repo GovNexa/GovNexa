@@ -464,6 +464,18 @@
       "observacao": "Exibe valores apenas com a permissão 'valores'."
     },
     {
+      "id": "F14", "tema": "F", "intencao": "licitacoes_do_projeto_com_lotes",
+      "perguntas": ["licitações do Centro Comunitário Exemplo G"],
+      "resposta": "{{detalhe_projeto}}\n\n*Licitações ligadas*\n• {{grupo}} ({{qtd}} lotes: {{classes}})",
+      "fonte": "src/lib/whatsapp/licitacoes.ts", "permissao": ["todos"], "situacao": "parcial"
+    },
+    {
+      "id": "F15", "tema": "F", "intencao": "projeto_sem_licitacao",
+      "perguntas": ["licitação da Ponte Exemplo B"],
+      "resposta": "{{detalhe_projeto}}",
+      "fonte": "src/lib/whatsapp/licitacoes.ts", "permissao": ["todos"], "situacao": "parcial"
+    },
+    {
       "id": "G01", "tema": "G", "intencao": "convenios_em_execucao",
       "perguntas": ["convênios", "quantos convênios em execução?", "quanto falta receber dos convênios?"],
       "resposta": "*Convênios em execução:* {{qtd}}\nPactuado {{pactuado}} · liberado {{liberado}} · saldo a liberar {{saldo}}\n{{qtd_sem_desembolso}} convênios assinados ainda sem nenhum repasse.\nDados do Transferegov de {{data_coleta}}.",

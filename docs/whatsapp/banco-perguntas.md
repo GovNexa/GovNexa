@@ -9,10 +9,10 @@ Banco de perguntas e respostas do futuro agente do GovNexa no WhatsApp. Cada ite
 | Situação | Quantas | O que quer dizer |
 |---|:-:|---|
 | Disponível | 63 | O dado existe no sistema e a tela está no ar; o agente pode responder. |
-| Parcial | 17 | Existe só em simulação, demonstrativo ou ainda não publicado; responder com aviso ou esperar a entrega. |
+| Parcial | 19 | Existe só em simulação, demonstrativo ou ainda não publicado; responder com aviso ou esperar a entrega. |
 | Futuro | 5 | O sistema ainda não tem o dado ou a função; a resposta explica e orienta. |
 | Recusa | 9 | Resposta padrão de segurança; o agente nunca atende. |
-| **Total** | **94** | |
+| **Total** | **96** | |
 
 ## Regras que valem para todas as respostas
 
@@ -1047,6 +1047,35 @@ Veja no GovNexa: Gestão das licitações
 **Quem pode ver:** `todos`
 
 **Cuidado:** Exibe valores apenas com a permissão 'valores'.
+
+### F14 · licitacoes do projeto com lotes · Parcial
+
+**Como perguntam:** "licitações do Centro Comunitário Exemplo G"
+
+**Resposta:**
+
+```text
+{{detalhe_projeto}}
+
+*Licitações ligadas*
+• {{grupo}} ({{qtd}} lotes: {{classes}})
+```
+
+**De onde vem:** src/lib/whatsapp/licitacoes.ts  
+**Quem pode ver:** `todos`
+
+### F15 · projeto sem licitacao · Parcial
+
+**Como perguntam:** "licitação da Ponte Exemplo B"
+
+**Resposta:**
+
+```text
+{{detalhe_projeto}}
+```
+
+**De onde vem:** src/lib/whatsapp/licitacoes.ts  
+**Quem pode ver:** `todos`
 
 ## G. Convênios, captação e dados públicos
 

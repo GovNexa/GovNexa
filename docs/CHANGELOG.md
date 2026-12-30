@@ -1,5 +1,9 @@
 # Changelog
 
+## Contratações ligadas a vários projetos
+
+- A ficha reúne os lotes do mesmo grupo e a contratação lista os projetos que atende. CSV e Excel exibem os códigos na coluna Projeto. O WhatsApp simulado resume os lotes ligados aos projetos visíveis ao contato.
+
 ## Painel da situação das licitações e consulta pelo WhatsApp (29/12/2026)
 
 - Nova tela **Painel da situação das licitações** (botão na Gestão das licitações): faixa com valor total, barra de proporção, 7 situações, economia, publicações do mês, próximos marcos por data, aguardando garantia e PGM, tabelas por situação com lotes e selos por órgão, e versão A4 para impressão (PDF), no layout do relatório da SECAP. Sem migração de banco.

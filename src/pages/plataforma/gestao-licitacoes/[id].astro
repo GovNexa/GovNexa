@@ -4,6 +4,7 @@ import Platform from '../../../layouts/Platform.astro';
 import '../../../styles/contratacoes.css';
 import { hrefFicha } from '../../../lib/carteira/ficha.ts';
 import { carregarCarteira } from '../../../lib/carteira/carga.ts';
+import { codigosProjetos } from '../../../lib/contratacoes/situacao.ts';
 import { dataBr, dataHoraBr } from '../../../lib/datas.ts';
 import { voltaContratacao } from '../../../lib/contratacoes/navegacao.ts';
 import {
@@ -24,7 +25,9 @@ const historico = await repo.contratacoes.historico(id, 100);
 const { href, rotulo } = voltaContratacao(Astro.url.searchParams.get('volta'), Astro.url.origin);
 const aqui = Astro.url.pathname + Astro.url.search;
 const podeEditar = podeGravarNaTela(Astro.locals.usuario, repo) === 'ok';
-const projeto = c.projeto_id ? carregarCarteira().projetos.find((p) => p.id === c.projeto_id) ?? null : null;
+const projetosLigados = codigosProjetos(c.projeto_id, await repo.contratacoes.projetosLigadosDe(id));
+const carteiraPorId = new Map(projetosLigados.length ? carregarCarteira().projetos.map((p) => [p.id, p.nome]) : []);
+const rotuloProjeto = (codigo: string) => carteiraPorId.has(codigo) ? `${codigo} · ${carteiraPorId.get(codigo)}` : codigo;
 const hoje = hojeBrasilia();
 const proxima = proximaEtapa(c.etapa);
 const ROTULO_CAMPO = new Map<string, string>(CAMPOS.map((d) => [d.campo, d.rotulo]));
@@ -45,7 +48,14 @@ const eco = economia(c);
         <span>desde {dataBr(c.etapa_desde)}</span>
         {c.aguardando !== 'nao' && <span class="ct-selo">{ROTULO_AGUARDANDO[c.aguardando as keyof typeof ROTULO_AGUARDANDO] ?? c.aguardando}</span>}
       </p>
-      <p>{projeto || c.projeto_id ? <>Projeto: <a href={hrefFicha(c.projeto_id!, aqui, 'contratacoes')}>{c.projeto_id}{projeto ? ` · ${projeto.nome}` : ''}</a></> : 'Sem projeto ligado.'}</p>
+      {projetosLigados.length > 1 ? (
+        <details>
+          <summary>Atende {projetosLigados.length} projetos</summary>
+          <ul>{projetosLigados.map((codigo) => <li><a href={hrefFicha(codigo, aqui, 'contratacoes')}>{rotuloProjeto(codigo)}</a></li>)}</ul>
+        </details>
+      ) : projetosLigados.length === 1 ? (
+        <p>Projeto: <a href={hrefFicha(projetosLigados[0], aqui, 'contratacoes')}>{rotuloProjeto(projetosLigados[0])}</a></p>
+      ) : <p>Sem projeto ligado.</p>}
     </div></div>
 
     {podeEditar && <p class="ct-msg" role="status" aria-live="polite" data-ct-msg></p>}

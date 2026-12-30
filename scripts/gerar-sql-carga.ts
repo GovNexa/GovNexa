@@ -10,7 +10,7 @@
 import { existsSync, readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { texto } from '../src/lib/carteira/cadastro.ts';
-import { COLUNAS_EDITAVEIS, ID_CONTRATACAO, ID_MARCO, MAX_MARCOS, dataIsoValida, hojeBrasilia, normalizarCampos } from '../src/lib/contratacoes/regras.ts';
+import { COLUNAS_EDITAVEIS, ID_CONTRATACAO, ID_MARCO, ID_PROJETO_LIGADO, MAX_MARCOS, dataIsoValida, hojeBrasilia, normalizarCampos } from '../src/lib/contratacoes/regras.ts';
 import type { Carteira } from '../src/lib/carteira/tipos.ts';
 import type { Cronogramas } from '../src/lib/cronograma/tipos.ts';
 import type { RegistroLog } from '../src/lib/log/tipos.ts';
@@ -206,6 +206,13 @@ if (caminhoContratacoes && !sqlite) {
     if (desde > hoje) throw new Error(`Contratação ${id}: Data da etapa: não pode ser futura.`);
     const projeto = n.campos.projeto_id;
     if (typeof projeto === 'string' && !idsProjetos.has(projeto)) throw new Error(`Contratação ${id}: projeto ${projeto} fora da carteira.`);
+    const ligados = c.projetos_ligados === undefined ? [] : c.projetos_ligados;
+    if (!Array.isArray(ligados) || ligados.length > 100) throw new Error(`Contratação ${id}: projetos_ligados deve ser uma lista com até 100 projetos.`);
+    if (new Set(ligados).size !== ligados.length) throw new Error(`Contratação ${id}: projetos_ligados contém projetos repetidos.`);
+    for (const codigo of ligados) {
+      if (typeof codigo !== 'string' || !ID_PROJETO_LIGADO.test(codigo)) throw new Error(`Contratação ${id}: código inválido em projetos_ligados.`);
+      if (!idsProjetos.has(codigo)) throw new Error(`Contratação ${id}: projeto ${codigo} fora da carteira.`);
+    }
     if ((c.marcos ?? []).length > MAX_MARCOS) throw new Error(`Contratação ${id}: mais de ${MAX_MARCOS} marcos.`);
     const marcos = (c.marcos ?? []).map((m) => {
       const mid = String(m.id);
@@ -228,6 +235,18 @@ if (caminhoContratacoes && !sqlite) {
         `)\n  ON CONFLICT (prefeitura_id, id) DO NOTHING;`,
       `INSERT INTO evento_contratacao (id, prefeitura_id, contratacao_id, tipo, autor, em, para, descricao) SELECT ${txt(`carga-${ibge}-${id}`)}, ${num(ibge)}, ${txt(id)}, 'carga', 'carga', ${txt(agoraIso)}, ${txt(n.campos.etapa)}, 'Contratação carregada da planilha' WHERE changes() = 1\n  ON CONFLICT (id) DO NOTHING;`,
     );
+    const ativa = `EXISTS (SELECT 1 FROM contratacao WHERE prefeitura_id = ${num(ibge)} AND id = ${txt(id)} AND removida_em IS NULL)`;
+    for (const codigo of ligados) {
+      sqls.push(
+        `INSERT INTO contratacao_projeto (prefeitura_id, contratacao_id, projeto_id, criado_por) SELECT ${num(ibge)}, ${txt(id)}, ${txt(codigo)}, 'carga'` +
+        ` WHERE NOT EXISTS (SELECT 1 FROM contratacao_projeto WHERE prefeitura_id = ${num(ibge)} AND contratacao_id = ${txt(id)} AND projeto_id = ${txt(codigo)}) AND ${ativa};`,
+      );
+    }
+    if (ligados.length) {
+      sqls.push(
+        `INSERT INTO evento_contratacao (id, prefeitura_id, contratacao_id, tipo, autor, em, descricao) SELECT 'vinculos-' || ${num(ibge)} || '-' || ${txt(id)}, ${num(ibge)}, ${txt(id)}, 'editada', 'carga', ${txt(agoraIso)}, ${txt(`Ligada a ${ligados.length} projetos da carteira`)} WHERE ${ativa}\n  ON CONFLICT (id) DO NOTHING;`,
+      );
+    }
     for (const m of marcos) {
       sqls.push(
         `INSERT INTO contratacao_marco (prefeitura_id, id, contratacao_id, data, descricao, concluido, concluido_em, concluido_por, criado_por) SELECT ` +

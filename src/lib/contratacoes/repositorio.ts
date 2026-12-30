@@ -57,6 +57,8 @@ export interface RepositorioContratacoes {
   listar(): Promise<Contratacao[]>;
   obter(id: string): Promise<Contratacao | null>;
   listarDoProjeto(projetoId: string): Promise<Contratacao[]>;
+  projetosLigados(): Promise<Map<string, string[]>>;
+  projetosLigadosDe(contratacaoId: string): Promise<string[]>;
   listarMarcos(contratacaoId: string): Promise<Marco[]>;
   listarMarcosPendentes(limite: number): Promise<MarcoPendente[]>;
   /** Datas dos marcos pendentes de cada contratação ativa, sem limite (filtro de período). */
@@ -96,8 +98,23 @@ export function criarRepositorioContratacoes(db: BancoD1, prefeituraId: number):
     },
     obter,
     async listarDoProjeto(projetoId) {
-      const r = await db.prepare(`SELECT ${COLUNAS_LEITURA} FROM contratacao WHERE prefeitura_id = ? AND projeto_id = ? AND removida_em IS NULL ORDER BY nome`).bind(prefeituraId, projetoId).all();
+      const r = await db.prepare(`SELECT ${COLUNAS_LEITURA} FROM contratacao WHERE prefeitura_id = ? AND removida_em IS NULL AND (projeto_id = ? OR id IN (SELECT contratacao_id FROM contratacao_projeto WHERE prefeitura_id = ? AND projeto_id = ? AND removido_em IS NULL)) ORDER BY nome, id`).bind(prefeituraId, projetoId, prefeituraId, projetoId).all();
       return r.results as Contratacao[];
+    },
+    async projetosLigados() {
+      const { results } = await db.prepare('SELECT contratacao_id, projeto_id FROM contratacao_projeto WHERE prefeitura_id = ? AND removido_em IS NULL ORDER BY contratacao_id, projeto_id').bind(prefeituraId).all();
+      const mapa = new Map<string, string[]>();
+      for (const linha of results) {
+        const id = String(linha.contratacao_id);
+        const projetos = mapa.get(id) ?? [];
+        projetos.push(String(linha.projeto_id));
+        mapa.set(id, projetos);
+      }
+      return mapa;
+    },
+    async projetosLigadosDe(contratacaoId) {
+      const { results } = await db.prepare('SELECT projeto_id FROM contratacao_projeto WHERE prefeitura_id = ? AND contratacao_id = ? AND removido_em IS NULL ORDER BY projeto_id').bind(prefeituraId, contratacaoId).all();
+      return results.map((linha) => String(linha.projeto_id));
     },
     async listarMarcos(contratacaoId) {
       const r = await db.prepare(`SELECT ${COLUNAS_MARCO} FROM contratacao_marco WHERE prefeitura_id = ? AND contratacao_id = ? AND removido_em IS NULL ORDER BY data, id`).bind(prefeituraId, contratacaoId).all();

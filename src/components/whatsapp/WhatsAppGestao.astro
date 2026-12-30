@@ -19,11 +19,11 @@ const repo = Astro.locals.repositorio.contratacoes;
 let licitacoes: LicitacoesWhats | null = null;
 if (repo) {
   try {
-    const [contratacoes, marcos, atualizadoEm] = await Promise.all([
-      repo.listar(), repo.listarMarcosPendentes(1000), repo.ultimaAlteracao(),
+    const [contratacoes, marcos, atualizadoEm, ligados] = await Promise.all([
+      repo.listar(), repo.listarMarcosPendentes(1000), repo.ultimaAlteracao(), repo.projetosLigados(),
     ]);
     licitacoes = {
-      entradas: contratacoes.map((c) => paraWhats(paraEntrada(c))),
+      entradas: contratacoes.map((c) => paraWhats(paraEntrada(c, ligados.get(c.id)))),
       marcos: marcos.map((m) => paraWhats(paraMarco(m))),
       atualizadoEm,
     };

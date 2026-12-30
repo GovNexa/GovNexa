@@ -4,6 +4,7 @@
 import Platform from '../../../layouts/Platform.astro';
 import '../../../styles/contratacoes.css';
 import { carregarCarteira } from '../../../lib/carteira/carga.ts';
+import { codigosProjetos } from '../../../lib/contratacoes/situacao.ts';
 import { dataBr } from '../../../lib/datas.ts';
 import { municipioAtivo } from '../../../lib/municipio-ativo.ts';
 import { hrefContratacao } from '../../../lib/contratacoes/navegacao.ts';
@@ -19,6 +20,11 @@ export const prerender = false;
 const repo = Astro.locals.repositorio;
 const disponivel = !!repo.contratacoes;
 const lista = disponivel ? await repo.contratacoes!.listar() : [];
+const ligados = disponivel ? await repo.contratacoes!.projetosLigados() : new Map<string, string[]>();
+const rotuloProjetos = (c: (typeof lista)[number]) => {
+  const codigos = codigosProjetos(c.projeto_id, ligados.get(c.id));
+  return codigos.length > 1 ? `Atende ${codigos.length} projetos` : codigos.length ? `Projeto ${codigos[0]}` : null;
+};
 const pendentes = disponivel ? await repo.contratacoes!.listarMarcosPendentes(200) : [];
 const datasPendentes = disponivel ? await repo.contratacoes!.datasMarcosPendentes() : undefined;
 const orgaos = [...new Set(lista.map((c) => c.orgao).filter((o): o is string => !!o))].sort((a, b) => a.localeCompare(b, 'pt-BR'));
@@ -165,7 +171,7 @@ const mod = (m: string | null) => (m && m !== 'licitacao' ? ROTULO_MODALIDADE[m 
                   <tr data-ct-linha data-id={c.id} data-revisao={c.revisao} data-nome={c.nome}>
                     <td data-rotulo="Contratação">
                       <a href={hrefContratacao(c.id, aqui)}>{c.nome}</a>
-                      <span class="muted">{[c.orgao, c.grupo, mod(c.modalidade), c.projeto_id ? `Projeto ${c.projeto_id}` : null].filter(Boolean).join(' · ')}</span>
+                      <span class="muted">{[c.orgao, c.grupo, mod(c.modalidade), rotuloProjetos(c)].filter(Boolean).join(' · ')}</span>
                       {c.aguardando !== 'nao' && <span class="ct-selo">{ROTULO_AGUARDANDO[c.aguardando as keyof typeof ROTULO_AGUARDANDO] ?? c.aguardando}</span>}
                     </td>
                     {COLUNAS[b.etapa].map((campo) => {
