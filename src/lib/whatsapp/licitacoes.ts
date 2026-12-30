@@ -294,9 +294,9 @@ function blocoLicitacoes(achados: ProjetoWhats[], entradas: EntradaWhats[]): str
   return ['*Licitações ligadas*', ...linhas].join('\n');
 }
 
-/** Na prévia, a base já foi projetada no servidor. No envio real, filtrar no servidor antes de responder. */
 const CONVENIO = /\b(?:convenios?|emendas?|repasses?)\b/;
 
+/** Na prévia, a base já foi projetada no servidor. No envio real, filtrar no servidor antes de responder. */
 export function responder(
   texto: string, contato: Contato, base: ProjetoWhats[], captacao: CaptacaoWhats | null,
   licitacoes: LicitacoesWhats | null, hoje: string,
@@ -332,7 +332,10 @@ export function responder(
     if (achados.length) return responderProjeto(achados);
     if (CONVENIO.test(t)) return anterior();
   }
-  if (!licitacoes || !visiveis) return ['Os dados de licitações não estão disponíveis agora.'];
+  if (!licitacoes || !visiveis) {
+    if (intencao.tipo === 'detalhe' && (porCodigoOuSei(original, projetos) !== null || CONVENIO.test(t))) return anterior();
+    return ['Os dados de licitações não estão disponíveis agora.'];
+  }
   const marcos = visiveis.marcos.map((m) => paraWhats(m));
   const achado = intencao.tipo === 'detalhe' ? entradas.find((c) => chaveNome(c.nome) === intencao.nome) : undefined;
   let resumoGrupo: string[] | null = null;

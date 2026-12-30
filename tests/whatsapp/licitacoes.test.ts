@@ -287,15 +287,19 @@ test('22. relatório de 200 contratações respeita limites e informa quantos it
 
 test('regressões: SEI com formato de telefone, "licitação do mês" e convênios mantêm as respostas anteriores', () => {
   const sei = '25.28.000001234-7';
-  const pSei: ProjetoWhats = { ...projeto, id: 'P-950', nome: 'Obra Fictícia do Sei', sei: [sei] };
+  const pSei: ProjetoWhats = { ...projeto, id: 'P-950', nome: 'Obra Fictícia Azul', sei: [sei] };
   const pGomes: ProjetoWhats = { ...projeto, id: 'P-951', nome: 'Parque Gomes' };
   const todos = [pSei, pGomes];
   const ver = (texto: string) => responder(texto, gabinete, todos, null, dados, HOJE).join('\n');
-  assert.match(ver('licitação do SEI ' + sei), /Obra Fictícia do Sei/);
+  assert.match(ver('licitação do SEI ' + sei), /Obra Fictícia Azul/);
   assert.doesNotMatch(ver('licitação do mês'), /Parque Gomes/);
   const convenio = ver('licitação do convênio');
   assert.doesNotMatch(convenio, /Parque Gomes/);
   const anterior = responderPergunta('licitação do convênio', gabinete, todos, null, HOJE);
   assert.equal(convenio, anterior);
   assert.equal(ver('licitações dos convênios'), responderPergunta('licitações dos convênios', gabinete, todos, null, HOJE));
+  const semDados = (texto: string) => responder(texto, gabinete, todos, null, null, HOJE).join('\n');
+  assert.match(semDados('licitação do SEI ' + sei), /Obra Fictícia Azul/);
+  assert.match(semDados('licitação da P-950'), /Obra Fictícia Azul/);
+  assert.equal(semDados('licitação do convênio'), responderPergunta('licitação do convênio', gabinete, todos, null, HOJE));
 });
