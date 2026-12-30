@@ -343,6 +343,10 @@ test('0013: REPLACE recusa a mesma chave de tarefa editada, removida ou atribuí
 
 test('0013: SQL real da carga atualiza tarefa de planilha e preserva tarefa editada na tela', (t) => {
   const { db } = banco(t);
+  // A carga de exemplo usa o esquema atual.
+  for (const f of readdirSync(PASTA).filter((n) => n.endsWith('.sql') && n >= '0014').sort()) {
+    db.exec(readFileSync(PASTA + f, 'utf8'));
+  }
   const sql = carregarExemplo(db);
   const tarefa = db.prepare(`SELECT t.prefeitura_id,t.id,t.cronograma_id,t.nome
     FROM etapa_cronograma t JOIN cronograma c ON c.prefeitura_id=t.prefeitura_id AND c.id=t.cronograma_id

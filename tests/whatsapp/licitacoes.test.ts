@@ -9,6 +9,38 @@ import { responderPergunta } from '../../src/lib/whatsapp/mensagens.ts';
 import type { Permissao, ProjetoWhats } from '../../src/lib/whatsapp/tipos.ts';
 import { lerBanco } from '../../scripts/banco-perguntas-md.mjs';
 
+test('licitações ligadas aparecem nas consultas dos projetos visíveis sem dados da contratação', () => {
+  const principal = { ...projeto, nome: 'Creche Exemplo Norte', orgao: 'SMS', prioridade: 'Média' as const };
+  const ligado = { ...principal, id: 'P-906', nome: 'Creche Exemplo Sul', orgao: 'SME', prioridade: 'Alta' as const };
+  const semLigacao = { ...ligado, id: 'P-907', nome: 'Parque Gomes Exemplo', valor: null };
+  const projetos = [principal, ligado, semLigacao];
+  const grupo = 'Pregão Fictício';
+  const lotes = [1, 2].map((n) => paraWhats(paraEntrada(contratacao(`C-${n}`, {
+    nome: `Lote ${n}`, projeto_id: principal.id, grupo, orgao: 'SEINFRA',
+    situacao: n === 2 ? 'Fracassada com texto reservado' : 'Texto reservado',
+    observacao: 'Observação reservada', aguardando_quem: 'PGM',
+  }), [ligado.id])));
+  const licitacoes = { entradas: lotes, marcos: [], atualizadoEm: null };
+  const restrito = contato({ orgaos: ['SME'], verValores: false });
+  const perguntarVinculos = (texto: string, c = restrito) => responder(texto, c, projetos, null, licitacoes, HOJE).join('\n');
+  for (const pergunta of ['P-906', 'Creche Exemplo Sul', 'creche sul', 'licitação da Creche Exemplo Sul', 'licitações da creche sul', 'contratações de P-906']) {
+    const resposta = perguntarVinculos(pergunta);
+    assert.match(resposta, /\*Licitações ligadas\*\n• Pregão Fictício \(2 lotes: 1 em julgamento, 1 fracassado\)/, pergunta);
+    assert.doesNotMatch(resposta, /P-905|R\$|Construtora|PGM|reservad[oa]/i, pergunta);
+  }
+  assert.match(perguntarVinculos('licitação do Pregão Fictício'), /2 lotes: 1 em julgamento, 1 fracassado/);
+  assert.match(perguntarVinculos('licitação do Lote 1'), /abertura em/);
+  assert.match(perguntarVinculos('Creche Exemplo', gabinete), /Pregão Fictício: atende 2 dos 2 projetos encontrados/);
+  assert.match(perguntarVinculos('licitações do mês'), /Situação das licitações/);
+  assert.equal(perguntarVinculos('licitação do Parque Gomes Exemplo'), responderPergunta('Parque Gomes Exemplo', restrito, projetos, null, HOJE));
+  assert.equal(perguntarVinculos('licitação da Creche Exemplo Norte'), perguntarVinculos('licitação do Projeto Inexistente'));
+  const visiveis = licitacoesVisiveis(lotes, [], new Set([ligado.id]), restrito.permissao);
+  assert.deepEqual(visiveis.entradas.map((c) => [c.projeto_id, c.projetos]), [[null, [ligado.id]], [null, [ligado.id]]]);
+  assert.doesNotMatch(perguntarVinculos('licitações', contato({ orgaos: ['SEMAD'] })), /Pregão Fictício|2 contratações/);
+  assert.match(perguntarVinculos('licitações', contato({ orgaos: ['SME'], somentePrioritarios: true })), /2 contratações/);
+  assert.match(perguntarVinculos('licitações', contato({ orgaos: ['SMS'], somentePrioritarios: true })), /Nenhuma contratação/);
+});
+
 const HOJE = '2026-12-29';
 const [gabinete, secretaria] = contatosExemplo(['SME', 'SMS']);
 const contato = (p: Partial<Permissao> = {}) => ({ ...gabinete, permissao: { ...gabinete.permissao, ...p } });
@@ -251,4 +283,19 @@ test('22. relatório de 200 contratações respeita limites e informa quantos it
     assert.ok(m.startsWith('(' + (i + 1) + '/3)'));
     assert.equal((m.match(/\*/g) ?? []).length % 2, 0);
   }
+});
+
+test('regressões: SEI com formato de telefone, "licitação do mês" e convênios mantêm as respostas anteriores', () => {
+  const sei = '25.28.000001234-7';
+  const pSei: ProjetoWhats = { ...projeto, id: 'P-950', nome: 'Obra Fictícia do Sei', sei: [sei] };
+  const pGomes: ProjetoWhats = { ...projeto, id: 'P-951', nome: 'Parque Gomes' };
+  const todos = [pSei, pGomes];
+  const ver = (texto: string) => responder(texto, gabinete, todos, null, dados, HOJE).join('\n');
+  assert.match(ver('licitação do SEI ' + sei), /Obra Fictícia do Sei/);
+  assert.doesNotMatch(ver('licitação do mês'), /Parque Gomes/);
+  const convenio = ver('licitação do convênio');
+  assert.doesNotMatch(convenio, /Parque Gomes/);
+  const anterior = responderPergunta('licitação do convênio', gabinete, todos, null, HOJE);
+  assert.equal(convenio, anterior);
+  assert.equal(ver('licitações dos convênios'), responderPergunta('licitações dos convênios', gabinete, todos, null, HOJE));
 });

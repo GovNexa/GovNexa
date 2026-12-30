@@ -10,11 +10,12 @@ export const rotaLicitacoes = (formato: Formato): APIRoute => async ({ locals, u
   const repo = locals.repositorio.contratacoes;
   if (!repo) return new Response('Indisponível.', { status: 503, headers: { ...SEM_CACHE, 'Content-Type': 'text/plain; charset=utf-8' } });
   const lista = await repo.listar();
+  const ligados = await repo.projetosLigados();
   const pendentes = await repo.listarMarcosPendentes(200);
   const datasPendentes = await repo.datasMarcosPendentes();
   const orgaos = [...new Set(lista.map((c) => c.orgao).filter((o): o is string => !!o))];
   const { filtros } = lerFiltros(url.searchParams, orgaos);
   const hoje = hojeBrasilia();
   const painel = montarPainel(lista, pendentes, filtros, hoje, datasPendentes);
-  return respostaExportacao(formato, tabelaContratacoes(painel.filtradas), nomeArquivoCsvLicitacoes(hoje), 'Licitações', SEM_CACHE);
+  return respostaExportacao(formato, tabelaContratacoes(painel.filtradas, ligados), nomeArquivoCsvLicitacoes(hoje), 'Licitações', SEM_CACHE);
 };

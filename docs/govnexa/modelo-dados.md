@@ -99,6 +99,8 @@ Chave primária composta `(prefeitura_id,bairro)`; toda leitura filtra a prefeit
 Centros públicos do Nominatim são aceitos só com município Goiânia e caixa válida, preferindo bairro/suburb/neighbourhood/quarter. Dados reais ficam no D1; exemplos fictícios ficam em `data/exemplo/`. A fonte e a data acompanham a busca; carga por SQL idempotente. O contexto compartilha o cache de 30 s e usa o exemplo se a leitura falhar ou vier vazia.
 
 ## Contratações (E12, migração 0010)
+
+A migração 0015 acrescenta `contratacao_projeto`. Cada par de contratação e projeto é único na prefeitura, com até 100 ligações por contratação. A ficha e as exportações combinam as ligações ativas com o projeto principal de `contratacao.projeto_id`. A remoção é lógica e a reativação limpa os campos de remoção. O campo `grupo` organiza a exibição dos lotes.
 Três tabelas novas, todas com `prefeitura_id` e chaves compostas `(prefeitura_id, id)`; valores em centavos (inteiros); datas do dia `AAAA-MM-DD`; instantes em ISO UTC.
 - `contratacao`: a contratação (licitação, adesão a ata, dispensa etc.), com etapa (`finalizacao`, `preparacao`, `ajustes`, `publicada`, `julgamento`, `concluida`), `etapa_desde`, valores (estimado, proposta, contratado, pago), empresa, colocação, marco, datas, "onde está", `aguardando` (nao, pgm, outras_areas) e `revisao` (edição otimista). Ligação OPCIONAL com projeto da carteira (`projeto_id`, chave composta: só projeto da mesma prefeitura). `origem` = `tela` ou `carga`.
 - `contratacao_marco`: próximos marcos (data, descrição, concluído); no máximo 50 ativos por contratação (regra do serviço).

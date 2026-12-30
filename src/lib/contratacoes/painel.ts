@@ -3,6 +3,7 @@ import { dataBr } from '../datas.ts';
 import { paraCsvTabela } from '../log/visoes.ts';
 import type { Celula, Tabela } from '../planilha/xlsx.ts';
 import type { Contratacao, MarcoPendente } from './repositorio.ts';
+import { codigosProjetos } from './situacao.ts';
 import {
   ETAPAS, ORDEM_TELA, ROTULO_AGUARDANDO, ROTULO_ETAPA, ROTULO_ETAPA_CURTO, ROTULO_MARCO, ROTULO_MODALIDADE,
   dataIsoValida, economia, percentualPago, reaisResumido, valorReferencia, type Etapa,
@@ -146,12 +147,12 @@ const reais = (c: number | null): Celula => (c === null ? '' : { numero: (c / 10
 const dataCsv = (d: string | null): string => (d ? dataBr(d) : '');
 const rotuloDe = (mapa: Record<string, string>, v: string | null): string => (v ? mapa[v] ?? v : '');
 
-export function tabelaContratacoes(itens: Contratacao[]): Tabela {
+export function tabelaContratacoes(itens: Contratacao[], ligados = new Map<string, string[]>()): Tabela {
   const linhas: Tabela = [CABECALHO_CSV];
   for (const c of itens) {
     const pct = percentualPago(c);
     linhas.push([
-      ROTULO_ETAPA_CURTO[c.etapa], c.id, c.nome, c.orgao ?? '', c.projeto_id ?? '', rotuloDe(ROTULO_MODALIDADE, c.modalidade), c.processo_sei ?? '',
+      ROTULO_ETAPA_CURTO[c.etapa], c.id, c.nome, c.orgao ?? '', codigosProjetos(c.projeto_id, ligados.get(c.id)).join('; '), rotuloDe(ROTULO_MODALIDADE, c.modalidade), c.processo_sei ?? '',
       c.grupo ?? '', reais(c.valor_estimado), reais(c.valor_proposta), reais(c.valor_contratado), reais(c.valor_pago),
       pct === null ? '' : { numero: String(pct), csv: String(pct).replace('.', ',') }, c.empresa ?? '', c.colocacao ?? '', rotuloDe(ROTULO_MARCO, c.marco), dataCsv(c.data_marco),
       dataCsv(c.data_abertura), dataCsv(c.data_publicacao_prevista), c.publicacao_prevista_texto ?? '', c.onde_esta ?? '', c.situacao ?? '',
@@ -161,6 +162,6 @@ export function tabelaContratacoes(itens: Contratacao[]): Tabela {
   return linhas;
 }
 
-export const paraCsvContratacoes = (itens: Contratacao[]): string => paraCsvTabela(tabelaContratacoes(itens));
+export const paraCsvContratacoes = (itens: Contratacao[], ligados?: Map<string, string[]>): string => paraCsvTabela(tabelaContratacoes(itens, ligados));
 
 export const nomeArquivoCsvLicitacoes = (hoje: string): string => `licitacoes-govnexa-${hoje}.csv`;

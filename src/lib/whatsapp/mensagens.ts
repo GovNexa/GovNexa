@@ -136,32 +136,38 @@ export function porNomeCompleto(texto: string, visiveis: ProjetoWhats[]): Projet
 }
 
 /** Busca solta: todas as palavras significativas aparecem no nome. */
-function porPalavras(texto: string, visiveis: ProjetoWhats[]): ProjetoWhats[] {
+function porPalavras(texto: string, visiveis: ProjetoWhats[], palavrasInteiras = false): ProjetoWhats[] {
   const termos = semAcento(texto).split(/[^a-z0-9]+/).filter((w) => w.length >= 3 && !PALAVRAS_VAZIAS.has(w));
   if (!termos.length) return [];
   return visiveis.filter((x) => {
-    const nome = semAcento(x.nome);
-    return termos.every((w) => nome.includes(w));
+    const nome = palavrasInteiras ? plano(x.nome) : semAcento(x.nome);
+    return termos.every((w) => nome.includes(palavrasInteiras ? ` ${w} ` : w));
   });
 }
 
-export function procurarProjeto(texto: string, visiveis: ProjetoWhats[]): ProjetoWhats[] {
+export function procurarProjeto(texto: string, visiveis: ProjetoWhats[], palavrasInteiras = false): ProjetoWhats[] {
   const direto = porCodigoOuSei(texto, visiveis);
   if (direto !== null) return direto;
   const completo = porNomeCompleto(texto, visiveis);
   if (completo.length === 1) return completo;
-  return porPalavras(texto, visiveis);
+  return porPalavras(texto, visiveis, palavrasInteiras);
 }
 
-function respostaAchados(achados: ProjetoWhats[]): string {
-  if (achados.length === 1) return detalheProjeto(achados[0]);
+type ComplementoProjeto = (achados: ProjetoWhats[]) => string;
+
+export function respostaAchados(achados: ProjetoWhats[], complemento?: ComplementoProjeto): string {
+  const acrescentar = (texto: string) => {
+    const bloco = complemento?.(achados);
+    return bloco ? caber(`${texto}\n\n${bloco}`) : texto;
+  };
+  if (achados.length === 1) return acrescentar(detalheProjeto(achados[0]));
   if (!achados.length) return SEM_PROJETO;
   const ord = [...achados].sort(porPrioridade);
-  return caber([`Encontrei ${achados.length} projetos. Responda com o código do que você quer:`, ...ord.slice(0, 8).map((p) => `• ${p.id}: ${p.nome}`), ...(ord.length > 8 ? [`  e mais ${ord.length - 8}; escreva mais palavras do nome`] : [])].join('\n'));
+  return caber(acrescentar([`Encontrei ${achados.length} projetos. Responda com o código do que você quer:`, ...ord.slice(0, 8).map((p) => `• ${p.id}: ${p.nome}`), ...(ord.length > 8 ? [`  e mais ${ord.length - 8}; escreva mais palavras do nome`] : [])].join('\n')));
 }
 
 /** Resposta à mensagem enviada pelo número (simulação por palavras-chave). */
-export function responderPergunta(texto: string, contato: Contato, base: ProjetoWhats[], captacao: CaptacaoWhats | null, hoje: string): string {
+export function responderPergunta(texto: string, contato: Contato, base: ProjetoWhats[], captacao: CaptacaoWhats | null, hoje: string, complemento?: ComplementoProjeto): string {
   const original = String(texto ?? '').slice(0, 500).trim();
   const t = semAcento(original);
   const visiveis = projetosVisiveis(base, contato.permissao);
@@ -170,9 +176,9 @@ export function responderPergunta(texto: string, contato: Contato, base: Projeto
   if (!t || /^(ajuda|menu|oi|ola|bom dia|boa tarde|boa noite)\b/.test(t)) return AJUDA;
   // Código, SEI e nome completo vêm antes das palavras-chave ("Centro de Recursos Hídricos" não vira pergunta de captação).
   const direto = porCodigoOuSei(original, visiveis);
-  if (direto !== null) return respostaAchados(direto);
+  if (direto !== null) return respostaAchados(direto, complemento);
   const completo = porNomeCompleto(original, visiveis);
-  if (completo.length === 1) return detalheProjeto(completo[0]);
+  if (completo.length === 1) return respostaAchados(completo, complemento);
   if (/\b(relatorio|resumo)\b/.test(t)) return montarRelatorio(contato, base, captacao, hoje);
   if (/(emenda|convenio|captac|recurso|repasse)/.test(t)) {
     if (!contato.permissao.verCaptacao) return SEM_CAPTACAO;
@@ -195,5 +201,5 @@ export function responderPergunta(texto: string, contato: Contato, base: Projeto
     if (!x.length) return 'Nenhuma obra em execução entre os projetos que você acompanha.';
     return caber([`*${qtd(x.length, 'obra em execução', 'obras em execução')}*`, ...x.slice(0, 10).map((p) => `• ${p.nome}: ${p.percentual !== null ? `${pct(p.percentual)} executado` : 'sem medição'}`), ...(x.length > 10 ? [`  e mais ${x.length - 10}`] : [])].join('\n'));
   }
-  return respostaAchados(porPalavras(original, visiveis));
+  return respostaAchados(porPalavras(original, visiveis), complemento);
 }

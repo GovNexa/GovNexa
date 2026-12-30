@@ -1,6 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { bancoTeste } from '../helpers/d1.ts';
+import { agruparLigadas, textoClasses } from '../../src/lib/contratacoes/situacao.ts';
 import { montarPainel } from '../../src/lib/contratacoes/painel.ts';
 import { criarRepositorioContratacoes, type Contratacao, type MarcoPendente } from '../../src/lib/contratacoes/repositorio.ts';
 import {
@@ -34,6 +35,22 @@ function montar(lista: Contratacao[], marcos: MarcoPendente[] = [], verValores =
 }
 
 const classe = (s: Situacao, chave: Classe) => s.classes.find((c) => c.classe === chave)!;
+
+test('agrupa 31 lotes de classes diferentes e ordena os números dos lotes', () => {
+  const lotes = Array.from({ length: 31 }, (_, i) => paraEntrada(contratacao(i + 1, {
+    nome: `Lote ${i + 1}`, grupo: 'Creches Exemplo', etapa: 'julgamento',
+    situacao: i < 3 ? 'Fracassada' : null, projeto_id: 'P-906',
+  }), ['P-906', 'P-907'])).reverse();
+  const avulsa = paraEntrada(contratacao(32, { grupo: null }));
+  const [grupo, sozinha] = agruparLigadas([...lotes, avulsa]);
+  assert.ok('itens' in grupo);
+  assert.equal(grupo.itens.length, 31);
+  assert.equal(textoClasses(grupo), '31 lotes: 28 em julgamento, 3 fracassados');
+  assert.equal(grupo.itens[1].nome, 'Lote 2');
+  assert.equal(grupo.itens[9].nome, 'Lote 10');
+  assert.deepEqual(grupo.itens[0].projetos, ['P-906', 'P-907']);
+  assert.equal(sozinha, avulsa);
+});
 
 test('1. doze contratações somam o valor da Gestão e 100% da barra', () => {
   const etapas = ['concluida', 'julgamento', 'publicada', 'ajustes', 'preparacao', 'finalizacao'] as const;

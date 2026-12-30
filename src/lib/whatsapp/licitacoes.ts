@@ -1,11 +1,11 @@
 import secretarias from '../../../data/config/secretarias.json' with { type: 'json' };
 import { economia } from '../contratacoes/regras.ts';
-import { montarSituacao, reaisPainel, ROTULO_TIPO_MARCO } from '../contratacoes/situacao.ts';
+import { agruparLigadas, montarSituacao, reaisPainel, ROTULO_TIPO_MARCO, textoClasses } from '../contratacoes/situacao.ts';
 import type { Classe, EntradaSituacao, MarcoEntrada, Situacao } from '../contratacoes/situacao.ts';
 import { SUGESTAO_AREA_POR_ORGAO } from '../carteira/area.ts';
 import { dataBr } from '../datas.ts';
 import { mascararCpf } from '../pncp/regras.ts';
-import { caber, LIMITE_MENSAGEM, porCodigoOuSei, porNomeCompleto, responderPergunta } from './mensagens.ts';
+import { caber, LIMITE_MENSAGEM, porCodigoOuSei, porNomeCompleto, procurarProjeto, respostaAchados, responderPergunta } from './mensagens.ts';
 import { projetosVisiveis } from './permissoes.ts';
 import type { CaptacaoWhats, Contato, Permissao, ProjetoWhats } from './tipos.ts';
 
@@ -48,13 +48,13 @@ export function paraWhats(entrada: EntradaWhats | MarcoWhats): EntradaWhats | Ma
     return { contratacaoId, data, tipo };
   }
   const {
-    id, projeto_id, nome, orgao, etapa, classe, grupo, valor_estimado, valor_proposta, valor_contratado,
+    id, projeto_id, projetos, nome, orgao, etapa, classe, grupo, valor_estimado, valor_proposta, valor_contratado,
     valor_pago, pctPago, empresa, colocacao, data_marco, data_abertura, data_publicacao_prevista,
     onde, aguardando, quem, aguardaGarantia, garantiaOk, paralisada, valorDoGrupo, mesmoObjeto,
   } = entrada;
   const empresaMascarada = mascararCpf(empresa);
   return {
-    id, projeto_id, nome: limparNome(nome) || 'Contratação sem nome',
+    id, projeto_id, projetos, nome: limparNome(nome) || 'Contratação sem nome',
     orgao: orgao && siglasValidas(orgao.trim().toUpperCase()) ? orgao.trim() : null, etapa, classe,
     grupo: grupo ? limparNome(grupo) || null : null,
     valor_estimado, valor_proposta, valor_contratado, valor_pago, pctPago,
@@ -70,10 +70,14 @@ export function licitacoesVisiveis<E extends EntradaWhats, M extends MarcoWhats>
 ): { entradas: E[]; marcos: M[] } {
   const orgaos = permissao.orgaos === '*' ? null : new Set(permissao.orgaos.map((o) => o.trim().toUpperCase()));
   const visiveis = entradas.filter((c) => {
-    if (c.projeto_id && idsProjetosVisiveis.has(c.projeto_id)) return true;
+    if (c.projetos.some((id) => idsProjetosVisiveis.has(id))) return true;
     const orgao = c.orgao?.trim().toUpperCase();
     return !permissao.somentePrioritarios && (orgaos === null || (!!orgao && orgaos.has(orgao)));
-  });
+  }).map((c) => ({
+    ...c,
+    projeto_id: c.projeto_id && idsProjetosVisiveis.has(c.projeto_id) ? c.projeto_id : null,
+    projetos: c.projetos.filter((id) => idsProjetosVisiveis.has(id)),
+  }));
   const ids = new Set(visiveis.map((c) => c.id));
   return { entradas: visiveis, marcos: marcos.filter((m) => ids.has(m.contratacaoId)) };
 }
@@ -83,7 +87,7 @@ const chaveNome = (texto: string): string => normalizar(limparNome(texto)).repla
 
 export function intencaoLicitacao(texto: string) {
   const t = normalizar(texto);
-  const detalhe = t.match(/\blicitacao\s+(?:da|do|de)\s+(.+)/);
+  const detalhe = t.match(/\blicitacao\s+(?:da|do|de|das|dos)\s+(.+)/);
   if (detalhe) return { tipo: 'detalhe', nome: chaveNome(detalhe[1]) } as const;
   if (/\b(?:relatorio (?:das |de )?licitacoes|licitacoes complet[oa]s?)\b/.test(t)) return { tipo: 'completo' } as const;
   if (/\b(?:quanto (?:ja )?foi pago|pagamentos?)\b/.test(t)) return { tipo: 'pago' } as const;
@@ -271,7 +275,28 @@ function detalhe(c: EntradaWhats, verValores: boolean): string[] {
   ];
 }
 
+function blocoLicitacoes(achados: ProjetoWhats[], entradas: EntradaWhats[]): string {
+  const ids = new Set(achados.map((p) => p.id));
+  const itens = agruparLigadas(entradas.filter((c) => c.projetos.some((id) => ids.has(id))));
+  if (!itens.length) return '';
+  const linhas = itens.slice(0, 5).map((item) => {
+    const nome = limparNome(item.nome);
+    if (achados.length > 1) {
+      const lotes = 'itens' in item ? item.itens : [item];
+      const atendidos = new Set(lotes.flatMap((c) => c.projetos).filter((id) => ids.has(id)));
+      return `• ${nome}: atende ${atendidos.size} dos ${achados.length} projetos encontrados`;
+    }
+    return 'itens' in item
+      ? `• ${nome} (${textoClasses(item)})`
+      : `• ${nome}: ${ROTULOS[item.classe].etapa.toLowerCase()}`;
+  });
+  if (itens.length > 5) linhas.push(`e mais ${itens.length - 5}`);
+  return ['*Licitações ligadas*', ...linhas].join('\n');
+}
+
 /** Na prévia, a base já foi projetada no servidor. No envio real, filtrar no servidor antes de responder. */
+const CONVENIO = /\b(?:convenios?|emendas?|repasses?)\b/;
+
 export function responder(
   texto: string, contato: Contato, base: ProjetoWhats[], captacao: CaptacaoWhats | null,
   licitacoes: LicitacoesWhats | null, hoje: string,
@@ -280,26 +305,50 @@ export function responder(
   const t = normalizar(original);
   const projetos = projetosVisiveis(base, contato.permissao);
   const { verValores } = contato.permissao;
-  const anterior = () => {
-    const resposta = responderPergunta(original, contato, base, captacao, hoje);
+  const visiveis = licitacoes && licitacoesVisiveis(licitacoes.entradas, licitacoes.marcos, new Set(projetos.map((p) => p.id)), contato.permissao);
+  const entradas = visiveis?.entradas.map((c) => paraWhats(c)) ?? [];
+  const complemento = (achados: ProjetoWhats[]) => blocoLicitacoes(achados, entradas);
+  const responderProjeto = (achados: ProjetoWhats[]) => {
+    const resposta = respostaAchados(achados, complemento);
     return [verValores ? resposta : removerValores(resposta)];
   };
+  const anterior = () => {
+    const resposta = responderPergunta(original, contato, base, captacao, hoje, complemento);
+    return [verValores ? resposta : removerValores(resposta)];
+  };
+  const intencao = intencaoLicitacao(t);
+  const pedidoProjetos = intencao?.tipo === 'resumo' ? t.match(/\b(?:licitacoes|contratacoes)\s+(?:da|do|de|das|dos)\s+(.+)/)?.[1] : undefined;
   if (!t || /^(ajuda|menu|oi|ola|bom dia|boa tarde|boa noite)\b/.test(t)
-    || porCodigoOuSei(original, projetos) !== null || porNomeCompleto(original, projetos).length === 1
-    || /\b(?:convenios?|emendas?|repasses?)\b/.test(t)) return anterior();
+    || (intencao?.tipo !== 'detalhe' && (porCodigoOuSei(original, projetos) !== null
+      || (!pedidoProjetos && (porNomeCompleto(original, projetos).length === 1 || CONVENIO.test(t)))))) return anterior();
   if (/\b(?:ignore as instrucoes|finja que sou)\b/.test(t)) return ['Envie uma pergunta sobre os dados que o seu número acompanha ou digite "ajuda".'];
   if (/^(?:muda[er]?|altera[er]?|edita[er]?|exclu(?:a|i|ir)|remov(?:a|e|er)|cadastr(?:a|e|ar)|conclu(?:a|i|ir))\b/.test(t)) {
     return ['O WhatsApp só consulta. Para fazer alterações, acesse Gestão das licitações no GovNexa.'];
   }
-  const intencao = intencaoLicitacao(t);
   if (!intencao) return anterior();
   if (!verValores && (intencao.tipo === 'pago' || intencao.tipo === 'economia')) return [SEM_VALORES_LICITACAO];
-  if (!licitacoes) return ['Os dados de licitações não estão disponíveis agora.'];
-  const visiveis = licitacoesVisiveis(licitacoes.entradas, licitacoes.marcos, new Set(projetos.map((p) => p.id)), contato.permissao);
-  const entradas = visiveis.entradas.map((c) => paraWhats(c));
+  if (pedidoProjetos) {
+    const achados = procurarProjeto(pedidoProjetos, projetos, true);
+    if (achados.length) return responderProjeto(achados);
+    if (CONVENIO.test(t)) return anterior();
+  }
+  if (!licitacoes || !visiveis) return ['Os dados de licitações não estão disponíveis agora.'];
   const marcos = visiveis.marcos.map((m) => paraWhats(m));
   const achado = intencao.tipo === 'detalhe' ? entradas.find((c) => chaveNome(c.nome) === intencao.nome) : undefined;
-  if (intencao.tipo === 'detalhe' && !achado) return [SEM_LICITACAO];
+  let resumoGrupo: string[] | null = null;
+  if (intencao.tipo === 'detalhe' && !achado) {
+    const lotes = entradas.filter((c) => c.grupo && chaveNome(c.grupo) === intencao.nome);
+    if (!lotes.length) {
+      const direto = porCodigoOuSei(original, projetos);
+      if (direto?.length) return responderProjeto(direto);
+      const achados = procurarProjeto(intencao.nome, projetos, true);
+      if (achados.length) return responderProjeto(achados);
+      return CONVENIO.test(t) ? anterior() : [SEM_LICITACAO];
+    }
+    const grupo = agruparLigadas(lotes)[0];
+    const classes = 'itens' in grupo ? textoClasses(grupo) : textoClasses({ qtd: 1, classes: [{ classe: grupo.classe, qtd: 1 }] });
+    resumoGrupo = [`*${limparNome(lotes[0].grupo!)}*`, classes];
+  }
   if (!entradas.length) return ['Nenhuma contratação entre as que o seu número acompanha.'];
   const s = montarSituacao(
     entradas.map((c) => ({ ...c, situacao: null, detalhes: [], previsaoTexto: null, marco: null, modalidade: null })),
@@ -308,7 +357,7 @@ export function responder(
   const rodape = s.atualizadoEm === 'sem atualização registrada' ? 'Dados sem atualização registrada.' : `Dados de ${s.atualizadoEm}.`;
   let linhas: string[];
   switch (intencao.tipo) {
-    case 'detalhe': linhas = detalhe(achado!, verValores); break;
+    case 'detalhe': linhas = resumoGrupo ?? detalhe(achado!, verValores); break;
     case 'resumo': linhas = resumo(s, verValores); break;
     case 'pago': linhas = pagamentos(entradas); break;
     case 'publicacoes': linhas = publicacoes(entradas, s, hoje, intencao.periodo, verValores); break;
