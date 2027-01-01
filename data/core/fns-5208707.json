@@ -2,9 +2,9 @@
  "proveniencia": {
   "fonte": "Ministério da Saúde — Fundo Nacional de Saúde, Consulta Consolidada Fundo a Fundo",
   "url_origem": "https://consultafns.saude.gov.br/recursos/consulta-consolidada",
-  "data_referencia": "exercícios 2026, 2025, 2024 (valores até a data da coleta)",
-  "data_coleta": "2026-12-28T22:51:53.553Z",
-  "id_carga": "fns-2026-12-28"
+  "data_referencia": "exercícios 2027, 2026, 2025 (valores até a data da coleta)",
+  "data_coleta": "2027-01-01T20:14:30.071Z",
+  "id_carga": "fns-2027-01-01"
  },
  "municipio": {
   "codigo_ibge": 5208707,
@@ -13,14 +13,21 @@
  },
  "anos": [
   {
+   "ano": 2027,
+   "blocos": [],
+   "total_bruto": 0,
+   "total_liquido": 0,
+   "entidades": []
+  },
+  {
    "ano": 2026,
    "blocos": [
     {
      "codigo": 10,
      "nome": "Manutenção das Ações e Serviços Públicos de Saúde",
-     "valor_bruto": 1052763298.15,
+     "valor_bruto": 1064411085.19,
      "desconto": 97819066.07,
-     "valor_liquido": 954944232.08,
+     "valor_liquido": 966592019.12,
      "grupos": [
       {
        "codigo": 35,
@@ -32,9 +39,9 @@
       {
        "codigo": 14,
        "nome": "ATENÇÃO DE MÉDIA E ALTA COMPLEXIDADE AMBULATORIAL E HOSPITALAR",
-       "valor_bruto": 832742607.93,
+       "valor_bruto": 842742607.93,
        "desconto": 97819066.07,
-       "valor_liquido": 734923541.86
+       "valor_liquido": 744923541.86
       },
       {
        "codigo": 12,
@@ -46,9 +53,9 @@
       {
        "codigo": 17,
        "nome": "GESTÃO DO SUS",
-       "valor_bruto": 33982846.95,
+       "valor_bruto": 35630633.99,
        "desconto": 0,
-       "valor_liquido": 33982846.95
+       "valor_liquido": 35630633.99
       },
       {
        "codigo": 34,
@@ -83,8 +90,8 @@
      ]
     }
    ],
-   "total_bruto": 1060985633.15,
-   "total_liquido": 963166567.08,
+   "total_bruto": 1072633420.19,
+   "total_liquido": 974814354.12,
    "entidades": [
     {
      "cnpj": "00544963000156",
@@ -173,87 +180,6 @@
    ],
    "total_bruto": 973527412.79,
    "total_liquido": 904049064.8,
-   "entidades": [
-    {
-     "cnpj": "00544963000156",
-     "razao_social": "FUNDO ESTADUAL DE SAUDE",
-     "esfera": "ESTADUAL",
-     "valor_total": 0
-    },
-    {
-     "cnpj": "37623352000103",
-     "razao_social": "FUNDO MUNICIPAL DE SAUDE",
-     "esfera": "MUNICIPAL",
-     "valor_total": 0
-    }
-   ]
-  },
-  {
-   "ano": 2024,
-   "blocos": [
-    {
-     "codigo": 10,
-     "nome": "Manutenção das Ações e Serviços Públicos de Saúde",
-     "valor_bruto": 912124850.8,
-     "desconto": 76060363.3,
-     "valor_liquido": 836064487.5,
-     "grupos": [
-      {
-       "codigo": 35,
-       "nome": "ASSISTÊNCIA FARMACÊUTICA",
-       "valor_bruto": 12615329.8,
-       "desconto": 0,
-       "valor_liquido": 12615329.8
-      },
-      {
-       "codigo": 14,
-       "nome": "ATENÇÃO DE MÉDIA E ALTA COMPLEXIDADE AMBULATORIAL E HOSPITALAR",
-       "valor_bruto": 689443272.95,
-       "desconto": 76060363.3,
-       "valor_liquido": 613382909.65
-      },
-      {
-       "codigo": 12,
-       "nome": "ATENÇÃO PRIMÁRIA",
-       "valor_bruto": 126428290.3,
-       "desconto": 0,
-       "valor_liquido": 126428290.3
-      },
-      {
-       "codigo": 17,
-       "nome": "GESTÃO DO SUS",
-       "valor_bruto": 41863627.8,
-       "desconto": 0,
-       "valor_liquido": 41863627.8
-      },
-      {
-       "codigo": 34,
-       "nome": "VIGILÂNCIA EM SAÚDE",
-       "valor_bruto": 41774329.95,
-       "desconto": 0,
-       "valor_liquido": 41774329.95
-      }
-     ]
-    },
-    {
-     "codigo": 11,
-     "nome": "Estruturação da Rede de Serviços Públicos de Saúde",
-     "valor_bruto": 1215949,
-     "desconto": 0,
-     "valor_liquido": 1215949,
-     "grupos": [
-      {
-       "codigo": 18,
-       "nome": "ATENÇÃO PRIMÁRIA",
-       "valor_bruto": 1215949,
-       "desconto": 0,
-       "valor_liquido": 1215949
-      }
-     ]
-    }
-   ],
-   "total_bruto": 913340799.8,
-   "total_liquido": 837280436.5,
    "entidades": [
     {
      "cnpj": "00544963000156",

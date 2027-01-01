@@ -1,0 +1,254 @@
+{
+ "proveniencia": {
+  "fonte": "Ministério da Saúde — Fundo Nacional de Saúde, Consulta Consolidada Fundo a Fundo",
+  "url_origem": "https://consultafns.saude.gov.br/recursos/consulta-consolidada",
+  "data_referencia": "exercício 2027",
+  "data_coleta": "2027-01-01T20:14:30.071Z",
+  "id_carga": "fns-2027-01-01"
+ },
+ "capitais": [
+  {
+   "codigo_ibge": 1100205,
+   "nome": "Porto Velho",
+   "uf": "RO",
+   "populacao": 520379,
+   "total_bruto": 0,
+   "per_capita": 0,
+   "grupos": []
+  },
+  {
+   "codigo_ibge": 1200401,
+   "nome": "Rio Branco",
+   "uf": "AC",
+   "populacao": 390058,
+   "total_bruto": 0,
+   "per_capita": 0,
+   "grupos": []
+  },
+  {
+   "codigo_ibge": 1302603,
+   "nome": "Manaus",
+   "uf": "AM",
+   "populacao": 2327101,
+   "total_bruto": 0,
+   "per_capita": 0,
+   "grupos": []
+  },
+  {
+   "codigo_ibge": 1400100,
+   "nome": "Boa Vista",
+   "uf": "RR",
+   "populacao": 500965,
+   "total_bruto": 0,
+   "per_capita": 0,
+   "grupos": []
+  },
+  {
+   "codigo_ibge": 1501402,
+   "nome": "Belém",
+   "uf": "PA",
+   "populacao": 1396157,
+   "total_bruto": 0,
+   "per_capita": 0,
+   "grupos": []
+  },
+  {
+   "codigo_ibge": 1600303,
+   "nome": "Macapá",
+   "uf": "AP",
+   "populacao": 491987,
+   "total_bruto": 0,
+   "per_capita": 0,
+   "grupos": []
+  },
+  {
+   "codigo_ibge": 1721000,
+   "nome": "Palmas",
+   "uf": "TO",
+   "populacao": 333154,
+   "total_bruto": 0,
+   "per_capita": 0,
+   "grupos": []
+  },
+  {
+   "codigo_ibge": 2111300,
+   "nome": "São Luís",
+   "uf": "MA",
+   "populacao": 1090229,
+   "total_bruto": 0,
+   "per_capita": 0,
+   "grupos": []
+  },
+  {
+   "codigo_ibge": 2211001,
+   "nome": "Teresina",
+   "uf": "PI",
+   "populacao": 908012,
+   "total_bruto": 0,
+   "per_capita": 0,
+   "grupos": []
+  },
+  {
+   "codigo_ibge": 2304400,
+   "nome": "Fortaleza",
+   "uf": "CE",
+   "populacao": 2582360,
+   "total_bruto": 0,
+   "per_capita": 0,
+   "grupos": []
+  },
+  {
+   "codigo_ibge": 2408102,
+   "nome": "Natal",
+   "uf": "RN",
+   "populacao": 783196,
+   "total_bruto": 0,
+   "per_capita": 0,
+   "grupos": []
+  },
+  {
+   "codigo_ibge": 2507507,
+   "nome": "João Pessoa",
+   "uf": "PB",
+   "populacao": 906093,
+   "total_bruto": 0,
+   "per_capita": 0,
+   "grupos": []
+  },
+  {
+   "codigo_ibge": 2611606,
+   "nome": "Recife",
+   "uf": "PE",
+   "populacao": 1588983,
+   "total_bruto": 0,
+   "per_capita": 0,
+   "grupos": []
+  },
+  {
+   "codigo_ibge": 2704302,
+   "nome": "Maceió",
+   "uf": "AL",
+   "populacao": 995134,
+   "total_bruto": 0,
+   "per_capita": 0,
+   "grupos": []
+  },
+  {
+   "codigo_ibge": 2800308,
+   "nome": "Aracaju",
+   "uf": "SE",
+   "populacao": 623328,
+   "total_bruto": 0,
+   "per_capita": 0,
+   "grupos": []
+  },
+  {
+   "codigo_ibge": 2927408,
+   "nome": "Salvador",
+   "uf": "BA",
+   "populacao": 2559945,
+   "total_bruto": 0,
+   "per_capita": 0,
+   "grupos": []
+  },
+  {
+   "codigo_ibge": 3106200,
+   "nome": "Belo Horizonte",
+   "uf": "MG",
+   "populacao": 2415451,
+   "total_bruto": 0,
+   "per_capita": 0,
+   "grupos": []
+  },
+  {
+   "codigo_ibge": 3205309,
+   "nome": "Vitória",
+   "uf": "ES",
+   "populacao": 343935,
+   "total_bruto": 0,
+   "per_capita": 0,
+   "grupos": []
+  },
+  {
+   "codigo_ibge": 3304557,
+   "nome": "Rio de Janeiro",
+   "uf": "RJ",
+   "populacao": 6731133,
+   "total_bruto": 0,
+   "per_capita": 0,
+   "grupos": []
+  },
+  {
+   "codigo_ibge": 3550308,
+   "nome": "São Paulo",
+   "uf": "SP",
+   "populacao": 11911337,
+   "total_bruto": 0,
+   "per_capita": 0,
+   "grupos": []
+  },
+  {
+   "codigo_ibge": 4106902,
+   "nome": "Curitiba",
+   "uf": "PR",
+   "populacao": 1832183,
+   "total_bruto": 0,
+   "per_capita": 0,
+   "grupos": []
+  },
+  {
+   "codigo_ibge": 4205407,
+   "nome": "Florianópolis",
+   "uf": "SC",
+   "populacao": 598370,
+   "total_bruto": 0,
+   "per_capita": 0,
+   "grupos": []
+  },
+  {
+   "codigo_ibge": 4314902,
+   "nome": "Porto Alegre",
+   "uf": "RS",
+   "populacao": 1388791,
+   "total_bruto": 0,
+   "per_capita": 0,
+   "grupos": []
+  },
+  {
+   "codigo_ibge": 5002704,
+   "nome": "Campo Grande",
+   "uf": "MS",
+   "populacao": 970843,
+   "total_bruto": 0,
+   "per_capita": 0,
+   "grupos": []
+  },
+  {
+   "codigo_ibge": 5103403,
+   "nome": "Cuiabá",
+   "uf": "MT",
+   "populacao": 698917,
+   "total_bruto": 0,
+   "per_capita": 0,
+   "grupos": []
+  },
+  {
+   "codigo_ibge": 5208707,
+   "nome": "Goiânia",
+   "uf": "GO",
+   "populacao": 1511709,
+   "total_bruto": 0,
+   "per_capita": 0,
+   "grupos": []
+  },
+  {
+   "codigo_ibge": 5300108,
+   "nome": "Brasília",
+   "uf": "DF",
+   "populacao": 3009996,
+   "total_bruto": 0,
+   "per_capita": 0,
+   "grupos": []
+  }
+ ]
+}

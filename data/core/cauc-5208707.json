@@ -2,17 +2,19 @@
  "proveniencia": {
   "fonte": "Tesouro Nacional — CAUC (Tesouro Transparente, CSV aberto de municípios)",
   "url_origem": "https://www.tesourotransparente.gov.br/ckan/dataset/72b5f371-0c35-4613-8076-c99c821a6410/resource/07af297a-5e59-494a-a88a-55ddfd2f4b01/download/relatorio-situacao-de-varios-entes---municipios---uf-todas---abrangencia-1.csv",
-  "data_referencia": "28/12/2026",
-  "data_coleta": "2026-12-28T22:51:50.600Z",
-  "id_carga": "cauc-2026-12-28",
-  "hash_arquivo": "80b25b595fb4afff2b972f0e3ef9d85c71e4a02f2661ef04a2a2356dd3c5b5ea"
+  "data_referencia": "01/01/2027",
+  "data_coleta": "2027-01-01T20:14:23.619Z",
+  "id_carga": "cauc-2027-01-01",
+  "hash_arquivo": "3d6cdfb488e7543b7a02d85dd4bda1501ead88f0048eeb85c049564c876d969d"
  },
  "municipio": {
   "codigo_ibge": 5208707,
   "nome": "Goiânia"
  },
- "situacao_geral": "regular",
- "itens_com_pendencia": [],
+ "situacao_geral": "com_pendencias",
+ "itens_com_pendencia": [
+  "4.2"
+ ],
  "itens": [
   {
    "item": "1.1",
@@ -24,30 +26,30 @@
   {
    "item": "1.2",
    "descricao": "Regularidade no pagamento de precatórios judiciais",
-   "valor_original": "28/12/26",
+   "valor_original": "01/01/27",
    "situacao": "regular",
-   "validade": "2026-12-28"
+   "validade": "2027-01-01"
   },
   {
    "item": "1.3",
    "descricao": "Regularidade quanto a Contribuições para o FGTS",
-   "valor_original": "28/12/26",
+   "valor_original": "01/01/27",
    "situacao": "regular",
-   "validade": "2026-12-28"
+   "validade": "2027-01-01"
   },
   {
    "item": "1.4",
    "descricao": "Regularidade em relação à Adimplência Financeira em Empréstimos e Financiamentos concedidos pela União",
-   "valor_original": "28/12/26",
+   "valor_original": "01/01/27",
    "situacao": "regular",
-   "validade": "2026-12-28"
+   "validade": "2027-01-01"
   },
   {
    "item": "1.5",
    "descricao": "Regularidade perante o Poder Público Federal",
-   "valor_original": "28/12/26",
+   "valor_original": "01/01/27",
    "situacao": "regular",
-   "validade": "2026-12-28"
+   "validade": "2027-01-01"
   },
   {
    "item": "2.1.1",
@@ -101,9 +103,9 @@
   {
    "item": "3.2.4",
    "descricao": "Relatório Resumido de Execução Orçamentária – RREO – Encaminhamento do Anexo 12 do Relatório Resumido de Execução Orçamentária ao Siops",
-   "valor_original": "31/12/26",
+   "valor_original": "31/01/27",
    "situacao": "regular",
-   "validade": "2026-12-31"
+   "validade": "2027-01-31"
   },
   {
    "item": "3.3",
@@ -115,23 +117,23 @@
   {
    "item": "3.4.1",
    "descricao": "Encaminhamento da Matriz de Saldos Contábeis – Encaminhamento da Matriz de Saldos Contábeis Mensal",
-   "valor_original": "28/12/26",
+   "valor_original": "01/01/27",
    "situacao": "regular",
-   "validade": "2026-12-28"
+   "validade": "2027-01-01"
   },
   {
    "item": "3.4.2",
    "descricao": "Encaminhamento da Matriz de Saldos Contábeis – Encaminhamento da Matriz de Saldos Contábeis de Encerramento",
-   "valor_original": "28/12/26",
-   "situacao": "regular",
-   "validade": "2026-12-28"
+   "valor_original": "Desabilitado",
+   "situacao": "indisponivel",
+   "validade": null
   },
   {
    "item": "3.5",
    "descricao": "Encaminhamento de Informações para o Cadastro da Dívida Pública - CDP",
-   "valor_original": "28/12/26",
-   "situacao": "regular",
-   "validade": "2026-12-28"
+   "valor_original": "Desabilitado",
+   "situacao": "indisponivel",
+   "validade": null
   },
   {
    "item": "3.6",
@@ -143,9 +145,9 @@
   {
    "item": "3.7",
    "descricao": "Adoção de Sistema Integrado de Administração Financeira e Controle - Siafic",
-   "valor_original": "02/06/27",
-   "situacao": "regular",
-   "validade": "2027-06-02"
+   "valor_original": "Desabilitado",
+   "situacao": "indisponivel",
+   "validade": null
   },
   {
    "item": "4.1",
@@ -157,9 +159,9 @@
   {
    "item": "4.2",
    "descricao": "Regularidade Previdenciária",
-   "valor_original": "28/12/26",
-   "situacao": "regular",
-   "validade": "2026-12-28"
+   "valor_original": "!",
+   "situacao": "pendente",
+   "validade": null
   },
   {
    "item": "5.1",
